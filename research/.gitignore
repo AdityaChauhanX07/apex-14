@@ -1,0 +1,6 @@
+# raw telemetry, circuit maps and river records are downloaded, never committed
+data/
+target/
+__pycache__/
+# the root .gitignore drops every csv, but result tables belong here
+!pilot/results/*.csv

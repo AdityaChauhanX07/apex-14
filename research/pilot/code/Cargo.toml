@@ -1,0 +1,19 @@
+[package]
+name = "faultlab"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+apex-correlate = { path = "../../../crates/apex-correlate" }
+apex-physics = { path = "../../../crates/apex-physics" }
+apex-telemetry = { path = "../../../crates/apex-telemetry" }
+apex-track = { path = "../../../crates/apex-track" }
+rand = "0.8"
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+
+# own workspace, so the main build and CI never pick this up
+[workspace]
