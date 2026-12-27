@@ -10,8 +10,8 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 |---|---|---|
 | 1 | question, terms, predictions | [01-question.md](01-question.md) |
 | 2 | literature, and what is left to claim | [02-literature.md](02-literature.md) |
-| 3 | study design, saved before the main runs | next |
-| 4-6 | data, simulators, trial run | |
+| 3 | study design and the list of planted bugs, saved before the main runs | [03-design.md](03-design.md), [bugs/list.md](bugs/list.md) |
+| 4-6 | data, simulators, trial run | next |
 | 7-8 | main experiments, attempts to break the result | |
 | 9-12 | figures, paper, review, release | |
 
