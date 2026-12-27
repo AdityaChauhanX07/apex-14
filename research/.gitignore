@@ -5,3 +5,4 @@ __pycache__/
 # the root .gitignore drops every csv, but result tables belong here
 !pilot/results/*.csv
 !literature/searches.csv
+!bugs/*.csv

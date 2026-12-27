@@ -1,0 +1,72 @@
+# Every equation of the three simulators, one line for each place in the code.
+#
+#   simulator | place | what it works out | equation | where it comes from
+#
+# Marks, read by make_bugs.py:
+#   [+ x] [- x]    a term that is added or taken away
+#   [-]            a minus sign in front of a whole expression
+#   <x>            a fixed number. Numbers that only multiply each other count as one
+#   {x:kind}       a quantity with a unit that is easy to mix up
+#   min(a, b)      a limit
+#
+# Tuned settings carry no marks. max(0, x) only stops a negative amount and is left alone.
+
+# --- racing: apex-14's point-mass lap simulator, crates/apex-physics/src/{car_params,qss}.rs
+# tuned: Cl downforce, Cd drag, Fe engine force, Fb brake force, mu grip
+racing | R01 | downforce | Fl = <0.5*rho*A> * Cl * {v:speed}**<2> | car_params.rs downforce
+racing | R02 | drag | Fd = <0.5*rho*A> * Cd * {v:speed}**<2> | car_params.rs drag_force
+racing | R03 | rolling resistance | Fr = <Crr*g> * {m:mass} | car_params.rs rolling_resistance_force
+racing | R04 | grip limit | Fg = mu * ({m:mass}*<g> [+ Fl]) | car_params.rs max_grip_force
+racing | R05 | fastest speed in a corner | vc = sqrt(mu*{m:mass}*<g> / ({m:mass}*{k:curvature} [- mu*<0.5*rho*A>*Cl])) | qss.rs cornering_speed
+racing | R06 | sideways force, driving | Fy = {m:mass} * {v:speed}**<2> * {k:curvature} | qss.rs forward_speed
+racing | R07 | grip left for driving | Fx = sqrt(Fg**<2> [- Fy**<2>]) | qss.rs forward_speed
+racing | R08 | driving force balance | a = (min(Fx, Fe) [- Fd] [- Fr]) / {m:mass} | qss.rs forward_speed
+racing | R09 | speed one step ahead | vn = sqrt({v:speed}**<2> [+ <2>*a*{ds:length}]) | qss.rs forward_speed
+racing | R10 | sideways force, braking | Fy = {m:mass} * {v:speed}**<2> * {k:curvature} | qss.rs backward_speed
+racing | R11 | grip left for braking | Fx = sqrt(Fg**<2> [- Fy**<2>]) | qss.rs backward_speed
+racing | R12 | braking force balance | a = (min(Fx, Fb) [+ Fd] [+ Fr]) / {m:mass} | qss.rs backward_speed
+racing | R13 | speed one step back | vn = sqrt({v:speed}**<2> [+ <2>*a*{ds:length}]) | qss.rs backward_speed
+
+# --- rivers: GR4J with potential evaporation from temperature
+# tuned: x1 soil store, x2 exchange, x3 routing store, x4 time base
+rivers | W01 | sun's declination | dec = <0.409> * sin(<2*pi/365>*J [- <1.39>]) | Allen et al. 1998, eq. 24
+rivers | W02 | sunset angle | ws = arccos([-]tan({lat:angle})*tan({dec:angle})) | Allen et al. 1998, eq. 25
+rivers | W03 | distance to the sun | dr = 1 [+ <0.033>*cos(<2*pi/365>*J)] | Allen et al. 1998, eq. 23
+rivers | W04 | sunlight above the atmosphere | Ra = <37.6> * dr * ({ws:angle}*sin({lat:angle})*sin({dec:angle}) [+ cos({lat:angle})*cos({dec:angle})*sin({ws:angle})]) | Allen et al. 1998, eq. 21
+rivers | W05 | potential evaporation | E = max(0, {Ra:energy}*({T:temperature} [+ <5>]) / (<2.45*100>)) | Oudin et al. 2005
+rivers | W06 | net rain and net demand | Pn = max(0, {P:depth} [- {E:depth}]); En = max(0, {E:depth} [- {P:depth}]) | Perrin et al. 2003
+rivers | W07 | rain into the soil store | Ps = x1*(1 [- ({S:depth}/x1)**<2>])*tanh({Pn:depth}/x1) / (1 [+ {S:depth}/x1*tanh({Pn:depth}/x1)]) | Perrin et al. 2003
+rivers | W08 | evaporation from the soil store | Es = {S:depth}*(<2> [- {S:depth}/x1])*tanh({En:depth}/x1) / (1 [+ (1 [- {S:depth}/x1])*tanh({En:depth}/x1)]) | Perrin et al. 2003
+rivers | W09 | soil store after rain | S1 = S [+ {Ps:depth}] [- {Es:depth}] | Perrin et al. 2003
+rivers | W10 | leak from the soil store | Pc = {S:depth}*(1 [- (1 [+ (<4/9>*{S:depth}/x1)**<4>])**([-]<0.25>)]) | Perrin et al. 2003
+rivers | W11 | soil store after the leak | S1 = S [- {Pc:depth}] | Perrin et al. 2003
+rivers | W12 | water on its way to the river | Pr = {Pc:depth} [+ ({Pn:depth} [- {Ps:depth}])] | Perrin et al. 2003
+rivers | W13 | slow and fast share | U9 = <0.9>*{Pr:depth}; U1 = <0.1>*{Pr:depth} | Perrin et al. 2003
+rivers | W14 | delay of the slow share | H1 = (t/x4)**<2.5> | Perrin et al. 2003
+rivers | W15 | delay of the fast share | H2 = <0.5>*(t/x4)**<2.5> if t <= x4 else 1 [- <0.5>*(<2> [- t/x4])**<2.5>] | Perrin et al. 2003
+rivers | W16 | exchange with groundwater | F = x2*({R:depth}/x3)**<3.5> | Perrin et al. 2003
+rivers | W17 | routing store after inflow | R1 = max(0, R [+ {Q9:depth}] [+ {F:depth}]) | Perrin et al. 2003
+rivers | W18 | flow out of the routing store | Qr = {R:depth}*(1 [- (1 [+ ({R:depth}/x3)**<4>])**([-]<0.25>)]) | Perrin et al. 2003
+rivers | W19 | routing store after outflow | R1 = R [- {Qr:depth}] | Perrin et al. 2003
+rivers | W20 | fast flow | Qd = max(0, {Q1:depth} [+ {F:depth}]) | Perrin et al. 2003
+rivers | W21 | river flow | Q = {Qr:depth} [+ {Qd:depth}] | Perrin et al. 2003
+
+# --- solar: sunlight on the ground to daily energy, the PVWatts chain with textbook sun angles
+# tuned: P0 panel power after losses, gamma loss with heat, Tn running temperature, Pa inverter limit
+# az is measured from south, west positive
+solar | P01 | sun's declination | dec = <0.4093> * sin(<2*pi/365>*(<284> [+ n])) | Cooper 1969, in Duffie and Beckman
+solar | P02 | equation of time | B = <2*pi/365>*(n [- <81>]); Et = <9.87>*sin(<2>*B) [- <7.53>*cos(B)] [- <1.5>*sin(B)] | PVCDROM, as in pvlib
+solar | P03 | solar time | ts = t [+ {lon:degrees}/<15>] [+ {Et:minutes}/<60>] | Duffie and Beckman
+solar | P04 | hour angle | ha = <pi/12> * (ts [- <12>]) | Duffie and Beckman
+solar | P05 | height of the sun | cosz = sin({lat:angle})*sin({dec:angle}) [+ cos({lat:angle})*cos({dec:angle})*cos({ha:angle})] | Duffie and Beckman
+solar | P06 | angle between sun and panel | cosi = sin({dec:angle})*sin({lat:angle})*cos({tilt:angle}) [- sin({dec:angle})*cos({lat:angle})*sin({tilt:angle})*cos({az:angle})] [+ cos({dec:angle})*cos({lat:angle})*cos({tilt:angle})*cos({ha:angle})] [+ cos({dec:angle})*sin({lat:angle})*sin({tilt:angle})*cos({az:angle})*cos({ha:angle})] [+ cos({dec:angle})*sin({tilt:angle})*sin({az:angle})*sin({ha:angle})] | Duffie and Beckman
+solar | P07 | direct sunlight | Ib = max(0, {GHI:sunlight} [- {DHI:sunlight}]) / cosz | Duffie and Beckman
+solar | P08 | share not reflected | K = 1 [- <0.05>*(1/cosi [- 1])] | ASHRAE form, Souka and Safwat 1966
+solar | P09 | light from the sky | Id = {DHI:sunlight}*(1 [+ cos({tilt:angle})])/<2> | Liu and Jordan 1963
+solar | P10 | light from the ground | Ig = {GHI:sunlight}*<0.2/2>*(1 [- cos({tilt:angle})]) | Liu and Jordan 1963
+solar | P11 | light on the panel | G = {Ib:sunlight}*cosi*K [+ {Id:sunlight}] [+ {Ig:sunlight}] | PVWatts v5, eq. 2
+solar | P12 | panel temperature | Tc = {Ta:temperature} [+ (Tn [- <20>])*{G:sunlight}*<9.5/800> / (<5.7> [+ <3.8>*{w:speed}])] | Duffie and Beckman
+solar | P13 | power from the panels | Pd = P0*{G:sunlight}/<1000>*(1 [+ gamma*({Tc:temperature} [- <25>])]) | PVWatts v5, eq. 8
+solar | P14 | inverter efficiency | z = Pd/Pa; eta = <0.9858> [- <0.0162>*z] [- <0.0059>/z] | PVWatts v5, eq. 10
+solar | P15 | power to the grid | Pg = min(eta*Pd, Pa) | PVWatts v5, eq. 11
+solar | P16 | energy of one half-hour step | dE = <0.5>*Pg | definition
