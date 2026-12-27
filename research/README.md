@@ -1,0 +1,20 @@
+# Does fixing a bug make a simulator look worse?
+
+Working folder for a paper on tuned simulators. When a simulator has been tuned to real data with a bug inside,
+the settings bend around the bug. Take the bug out and the match to real data can get worse, even though the code
+is now right. This study counts how often that happens in three unrelated simulators.
+
+apex-14's lap simulator is one of the three. The other two are a river-flow model and a solar-panel model.
+
+| Phase | What it settles | Where |
+|---|---|---|
+| 1 | question, terms, predictions | [01-question.md](01-question.md) |
+| 2 | literature | next |
+| 3 | study design, saved before the main runs | |
+| 4-6 | data, simulators, trial run | |
+| 7-8 | main experiments, attempts to break the result | |
+| 9-12 | figures, paper, review, release | |
+
+[pilot/](pilot/) holds the first small test: code, result tables and one script that rebuilds them.
+
+Raw race telemetry, circuit maps and river records are downloaded by the scripts and never committed.
