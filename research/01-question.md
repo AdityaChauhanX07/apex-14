@@ -84,6 +84,9 @@ P1 to P3 answer the question. P4 to P7 explain it and show what it leads to.
 | P6 | Most leftover bugs do little harm: the loop ends more than 5% worse than the bug-free version on unseen data in under a third of runs | one river 13%, eight rivers 3%, racing not tested | more than a third in any simulator |
 | P7 | Re-tuning lets more changes of every kind through. The extra wrong ones are fewer, in points, than the extra correct ones | not tested | as many extra wrong changes as correct ones, or more, in any simulator |
 
+P1 and P2 are expected rather than bold: the 2018 climate study points the same way. P3 to P7 are where the new
+information is.
+
 P3 is a prediction that a remedy does not work well. The rivers might prove it wrong: their range reaches past 5
 points, and solar has not been tried.
 
@@ -92,13 +95,17 @@ than wrong predictions.
 
 ## The contribution, with blanks
 
-> Across three simulators tuned to public real-world data, **X%** of correct bug fixes look worse when judged straight
-> away and **Y%** still do after re-tuning. Spreading the same amount of data over different places changes that by
-> **Z** points.
+> Putting true values back into a tuned climate model is known to make it fit worse, and tuning it again repairs most of
+> the damage (Dommenget and Rezny 2018). We count how often this happens to single, correct fixes of wrong code, judged
+> against real measurements. Across three simulators, **X%** look worse straight away and **Y%** still do after
+> re-tuning. Spreading the same amount of data over different places changes that by **Z** points.
 
-If P1 fails, the sentence becomes: "Across three simulators, correct bug fixes rarely look worse once the
-simulator is re-tuned, so a keep-if-better rule is mostly safe as long as it re-tunes." That is worth publishing too, because
-it tells people what to do.
+The first sentence stays in every version, short or long. [02-literature.md](02-literature.md) says what that study did
+and what is left for this one.
+
+If P1 fails, the rest becomes: "Across three simulators, correct bug fixes rarely look worse once the simulator is
+re-tuned, so a keep-if-better rule is mostly safe as long as it re-tunes." That is worth publishing too, because it
+tells people what to do.
 
 ## Passed on to later phases
 
@@ -119,3 +126,5 @@ it tells people what to do.
 |---|---|---|
 | 27 Dec 2026 | "a simulator" became "a tuned simulator" | the effect comes from settings that were tuned around the bug |
 | 27 Dec 2026 | "do re-tuning and varied data make that rarer?" became "how much rarer do re-tuning and varied data make it?" | re-tuning can only lower the share, so a yes/no question had its answer built in |
+| 27 Dec 2026 | the contribution now opens with Dommenget and Rezny (2018) and claims only single fixes to code, judged on real measurements | phase 2 found that their Figure 12b already shows a version of the effect |
+| 27 Dec 2026 | a note that P1 and P2 are expected | same reason |
