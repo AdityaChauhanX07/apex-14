@@ -19,12 +19,14 @@ Share of correct fixes that raise the error on real data by more than 1%, with 9
 - **Loop:** offered only correct fixes, a keep-if-better loop ends with a blocked one in 56% of runs on one circuit or
   one river, 53% on four circuits and 24% on eight rivers.
 - **Control:** on simulated laps, where the planted bug is the only flaw, fixing it never looked worse (0 of 256).
+- **Several fixes at once:** after re-tuning, fixing one bug looks worse in 16% of racing cases, four together in 6%, all
+  five in none. Rivers go 14, 2.5 and 0%.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `run.sh` | downloads the data and rebuilds every table, about 30 minutes on 4 cores |
+| `run.sh` | downloads the data and rebuilds every table, 20 to 30 minutes on 4 cores |
 | `summary.py` | prints every number above from the tables, no download needed |
 | `results/` | the tables, plus `summary.txt` |
 | `code/src/fast.rs` | racing simulator that can hold several bugs at once, with the list of 32 bugs |

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild every pilot result from public data. About 20 minutes on 4 cores, of which 5 are downloads.
+# Rebuild every pilot result from public data. 20 to 30 minutes on 4 cores, of which 5 are downloads.
 # needs: cargo, python3 with numpy pandas requests
 set -e
 here=$(cd "$(dirname "$0")" && pwd)

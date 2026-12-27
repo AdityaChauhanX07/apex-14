@@ -126,3 +126,19 @@ steps = [(x, i) for x in range(1, 32) for i in range(5) if x >> i & 1]
 for label, k in (("one river", "same"), ("eight rivers", "varied")):
     t = u[u.bench == k].pivot_table(index=["run", "set"], columns="sub", values="test", aggfunc="mean")
     print(f"  {label:18s} {ci(np.mean([t[x ^ (1 << i)] > t[x] * 1.01 for x, i in steps], axis=0) * 100)} look worse, {len(t)} bug sets")
+
+
+def at_once(label, d):
+    """share of cases that look worse after re-tuning when k bugs are fixed together"""
+    out = []
+    for _, g in d.groupby("set"):
+        e = dict(zip(g.x, g.before)) | dict(zip([x ^ (1 << b) for x, b in zip(g.x, g.bit)], g.retuned))
+        pairs = [(x, y) for x in range(1, 32) for y in range(x) if x & y == y]
+        out.append([100 * np.mean([e[y] / e[x] - 1 > 0.01 for x, y in pairs if (x ^ y).bit_count() == k]) for k in (1, 2, 3, 4, 5)])
+    print(f"  {label:18s} " + "   ".join(f"{k}: {ci(v)}" for k, v in enumerate(np.transpose(out), 1)))
+
+
+print("\n\n7. FIXING SEVERAL BUGS AT ONCE (after re-tuning, by number of bugs fixed together)\n")
+at_once("racing", r.groupby(["set", "x", "bit"])[["before", "retuned"]].mean().reset_index())
+at_once("one river", riv[riv.bench == "same"])
+at_once("eight rivers", riv[riv.bench == "varied"])
