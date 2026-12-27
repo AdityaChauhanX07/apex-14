@@ -1,0 +1,106 @@
+date,source,query,hits
+2026-12-27,arxiv,id:2612.15494 OR id:2607.18064,2
+2026-12-27,openalex,compensating errors model development fixing one error degrades performance after calibration,19574
+2026-12-27,openalex,correcting a bug in a calibrated model worsens agreement with observations,502
+2026-12-27,openalex,coding error compensated by parameter calibration simulation model,94536
+2026-12-27,openalex,calibration hides software faults in simulation models,3637
+2026-12-27,openalex,compensating errors hydrological model structure parameters right for the wrong reasons,2756
+2026-12-27,openalex,removing model error increases forecast error compensating errors parameterization,17828
+2026-12-27,openalex,bug fix degraded forecast skill retuning numerical weather prediction,14
+2026-12-27,openalex,fault masking multiple faults interaction frequency fixing one fault,9875
+2026-12-27,openalex,software mutants epistasis interactions between mutations program fitness,3165
+2026-12-27,openalex,reciprocal sign epistasis software genetic improvement patches,55
+2026-12-27,openalex,partial fix multi-fault program repair fitness deceptive fewer tests pass,54
+2026-12-27,openalex,mutation testing scientific software numerical model tolerance real data,14399
+2026-12-27,cites,10.1002/2017MS000947 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,31
+2026-12-27,refs,10.1002/2017MS000947 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,29
+2026-12-27,cites,10.1145/3194810.3194812 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,21
+2026-12-27,cites,10.1029/2025EF006318 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,5
+2026-12-27,cites,10.1109/ISSRE.2009.14 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,86
+2026-12-27,refs,10.1029/2025EF006318 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,82
+2026-12-27,cites,10.1029/2025MS005579 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,1
+2026-12-27,cites,10.1109/icrse.2017.8030752 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,2
+2026-12-27,refs,10.1175/BAMS-D-15-00135.1 compensat|bug|coding error|software error|defect|error cancel|right for the wrong|re-?tun|recalibrat|structural error,52
+2026-12-27,arxiv,"abs:""compensating errors"" AND (abs:bug OR abs:calibration OR abs:tuning)",6
+2026-12-27,arxiv,"abs:""autoresearch"" AND (abs:simulator OR abs:simulation OR abs:physics)",16
+2026-12-27,arxiv,"abs:""injected bugs"" AND (abs:scientific OR abs:simulation OR abs:numerical)",4
+2026-12-27,arxiv,"abs:""bug"" AND abs:""recalibration"" AND abs:model",0
+2026-12-27,arxiv,"abs:""epistasis"" AND abs:software",2
+2026-12-27,arxiv,"abs:""calibration"" AND abs:""LLM agents"" AND (abs:simulator OR abs:hydrological OR abs:climate)",51
+2026-12-27,cites,10.1002/2017MS000947 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,2
+2026-12-27,cites,10.1002/2013wr014767 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,9
+2026-12-27,cites,10.1080/03091929.2010.547194 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,4
+2026-12-27,cites,10.1088/0266-5611/30/11/114007 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,103
+2026-12-27,cites,10.1029/2018ms001400 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,37
+2026-12-27,cites,10.1175/BAMS-D-15-00135.1 compensating errors|error compensation|compensate|bug|bugs|coding error|software error|retuning|recalibration|structural error,42
+2026-12-27,arxiv,"abs:""higher order mutants"" OR abs:""higher-order mutants""",4
+2026-12-27,openalex,strongly subsuming higher order mutants fault masking harder to kill,94
+2026-12-27,openalex,ancient numerical daemons of conceptual hydrological modeling,178
+2026-12-27,openalex,numerical errors in hydrological model compensated by calibrated parameter values,10907
+2026-12-27,openalex,improved physical process representation degrades model performance compensating errors sub-process replacement land surface model,4513
+2026-12-27,openalex,Why is it so difficult to represent stably stratified conditions in numerical weather prediction models,7414
+2026-12-27,openalex,Does model performance improve with complexity hydrological models,111479
+2026-12-27,openalex,SWAT source code bug corrected effect on calibrated streamflow recalibration,1
+2026-12-27,openalex,coupling effect mutation testing higher order mutants empirical proportion,5532
+2026-12-27,openalex,bug injection climate model consistency test ensemble detect code errors,160
+2026-12-27,openalex,testing for trustworthiness in scientific software,189149
+2026-12-27,openalex,error in model code discovered after calibration parameters compensated for the bug reassessment,33
+2026-12-27,openalex,Hook Kelly mutation sensitivity testing scientific software,1177
+2026-12-27,openalex,fixing multiple errors in simulation order of corrections performance landscape,18904
+2026-12-27,openalex,verification of simulation models calibrated parameters mask implementation errors agent-based,13238
+2026-12-27,openalex,model improvement leads to worse performance hydrology process realism calibration paradox,34
+2026-12-27,openalex,errors and artefacts in agent-based modelling,93463
+2026-12-27,openalex,compensating errors in crop models calibration replacing one module with more accurate,7794
+2026-12-27,openalex,compensating errors in terrestrial biosphere model photosynthesis respiration calibration wrong structure,169
+2026-12-27,openalex,building energy model calibration injected input errors synthetic truth BESTEST-EX,0
+2026-12-27,openalex,modular model modules swapped improved component worse overall skill calibration compensates,145
+2026-12-27,openalex,LLM agents repairing physics simulation code planted bugs benchmark,111
+2026-12-27,openalex,ablation of bug fixes numerical model each fix separately degraded skill release notes,1492
+2026-12-27,openalex,silent bugs scientific machine learning code LLM agent repair simulation benchmark,289
+2026-12-27,openalex,AI coding agents greedy keep if metric improves local optimum scientific code,3491
+2026-12-27,cites,10.1002/2017MS000947,31
+2026-12-27,cites,10.1029/2025EF006318,5
+2026-12-27,openalex,Do Mutations of Strongly Subsuming Second-Order Mutants Really Mask Each Other,158
+2026-12-27,openalex,AlphaEvolve coding agent for scientific and algorithmic discovery,2222
+2026-12-27,openalex,specification gaming coding agents optimise score instead of intent,1156
+2026-12-27,openalex,large language model discovers hydrological model structure evolving code calibrated to streamflow,283
+2026-12-27,openalex,LLM evolutionary search improves process-based model code fit to observations,4602
+2026-12-27,openalex,autonomous research agents overfit evaluation metric held-out gap keep change if score improves,1021
+2026-12-27,openalex,How do fixes become bugs incorrect bug fixes operating systems,24856
+2026-12-27,openalex,known bug in hydrological model code fixed new version parameters must be recalibrated,22
+2026-12-27,openalex,swapping parameterizations in tuned model unfair comparison retune before comparing schemes,4
+2026-12-27,openalex,error compensation between parameters and model structure land surface model calibration new parameterisation needs retuning,3
+2026-12-27,openalex,importance of recalibrating when comparing model structures ablation of processes hydrology,1643
+2026-12-27,openalex,partly compensating coding errors climate model corrected retuned,164
+2026-12-27,openalex,bug fixes that introduce regressions proportion empirical study,5942
+2026-12-27,openalex,equifinality thesis model calibration parameter sets,3024
+2026-12-27,openalex,lap time simulation parameter identification telemetry validation race car,139
+2026-12-27,openalex,photovoltaic performance model compensating errors validation irradiance temperature,7892
+2026-12-27,openalex,over-tuning climate model overfitting compensating biases development history versions,1550
+2026-12-27,openalex,model improvement rejected because skill score got worse numerical weather prediction development process,593
+2026-12-27,openalex,crop model error compensation multi-variable calibration,12721
+2026-12-27,arxiv,"abs:""compensating"" AND abs:""defects"" AND abs:simulation",55
+2026-12-27,arxiv,"abs:""structural errors"" AND abs:""calibration"" AND abs:""compensate""",2
+2026-12-27,arxiv,"abs:""higher order mutants"" OR abs:""higher-order mutants""",4
+2026-12-27,openalex,perfect model experiment tuning compensating errors replacing perturbed parameters with true values,8180
+2026-12-27,openalex,known structural errors introduced into hydrological model calibration synthetic experiment detect,4321
+2026-12-27,openalex,structural error correction one at a time degrades calibrated model performance real observations,37095
+2026-12-27,openalex,seeded faults simulation model validation against field data calibration,9136
+2026-12-27,openalex,virtual experiment deliberately wrong model structure calibration good fit,3551
+2026-12-27,openalex,fraction of model improvements that degrade skill calibrated model,21226
+2026-12-27,openalex,ESMs development inertia tuned model new parameterization penalised,1
+2026-12-27,openalex,greedy model development one change at a time local optimum model structure search calibration,11660
+2026-12-27,openalex,fault seeding numerical simulation code accuracy tolerance masked by parameter estimation,388
+2026-12-27,openalex,correcting equation error in crop model recalibration effect on prediction accuracy,3128
+2026-12-27,openalex,sign error discovered in widely used model equations effect of correction on calibrated results,16682
+2026-12-27,openalex,implementation errors in published models replicated corrected calibration compensates,28063
+2026-12-27,openalex,"A case for open communication of bugs in climate models, made with ICON",3083
+2026-12-27,web,"""compensating errors"" fixing a bug made model results worse until recalibrated, how often",
+2026-12-27,web,"sign epistasis between software mutations, fixing one bug reduces fitness",
+2026-12-27,web,"LLM agent improves simulator code scored against observations, rejects correct physics change",
+2026-12-27,web,Dommenget Rezny perfect submodel replaced in optimized model,
+2026-12-27,web,"weather or climate model bug fix made simulation worse, retuned, release notes",
+2026-12-27,web,"""compensating bugs"" OR ""compensating defects"" OR ""canceling bugs"" scientific software",
+2026-12-27,web,"coding agent physics simulator, calibration masks bugs, planted bugs benchmark",
+2026-12-27,web,"changelog ""recalibrate"" ""bug fix"" simulation model, previously calibrated parameters",
+2026-12-27,web,LLM agent evolves process-based simulator code to fit observations,
