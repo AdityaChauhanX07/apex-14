@@ -1,0 +1,12 @@
+DIFF Catalunya DownforceLinear 1.656e-6
+DIFF Catalunya DownforceLinear 1.467e-6
+DIFF Monza DownforceLinear 1.429e-6
+DIFF Silverstone DsDouble 1.599e-6
+DIFF Spielberg DownforceLinear 2.979e-6
+DIFF Spielberg DownforceLinear 2.259e-6
+DIFF Spielberg CurvDiameter 1.149e-6
+checked 560 lap x bug x setting combinations: max speed diff 2.98e-6 m/s, max lap time diff 1.91e-7 s; segments per lap 921
+against apex_physics::qss_lap_sim, 31 laps x 2 settings: max speed diff 1.06e-6 m/s, max lap time diff 1.69e-8 s
+one simulation 63.9 us
+tuned 3: quick fit 15.3 ms, 223 sims; quick worse than heavy search by >0.5% in 6/240, >2% in 5, worst 23.8%
+tuned 5: quick fit 27.0 ms, 373 sims; quick worse than heavy search by >0.5% in 10/240, >2% in 10, worst 381.3%

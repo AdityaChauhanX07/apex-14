@@ -1,0 +1,60 @@
+1. HOW A FIX IS JUDGED (each lap or river-year tuned on its own)
+
+racing, 8 dry laps on 4 circuits, 36 bug sets
+  error up more than  0.01%:  straight away  62.8% [55.9, 68.9]   re-tuned  24.9% [20.9, 28.8]
+  error up more than  1.00%:  straight away  54.8% [48.3, 61.2]   re-tuned  16.3% [12.8, 19.8]
+  error up more than  5.00%:  straight away  47.4% [41.5, 52.9]   re-tuned  10.8% [7.9, 13.7]
+  after re-tuning: worse 16%, no clear change 36%, better 48%
+
+rivers, 8 years of one river, 24 bug sets
+  error up more than  0.01%:  straight away  74.5% [68.2, 80.6]   re-tuned  20.3% [16.4, 24.4]
+  error up more than  1.00%:  straight away  69.4% [63.3, 75.4]   re-tuned  14.0% [10.4, 17.6]
+  error up more than  5.00%:  straight away  57.3% [50.3, 63.9]   re-tuned   7.8% [4.7, 10.9]
+  after re-tuning: worse 14%, no clear change 25%, better 61%
+
+rivers, 1 year of each of 8 rivers, 24 bug sets
+  error up more than  0.01%:  straight away  78.3% [72.0, 84.5]   re-tuned  18.9% [14.8, 23.2]
+  error up more than  1.00%:  straight away  72.6% [65.7, 79.1]   re-tuned  12.0% [8.3, 16.0]
+  error up more than  5.00%:  straight away  59.6% [51.9, 67.2]   re-tuned   7.0% [4.4, 9.9]
+  after re-tuning: worse 12%, no clear change 23%, better 65%
+
+by number of planted bugs still in the code (1 to 5), re-tuned, share that looks worse
+  racing          9%    15%    17%    18%    18%
+  one river       8%    11%    15%    17%    18%
+  eight rivers    2%     7%    13%    16%    22%
+
+2. ONE PLACE AGAINST SEVERAL, after re-tuning, paired by bug set (points = one place minus several)
+  rivers, judging run alone, 24 bug sets:   1.9 points [-0.2, 4.1]
+  rivers, all runs, 60 bug sets:   3.8 points [1.8, 5.9]
+  racing, 16 bug sets:  -0.4 points [-1.4, 0.6]
+
+3. KEEP-IF-BETTER LOOP, starts with 5 bugs and is offered only correct fixes
+  racing, 4 circuits bugs left   1.3 [1.1, 1.6]   loops stopped with a fix that raises the error  53.3% [35.0, 71.6]
+  racing, 1 circuit  bugs left   1.5 [1.2, 1.7]   loops stopped with a fix that raises the error  55.8% [39.9, 70.6]
+  one river          bugs left   1.7 [1.3, 2.1]   loops stopped with a fix that raises the error  56.3% [43.0, 69.2]
+  eight rivers       bugs left   1.0 [0.8, 1.4]   loops stopped with a fix that raises the error  24.0% [12.2, 36.9]
+  one river          error on unseen years over 5% above the bug-free version  13.3% [4.1, 25.0]
+  eight rivers       error on unseen years over 5% above the bug-free version   2.8% [0.0, 8.3]
+
+4. CONTROL: simulated laps, the planted bugs are the only flaws
+  1 bug planted: fixing it raises the error in 0 of 256 cases
+  1 of the 5 bugs still in: 0% of correct fixes look worse
+  2 of the 5 bugs still in: 7% of correct fixes look worse
+  3 of the 5 bugs still in: 10% of correct fixes look worse
+  4 of the 5 bugs still in: 12% of correct fixes look worse
+  5 of the 5 bugs still in: 16% of correct fixes look worse
+
+5. ONE GROUP OF SETTINGS SHARED BY THE WHOLE DATA SET
+  bug sets: 24 rivers, 24 racing
+  one river, 8 years:      straight away  61.8% [55.1, 68.2]   re-tuned  13.1% [9.5, 16.7]
+  racing, 4 circuits:      straight away  45.0% [39.3, 50.7]   re-tuned  16.7% [13.0, 20.4]
+  racing, 1 circuit:       straight away  46.4% [40.9, 51.7]   re-tuned  16.8% [13.2, 20.5]
+    Catalunya    re-tuned  16.9% [13.8, 20.2]
+    Monza        re-tuned  15.9% [12.0, 19.9]
+    Silverstone  re-tuned  17.4% [13.4, 21.4]
+    Spielberg    re-tuned  17.1% [13.2, 21.0]
+  racing, one circuit minus four, re-tuned:   0.1 points [-0.7, 0.9]
+
+6. RIVERS, RE-TUNED FIXES SCORED ON YEARS THAT WERE NOT USED FOR TUNING
+  one river           14.0% [10.9, 17.2] look worse, 36 bug sets
+  eight rivers        10.0% [7.1, 12.9] look worse, 36 bug sets
