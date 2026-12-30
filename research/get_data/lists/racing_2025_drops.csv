@@ -1,0 +1,13 @@
+rule,count
+circuits whose map has the right length,14
+not raced that season,0
+wet qualifying,0
+cars leave the map by more than 15 m,-3
+under 8 cars with three clean laps,0
+circuits left,11
+"cars with three clean laps, all circuits",165
+laps: fast laps on soft tyres,977
+laps: a hole of over 1.35 s in the telemetry,-10
+laps: ends over 8 m from where it started,-123
+laps: start line over 10 m from the circuit's median,-56
+"laps kept, up to three a car",583

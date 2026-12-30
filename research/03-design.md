@@ -157,8 +157,9 @@ The counts are those of phase 4, see [04-data.md](04-data.md).
 
 A bug set gets its own places, drawn at random with a fixed seed. **One place** is one lap from each of 8 cars in one
 session, 8 years of one river or 8 years of one solar system. **Varied** is one unit from each of 8 places. Both use the
-same bug set, so they are compared pair by pair. The 8 cars are drawn too, among those with three clean laps. Sunlight is
-slow to download, so each solar system has its years drawn once: 8 and 2 set aside for one place, 1 and 2 for varied data.
+same bug set, so they are compared pair by pair. The 8 cars are drawn too, among those with three clean laps there and one
+on at least 2 circuits the bug set does not use. Sunlight is slow to download, so each solar system has its years drawn
+once: 8 and 2 set aside for one place, 1 and 2 for varied data.
 
 **Data kept apart.** Each group of tuned settings is also scored on data it was never tuned on. These serve only the
 third way of judging and the harm test.
@@ -361,3 +362,5 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | solar: two new year rules, on steady energy and on days above 10 hours | some systems got more panels, one year giving up to 3.3 times another. In others the energy stops at exactly 12 hours at the rated size, a cut-off by the provider. Both would spoil the scores on unseen years. Only the energy records were looked at |
 | 30 Dec 2026 | solar: each system's years are drawn once | the sunlight files take 70 MB of downloads for one system and year |
 | 30 Dec 2026 | trial places: 24 rivers, 6 and 18 solar systems | the design had left the number open |
+| 30 Dec 2026 | racing: a car can only be drawn if it has a clean lap on 2 circuits the bug set does not use | with varied data 1.5% of the drawn cars would otherwise have fewer than two |
+| 30 Dec 2026 | racing: 0.06 s stays for all cars | over all 387 cars and sessions the middle value is 0.055 s. Cars differ by a few hundredths, but two halves of one session hardly agree on it, so most of that is noise |

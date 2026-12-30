@@ -87,18 +87,21 @@ def lag(job):
         hard = (dt > 0.15) & (dt < 0.4) & (u / dt > 20) & (u / dt < 105) & (np.abs(np.diff(np.interp(t, tv, v))) / dt > 8)
         if hard.sum() < 100:
             return None
-        tries = np.arange(-0.2, 0.4, 0.01)
+        tries = np.arange(-0.1, 0.25, 0.005)
         miss = [np.mean(np.clip((np.diff(np.interp(t + a, tv, far))[hard] / dt[hard] - u[hard] / dt[hard]) ** 2, 0, 100)) for a in tries]
         out.append(tries[int(np.argmin(miss))])
-    return out
+        if known is None:
+            cost = np.sqrt(miss[int(np.argmin(np.abs(tries - 0.06)))] / min(miss)) - 1
+    return out + [cost]
 
 
 def racing():
     jobs = sorted(re.match(r"(\d+)_(\d+)_location", f.name).groups() for f in openf1.RAW.glob("*_location.json.gz"))
-    with ProcessPoolExecutor(2) as pool:
+    with ProcessPoolExecutor(4) as pool:
         r = np.array([x for x in pool.map(lag, jobs, chunksize=4) if x])
     print(f"racing: {len(r)} cars and sessions")
     print("  speed stream behind the position stream, s:", quantiles(r[:, 0]))
+    print(f"  how much worse 0.06 s fits than each car's own best: median {np.median(r[:, 4]):.2%}, 95% of cars under {np.quantile(r[:, 4], 0.95):.2%}")
     for k, known in enumerate((0.0, 0.06, 0.11), 1):
         print(f"  made-up positions with a lag of {known:.2f}, found:", quantiles(r[:, k]))
 

@@ -1,11 +1,22 @@
 rivers: 235, missing weather values 0
   our mean flow / CAMELS mean flow: median 1.000, 5 to 95%: 1.000 to 1.000
   our mean rain at the gauge / CAMELS mean rain over the catchment: median 0.976, 5 to 95%: 0.843 to 1.037
-solar: 194 system years
-  day-to-day link between energy and the same day's sunlight: median 0.883, 5 to 95%: 0.699 to 0.961
-  best with the day before: 0, the same day: 194, the day after: 0
-racing: 131 cars and sessions
-  speed stream behind the position stream, s: median 0.060, 5 to 95%: 0.030 to 0.090
+solar: 901 system years
+  day-to-day link between energy and the same day's sunlight: median 0.869, 5 to 95%: 0.617 to 0.968
+  best with the day before: 0, the same day: 901, the day after: 0
+    system 10149, 2022: day before -0.01, same day 0.49, day after 0.02
+    system 10157, 2020: day before 0.09, same day 0.31, day after 0.00
+    system 10187, 2022: day before 0.23, same day 0.42, day after -0.03
+    system 10499, 2020: day before 0.06, same day 0.50, day after -0.08
+    system 11092, 2024: day before 0.24, same day 0.50, day after -0.08
+    system 11329, 2021: day before 0.06, same day 0.50, day after 0.02
+    system 11405, 2024: day before 0.07, same day 0.48, day after -0.02
+    system 11672, 2021: day before 0.11, same day 0.49, day after -0.02
+    system 11870, 2023: day before 0.30, same day 0.50, day after 0.07
+    system 12179, 2024: day before 0.16, same day 0.42, day after -0.05
+racing: 387 cars and sessions
+  speed stream behind the position stream, s: median 0.055, 5 to 95%: 0.025 to 0.090
+  how much worse 0.06 s fits than each car's own best: median 0.03%, 95% of cars under 0.24%
   made-up positions with a lag of 0.00, found: median 0.000, 5 to 95%: 0.000 to 0.000
   made-up positions with a lag of 0.06, found: median 0.060, 5 to 95%: 0.060 to 0.060
   made-up positions with a lag of 0.11, found: median 0.110, 5 to 95%: 0.110 to 0.110
