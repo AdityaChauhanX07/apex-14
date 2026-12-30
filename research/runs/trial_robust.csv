@@ -1,0 +1,689 @@
+simulator,data,change,judged,value,low,high,sets
+racing,one,as in the main results,straight away,0.521875,0.341667,0.69375,12
+racing,one,as in the main results,re-tuned,0.138542,0.03125,0.247451,12
+racing,one,cutoff 0.1%,straight away,0.628125,0.508419,0.759969,12
+racing,one,cutoff 0.1%,re-tuned,0.176042,0.05,0.291329,12
+racing,one,cutoff 0.5%,straight away,0.586458,0.442857,0.730556,12
+racing,one,cutoff 0.5%,re-tuned,0.159375,0.0409091,0.271397,12
+racing,one,cutoff 2%,straight away,0.466667,0.2625,0.660344,12
+racing,one,cutoff 2%,re-tuned,0.0958333,0.0166667,0.1875,12
+racing,one,cutoff 5%,straight away,0.38125,0.166667,0.5975,12
+racing,one,cutoff 5%,re-tuned,0.0614583,0,0.15,12
+racing,one,without wrong sign,straight away,0.561719,0.405605,0.707143,12
+racing,one,without wrong sign,re-tuned,0.148698,0.03125,0.259704,12
+racing,one,without missing term,straight away,0.509028,0.338542,0.694653,12
+racing,one,without missing term,re-tuned,0.129774,0.0291667,0.23818,12
+racing,one,without wrong number,straight away,0.49517,0.232301,0.76186,11
+racing,one,without wrong number,re-tuned,0.114583,0,0.327083,11
+racing,one,without unit mix-up,straight away,0.476515,0.274049,0.6648,11
+racing,one,without unit mix-up,re-tuned,0.138163,0.0104167,0.25463,11
+racing,one,without R01-N2,straight away,0.50125,0.308333,0.702083,10
+racing,one,without R01-N2,re-tuned,0.13,0.00729167,0.268341,10
+racing,one,without R01-N4,straight away,0.530682,0.338653,0.725,11
+racing,one,without R01-N4,re-tuned,0.140909,0.03,0.258333,11
+racing,one,without R01-U1,straight away,0.538889,0.296875,0.725,9
+racing,one,without R01-U1,re-tuned,0.161111,0,0.3,9
+racing,one,without R02-N2,straight away,0.496591,0.33125,0.675,11
+racing,one,without R02-N2,re-tuned,0.131818,0.0291667,0.25,11
+racing,one,without R02-U1,straight away,0.4675,0.309594,0.6375,10
+racing,one,without R02-U1,re-tuned,0.10375,0.00780208,0.181788,10
+racing,one,without R03-N2,straight away,0.50875,0.294514,0.699602,10
+racing,one,without R03-N2,re-tuned,0.11625,0,0.210544,10
+racing,one,without R03-U1,straight away,0.56875,0.333333,0.776344,8
+racing,one,without R03-U1,re-tuned,0.178125,0.0407701,0.3,8
+racing,one,without R04-M1,straight away,0.501389,0.325,0.722583,9
+racing,one,without R04-M1,re-tuned,0.136111,0.0125,0.278571,9
+racing,one,without R04-N1,straight away,0.528409,0.32,0.719318,11
+racing,one,without R04-N1,re-tuned,0.1375,0.0125,0.26093,11
+racing,one,without R04-N2,straight away,0.51125,0.310714,0.721956,10
+racing,one,without R04-N2,re-tuned,0.12,0.0103281,0.215541,10
+racing,one,without R04-S1,straight away,0.506818,0.331941,0.694797,11
+racing,one,without R04-S1,re-tuned,0.128409,0.0208333,0.245833,11
+racing,one,without R04-U1,straight away,0.519444,0.321066,0.70625,9
+racing,one,without R04-U1,re-tuned,0.144444,0.025,0.285417,9
+racing,one,without R05-N3,straight away,0.506818,0.331941,0.694797,11
+racing,one,without R05-N3,re-tuned,0.128409,0.0208333,0.245833,11
+racing,one,without R05-S1,straight away,0.565,0.361389,0.75,10
+racing,one,without R05-S1,re-tuned,0.15625,0.0395032,0.272188,10
+racing,one,without R06-N2,straight away,0.566667,0.345833,0.795833,9
+racing,one,without R06-N2,re-tuned,0.155556,0.0291667,0.3125,9
+racing,one,without R06-U3,straight away,0.490909,0.331944,0.66176,11
+racing,one,without R06-U3,re-tuned,0.126136,0.0291667,0.245,11
+racing,one,without R07-M1,straight away,0.491667,0.308333,0.702536,9
+racing,one,without R07-M1,re-tuned,0.111111,0,0.22,9
+racing,one,without R07-N4,straight away,0.52,0.3,0.719721,10
+racing,one,without R07-N4,re-tuned,0.145,0,0.271052,10
+racing,one,without R07-S1,straight away,0.543182,0.36875,0.725,11
+racing,one,without R07-S1,re-tuned,0.151136,0.04375,0.271429,11
+racing,one,without R08-M2,straight away,0.543182,0.36875,0.725,11
+racing,one,without R08-M2,re-tuned,0.151136,0.04375,0.271429,11
+racing,one,without R08-U1,straight away,0.490909,0.331944,0.66176,11
+racing,one,without R08-U1,re-tuned,0.126136,0.0291667,0.245,11
+racing,one,without R09-N3,straight away,0.542045,0.35625,0.709641,11
+racing,one,without R09-N3,re-tuned,0.151136,0.0416667,0.2625,11
+racing,one,without R10-N1,straight away,0.51125,0.295833,0.69375,10
+racing,one,without R10-N1,re-tuned,0.1225,0,0.208765,10
+racing,one,without R10-U1,straight away,0.51125,0.354687,0.690609,10
+racing,one,without R10-U1,re-tuned,0.13875,0.0428571,0.270833,10
+racing,one,without R10-U2,straight away,0.540909,0.342773,0.733295,11
+racing,one,without R10-U2,re-tuned,0.142045,0.03,0.258333,11
+racing,one,without R10-U3,straight away,0.5225,0.328359,0.720833,10
+racing,one,without R10-U3,re-tuned,0.14125,0.0254375,0.264427,10
+racing,one,without R11-M1,straight away,0.56,0.341667,0.747917,10
+racing,one,without R11-M1,re-tuned,0.15625,0.035,0.271908,10
+racing,one,without R11-N1,straight away,0.5125,0.308333,0.725,10
+racing,one,without R11-N1,re-tuned,0.12625,0,0.2625,10
+racing,one,without R11-N4,straight away,0.511364,0.330219,0.702778,11
+racing,one,without R11-N4,re-tuned,0.139773,0.0175,0.26,11
+racing,one,without R11-S1,straight away,0.55375,0.339062,0.725,10
+racing,one,without R11-S1,re-tuned,0.1575,0.0303867,0.283437,10
+racing,one,without R12-M3,straight away,0.506818,0.331941,0.694797,11
+racing,one,without R12-M3,re-tuned,0.128409,0.0208333,0.245833,11
+racing,one,without R12-S1,straight away,0.543182,0.36875,0.725,11
+racing,one,without R12-S1,re-tuned,0.151136,0.04375,0.271429,11
+racing,one,without R12-S2,straight away,0.54875,0.3375,0.744321,10
+racing,one,without R12-S2,re-tuned,0.155,0.035,0.273866,10
+racing,one,without R13-U2,straight away,0.496591,0.33125,0.675,11
+racing,one,without R13-U2,re-tuned,0.131818,0.0291667,0.25,11
+racing,one,without circuit Budapest,straight away,0.528409,0.32,0.719318,11
+racing,one,without circuit Budapest,re-tuned,0.1375,0.0125,0.26093,11
+racing,one,without circuit MexicoCity,straight away,0.509722,0.295833,0.725,9
+racing,one,without circuit MexicoCity,re-tuned,0.143056,0,0.29612,9
+racing,one,without circuit Montreal,straight away,0.543182,0.36875,0.725,11
+racing,one,without circuit Montreal,re-tuned,0.151136,0.04375,0.271429,11
+racing,one,without circuit Sakhir,straight away,0.482812,0.295833,0.6875,8
+racing,one,without circuit Sakhir,re-tuned,0.120313,0,0.293935,8
+racing,one,without circuit Spielberg,straight away,0.503409,0.316667,0.685988,11
+racing,one,without circuit Spielberg,re-tuned,0.119318,0.0125,0.2,11
+racing,one,without circuit Suzuka,straight away,0.55375,0.339062,0.725,10
+racing,one,without circuit Suzuka,re-tuned,0.1575,0.0303867,0.283437,10
+racing,varied,as in the main results,straight away,0.560417,0.433333,0.653125,12
+racing,varied,as in the main results,re-tuned,0.167708,0.090625,0.235417,12
+racing,varied,cutoff 0.1%,straight away,0.654167,0.577083,0.722917,12
+racing,varied,cutoff 0.1%,re-tuned,0.221875,0.131224,0.292708,12
+racing,varied,cutoff 0.5%,straight away,0.61875,0.508333,0.69375,12
+racing,varied,cutoff 0.5%,re-tuned,0.192708,0.109375,0.264583,12
+racing,varied,cutoff 2%,straight away,0.502083,0.367682,0.609375,12
+racing,varied,cutoff 2%,re-tuned,0.123958,0.0645833,0.189583,12
+racing,varied,cutoff 5%,straight away,0.416667,0.279167,0.536458,12
+racing,varied,cutoff 5%,re-tuned,0.0947917,0.0322917,0.142734,12
+racing,varied,without wrong sign,straight away,0.604601,0.486973,0.680473,12
+racing,varied,without wrong sign,re-tuned,0.172656,0.0929687,0.243229,12
+racing,varied,without missing term,straight away,0.567882,0.432031,0.662674,12
+racing,varied,without missing term,re-tuned,0.13316,0.0675347,0.20556,12
+racing,varied,without wrong number,straight away,0.530114,0.352427,0.671762,11
+racing,varied,without wrong number,re-tuned,0.149242,0.0484811,0.239019,11
+racing,varied,without unit mix-up,straight away,0.497064,0.34621,0.601562,11
+racing,varied,without unit mix-up,re-tuned,0.192708,0.0899284,0.282988,11
+racing,varied,without R01-N2,straight away,0.53875,0.403734,0.638889,10
+racing,varied,without R01-N2,re-tuned,0.14625,0.0677031,0.222727,10
+racing,varied,without R01-N4,straight away,0.569318,0.429167,0.665909,11
+racing,varied,without R01-N4,re-tuned,0.173864,0.090902,0.245,11
+racing,varied,without R01-U1,straight away,0.586111,0.4625,0.696875,9
+racing,varied,without R01-U1,re-tuned,0.181944,0.103125,0.257143,9
+racing,varied,without R02-N2,straight away,0.5375,0.4125,0.629167,11
+racing,varied,without R02-N2,re-tuned,0.155682,0.0791667,0.223864,11
+racing,varied,without R02-U1,straight away,0.515,0.389576,0.604687,10
+racing,varied,without R02-U1,re-tuned,0.14625,0.0625,0.213636,10
+racing,varied,without R03-N2,straight away,0.55,0.404992,0.659735,10
+racing,varied,without R03-N2,re-tuned,0.14375,0.0640625,0.220844,10
+racing,varied,without R03-U1,straight away,0.621875,0.4775,0.723437,8
+racing,varied,without R03-U1,re-tuned,0.201563,0.117857,0.272222,8
+racing,varied,without R04-M1,straight away,0.529167,0.398437,0.645464,9
+racing,varied,without R04-M1,re-tuned,0.136111,0.0583333,0.2175,9
+racing,varied,without R04-N1,straight away,0.563636,0.426136,0.663544,11
+racing,varied,without R04-N1,re-tuned,0.160227,0.0795455,0.235227,11
+racing,varied,without R04-N2,straight away,0.55625,0.408333,0.6625,10
+racing,varied,without R04-N2,re-tuned,0.15875,0.075,0.232143,10
+racing,varied,without R04-S1,straight away,0.552273,0.420824,0.656821,11
+racing,varied,without R04-S1,re-tuned,0.164773,0.0799886,0.2375,11
+racing,varied,without R04-U1,straight away,0.543056,0.401563,0.64375,9
+racing,varied,without R04-U1,re-tuned,0.190278,0.0977273,0.260937,9
+racing,varied,without R05-N3,straight away,0.552273,0.420824,0.656821,11
+racing,varied,without R05-N3,re-tuned,0.164773,0.0799886,0.2375,11
+racing,varied,without R05-S1,straight away,0.5825,0.438885,0.684098,10
+racing,varied,without R05-S1,re-tuned,0.1825,0.0984375,0.255556,10
+racing,varied,without R06-N2,straight away,0.598611,0.433324,0.701576,9
+racing,varied,without R06-N2,re-tuned,0.179167,0.0874687,0.2625,9
+racing,varied,without R06-U3,straight away,0.531818,0.412474,0.615909,11
+racing,varied,without R06-U3,re-tuned,0.1625,0.0784091,0.228125,11
+racing,varied,without R07-M1,straight away,0.523611,0.390278,0.633333,9
+racing,varied,without R07-M1,re-tuned,0.133333,0.053125,0.2125,9
+racing,varied,without R07-N4,straight away,0.55125,0.4125,0.66875,10
+racing,varied,without R07-N4,re-tuned,0.16375,0.08625,0.239293,10
+racing,varied,without R07-S1,straight away,0.579545,0.445455,0.67125,11
+racing,varied,without R07-S1,re-tuned,0.178409,0.098956,0.247727,11
+racing,varied,without R08-M2,straight away,0.579545,0.445455,0.67125,11
+racing,varied,without R08-M2,re-tuned,0.178409,0.098956,0.247727,11
+racing,varied,without R08-U1,straight away,0.531818,0.412474,0.615909,11
+racing,varied,without R08-U1,re-tuned,0.1625,0.0784091,0.228125,11
+racing,varied,without R09-N3,straight away,0.575,0.436361,0.66875,11
+racing,varied,without R09-N3,re-tuned,0.182955,0.10375,0.25,11
+racing,varied,without R10-N1,straight away,0.54625,0.404536,0.661364,10
+racing,varied,without R10-N1,re-tuned,0.16125,0.08,0.2375,10
+racing,varied,without R10-U1,straight away,0.55,0.422727,0.634091,10
+racing,varied,without R10-U1,re-tuned,0.17375,0.0857143,0.2425,10
+racing,varied,without R10-U2,straight away,0.565909,0.435417,0.665909,11
+racing,varied,without R10-U2,re-tuned,0.165909,0.0847135,0.23875,11
+racing,varied,without R10-U3,straight away,0.58375,0.464058,0.68,10
+racing,varied,without R10-U3,re-tuned,0.18125,0.0931818,0.252778,10
+racing,varied,without R11-M1,straight away,0.59875,0.482951,0.69126,10
+racing,varied,without R11-M1,re-tuned,0.1825,0.0987422,0.255005,10
+racing,varied,without R11-N1,straight away,0.555,0.41125,0.669321,10
+racing,varied,without R11-N1,re-tuned,0.15625,0.0677031,0.2375,10
+racing,varied,without R11-N4,straight away,0.552273,0.422917,0.655208,11
+racing,varied,without R11-N4,re-tuned,0.155682,0.08125,0.226136,11
+racing,varied,without R11-S1,straight away,0.57625,0.4275,0.684375,10
+racing,varied,without R11-S1,re-tuned,0.19375,0.111364,0.261364,10
+racing,varied,without R12-M3,straight away,0.552273,0.420824,0.656821,11
+racing,varied,without R12-M3,re-tuned,0.164773,0.0799886,0.2375,11
+racing,varied,without R12-S1,straight away,0.579545,0.445455,0.67125,11
+racing,varied,without R12-S1,re-tuned,0.178409,0.098956,0.247727,11
+racing,varied,without R12-S2,straight away,0.6025,0.475,0.690278,10
+racing,varied,without R12-S2,re-tuned,0.19125,0.105682,0.261364,10
+racing,varied,without R13-U2,straight away,0.5375,0.4125,0.629167,11
+racing,varied,without R13-U2,re-tuned,0.155682,0.0791667,0.223864,11
+racing,varied,without circuit Austin,straight away,0.564583,0.442708,0.658333,12
+racing,varied,without circuit Austin,re-tuned,0.165625,0.090625,0.238542,12
+racing,varied,without circuit Budapest,straight away,0.552083,0.423958,0.653125,12
+racing,varied,without circuit Budapest,re-tuned,0.16875,0.090625,0.238542,12
+racing,varied,without circuit MexicoCity,straight away,0.548958,0.416667,0.639583,12
+racing,varied,without circuit MexicoCity,re-tuned,0.172917,0.1,0.241667,12
+racing,varied,without circuit Montreal,straight away,0.542708,0.416667,0.640625,12
+racing,varied,without circuit Montreal,re-tuned,0.1625,0.0916667,0.236458,12
+racing,varied,without circuit Monza,straight away,0.559375,0.428125,0.646875,12
+racing,varied,without circuit Monza,re-tuned,0.163542,0.0895833,0.235417,12
+racing,varied,without circuit Sakhir,straight away,0.551042,0.429167,0.653125,12
+racing,varied,without circuit Sakhir,re-tuned,0.173958,0.0947917,0.239583,12
+racing,varied,without circuit Spielberg,straight away,0.561458,0.434375,0.653125,12
+racing,varied,without circuit Spielberg,re-tuned,0.158333,0.0854167,0.229167,12
+racing,varied,without circuit Suzuka,straight away,0.564583,0.440625,0.65625,12
+racing,varied,without circuit Suzuka,re-tuned,0.147917,0.0833333,0.214583,12
+rivers,one,as in the main results,straight away,0.635417,0.527083,0.739583,12
+rivers,one,as in the main results,re-tuned,0.161458,0.1,0.221875,12
+rivers,one,cutoff 0.1%,straight away,0.733333,0.628125,0.833333,12
+rivers,one,cutoff 0.1%,re-tuned,0.259375,0.191667,0.323958,12
+rivers,one,cutoff 0.5%,straight away,0.660417,0.55,0.765651,12
+rivers,one,cutoff 0.5%,re-tuned,0.192708,0.122917,0.258333,12
+rivers,one,cutoff 2%,straight away,0.611458,0.505208,0.713542,12
+rivers,one,cutoff 2%,re-tuned,0.117708,0.0666667,0.166667,12
+rivers,one,cutoff 5%,straight away,0.53125,0.411458,0.634401,12
+rivers,one,cutoff 5%,re-tuned,0.06875,0.03125,0.110417,12
+rivers,one,without wrong sign,straight away,0.68316,0.545308,0.815625,12
+rivers,one,without wrong sign,re-tuned,0.158941,0.0841146,0.236458,12
+rivers,one,without missing term,straight away,0.714844,0.60434,0.815799,12
+rivers,one,without missing term,re-tuned,0.186372,0.109635,0.265885,12
+rivers,one,without wrong number,straight away,0.626042,0.504857,0.742014,12
+rivers,one,without wrong number,re-tuned,0.136458,0.0726563,0.201649,12
+rivers,one,without unit mix-up,straight away,0.573264,0.414486,0.721278,12
+rivers,one,without unit mix-up,re-tuned,0.186719,0.108941,0.269618,12
+rivers,one,without W01-N1,straight away,0.617045,0.505,0.726136,11
+rivers,one,without W01-N1,re-tuned,0.147727,0.0860937,0.20875,11
+rivers,one,without W01-N5,straight away,0.620455,0.507292,0.7325,11
+rivers,one,without W01-N5,re-tuned,0.153409,0.08875,0.218196,11
+rivers,one,without W01-S1,straight away,0.654545,0.542708,0.75875,11
+rivers,one,without W01-S1,re-tuned,0.171591,0.106818,0.232955,11
+rivers,one,without W02-S1,straight away,0.654545,0.542708,0.75875,11
+rivers,one,without W02-S1,re-tuned,0.171591,0.106818,0.232955,11
+rivers,one,without W02-U1,straight away,0.614773,0.50728,0.720844,11
+rivers,one,without W02-U1,re-tuned,0.147727,0.0875,0.207955,11
+rivers,one,without W03-M1,straight away,0.644444,0.496429,0.784722,9
+rivers,one,without W03-M1,re-tuned,0.159722,0.0765625,0.2425,9
+rivers,one,without W03-S1,straight away,0.620455,0.507292,0.7325,11
+rivers,one,without W03-S1,re-tuned,0.153409,0.08875,0.218196,11
+rivers,one,without W04-M1,straight away,0.617045,0.505,0.726136,11
+rivers,one,without W04-M1,re-tuned,0.147727,0.0860937,0.20875,11
+rivers,one,without W04-N2,straight away,0.634091,0.515902,0.75,11
+rivers,one,without W04-N2,re-tuned,0.1625,0.0943182,0.229167,11
+rivers,one,without W05-N3,straight away,0.611364,0.503409,0.715016,11
+rivers,one,without W05-N3,re-tuned,0.15,0.0875,0.213542,11
+rivers,one,without W05-S1,straight away,0.6875,0.580665,0.785227,10
+rivers,one,without W05-S1,re-tuned,0.185,0.118736,0.245833,10
+rivers,one,without W05-U2,straight away,0.66,0.536364,0.77375,10
+rivers,one,without W05-U2,re-tuned,0.17375,0.101389,0.242188,10
+rivers,one,without W06-M2,straight away,0.652273,0.538516,0.761364,11
+rivers,one,without W06-M2,re-tuned,0.176136,0.115625,0.236364,11
+rivers,one,without W06-S2,straight away,0.622727,0.507955,0.73625,11
+rivers,one,without W06-S2,re-tuned,0.163636,0.0958333,0.229167,11
+rivers,one,without W07-M2,straight away,0.652273,0.538516,0.761364,11
+rivers,one,without W07-M2,re-tuned,0.176136,0.115625,0.236364,11
+rivers,one,without W07-U1,straight away,0.640909,0.521591,0.753409,11
+rivers,one,without W07-U1,re-tuned,0.157955,0.0916667,0.223958,11
+rivers,one,without W08-S3,straight away,0.654545,0.542708,0.75875,11
+rivers,one,without W08-S3,re-tuned,0.171591,0.106818,0.232955,11
+rivers,one,without W08-U1,straight away,0.661364,0.55375,0.7625,11
+rivers,one,without W08-U1,re-tuned,0.176136,0.114773,0.234384,11
+rivers,one,without W08-U2,straight away,0.652273,0.538516,0.761364,11
+rivers,one,without W08-U2,re-tuned,0.176136,0.115625,0.236364,11
+rivers,one,without W09-M2,straight away,0.661364,0.55375,0.7625,11
+rivers,one,without W09-M2,re-tuned,0.176136,0.114773,0.234384,11
+rivers,one,without W09-U1,straight away,0.634091,0.515902,0.75,11
+rivers,one,without W09-U1,re-tuned,0.1625,0.0943182,0.229167,11
+rivers,one,without W09-U2,straight away,0.640909,0.521591,0.753409,11
+rivers,one,without W09-U2,re-tuned,0.157955,0.0916667,0.223958,11
+rivers,one,without W10-M2,straight away,0.622727,0.507955,0.73625,11
+rivers,one,without W10-M2,re-tuned,0.163636,0.0958333,0.229167,11
+rivers,one,without W10-S3,straight away,0.614773,0.50728,0.720844,11
+rivers,one,without W10-S3,re-tuned,0.147727,0.0875,0.207955,11
+rivers,one,without W10-U1,straight away,0.620455,0.507292,0.7325,11
+rivers,one,without W10-U1,re-tuned,0.153409,0.08875,0.218196,11
+rivers,one,without W11-S1,straight away,0.614773,0.50728,0.720844,11
+rivers,one,without W11-S1,re-tuned,0.147727,0.0875,0.207955,11
+rivers,one,without W11-U1,straight away,0.622727,0.507955,0.73625,11
+rivers,one,without W11-U1,re-tuned,0.163636,0.0958333,0.229167,11
+rivers,one,without W12-U3,straight away,0.654545,0.542708,0.75875,11
+rivers,one,without W12-U3,re-tuned,0.171591,0.106818,0.232955,11
+rivers,one,without W13-N4,straight away,0.656818,0.545,0.7625,11
+rivers,one,without W13-N4,re-tuned,0.168182,0.101134,0.232292,11
+rivers,one,without W14-N1,straight away,0.669444,0.55,0.783344,9
+rivers,one,without W14-N1,re-tuned,0.1875,0.126389,0.248437,9
+rivers,one,without W14-N2,straight away,0.617045,0.505,0.726136,11
+rivers,one,without W14-N2,re-tuned,0.147727,0.0860937,0.20875,11
+rivers,one,without W15-M1,straight away,0.661364,0.55375,0.7625,11
+rivers,one,without W15-M1,re-tuned,0.176136,0.114773,0.234384,11
+rivers,one,without W15-N7,straight away,0.640909,0.521591,0.753409,11
+rivers,one,without W15-N7,re-tuned,0.157955,0.0916667,0.223958,11
+rivers,one,without W16-N1,straight away,0.622727,0.507955,0.73625,11
+rivers,one,without W16-N1,re-tuned,0.163636,0.0958333,0.229167,11
+rivers,one,without W16-N2,straight away,0.617045,0.505,0.726136,11
+rivers,one,without W16-N2,re-tuned,0.147727,0.0860937,0.20875,11
+rivers,one,without W18-M2,straight away,0.638636,0.520455,0.752273,11
+rivers,one,without W18-M2,re-tuned,0.1625,0.0944413,0.229167,11
+rivers,one,without W18-N1,straight away,0.611364,0.503409,0.715016,11
+rivers,one,without W18-N1,re-tuned,0.15,0.0875,0.213542,11
+rivers,one,without W18-U1,straight away,0.656818,0.545,0.7625,11
+rivers,one,without W18-U1,re-tuned,0.168182,0.101134,0.232292,11
+rivers,one,without W19-M1,straight away,0.608333,0.476786,0.7375,9
+rivers,one,without W19-M1,re-tuned,0.15,0.0734319,0.22875,9
+rivers,one,without W19-S1,straight away,0.620455,0.507292,0.7325,11
+rivers,one,without W19-S1,re-tuned,0.153409,0.08875,0.218196,11
+rivers,one,without W19-U1,straight away,0.614773,0.50728,0.720844,11
+rivers,one,without W19-U1,re-tuned,0.147727,0.0875,0.207955,11
+rivers,one,without W20-M1,straight away,0.58625,0.48125,0.688753,10
+rivers,one,without W20-M1,re-tuned,0.13375,0.07375,0.194321,10
+rivers,one,without W20-S1,straight away,0.638636,0.520455,0.752273,11
+rivers,one,without W20-S1,re-tuned,0.1625,0.0944413,0.229167,11
+rivers,one,without W20-U1,straight away,0.656818,0.545,0.7625,11
+rivers,one,without W20-U1,re-tuned,0.168182,0.101134,0.232292,11
+rivers,one,without W20-U2,straight away,0.617045,0.505,0.726136,11
+rivers,one,without W20-U2,re-tuned,0.147727,0.0860937,0.20875,11
+rivers,one,without W21-M1,straight away,0.625,0.485,0.763889,9
+rivers,one,without W21-M1,re-tuned,0.161111,0.078125,0.242187,9
+rivers,one,without W21-S1,straight away,0.6275,0.51125,0.73875,10
+rivers,one,without W21-S1,re-tuned,0.165,0.102778,0.228125,10
+rivers,one,without W21-U2,straight away,0.656818,0.545,0.7625,11
+rivers,one,without W21-U2,re-tuned,0.168182,0.101134,0.232292,11
+rivers,one,without region 02,straight away,0.558333,0.458333,0.660018,9
+rivers,one,without region 02,re-tuned,0.113889,0.0597222,0.167187,9
+rivers,one,without region 03,straight away,0.620455,0.507292,0.7325,11
+rivers,one,without region 03,re-tuned,0.153409,0.08875,0.218196,11
+rivers,one,without region 05,straight away,0.661364,0.55375,0.7625,11
+rivers,one,without region 05,re-tuned,0.176136,0.114773,0.234384,11
+rivers,one,without region 07,straight away,0.654545,0.542708,0.75875,11
+rivers,one,without region 07,re-tuned,0.171591,0.106818,0.232955,11
+rivers,one,without region 08,straight away,0.69375,0.544427,0.826389,8
+rivers,one,without region 08,re-tuned,0.1875,0.104167,0.265625,8
+rivers,one,without region 12,straight away,0.625,0.5,0.75,10
+rivers,one,without region 12,re-tuned,0.165,0.0902778,0.236364,10
+rivers,varied,as in the main results,straight away,0.698958,0.586458,0.807292,12
+rivers,varied,as in the main results,re-tuned,0.113542,0.0635417,0.167708,12
+rivers,varied,cutoff 0.1%,straight away,0.797917,0.686458,0.897917,12
+rivers,varied,cutoff 0.1%,re-tuned,0.232292,0.173958,0.290625,12
+rivers,varied,cutoff 0.5%,straight away,0.738542,0.616667,0.853125,12
+rivers,varied,cutoff 0.5%,re-tuned,0.161458,0.111432,0.211458,12
+rivers,varied,cutoff 2%,straight away,0.663542,0.558333,0.767734,12
+rivers,varied,cutoff 2%,re-tuned,0.0791667,0.0322917,0.130208,12
+rivers,varied,cutoff 5%,straight away,0.584375,0.461458,0.695833,12
+rivers,varied,cutoff 5%,re-tuned,0.0666667,0.0229167,0.114583,12
+rivers,varied,without wrong sign,straight away,0.734809,0.606074,0.856947,12
+rivers,varied,without wrong sign,re-tuned,0.0905382,0.0461806,0.136721,12
+rivers,varied,without missing term,straight away,0.79566,0.673941,0.904523,12
+rivers,varied,without missing term,re-tuned,0.129601,0.0677083,0.199392,12
+rivers,varied,without wrong number,straight away,0.673003,0.544703,0.791495,12
+rivers,varied,without wrong number,re-tuned,0.0909722,0.040625,0.147049,12
+rivers,varied,without unit mix-up,straight away,0.641406,0.491319,0.780473,12
+rivers,varied,without unit mix-up,re-tuned,0.149306,0.0789931,0.229167,12
+rivers,varied,without W01-N1,straight away,0.673864,0.56125,0.7825,11
+rivers,varied,without W01-N1,re-tuned,0.105682,0.0525,0.16375,11
+rivers,varied,without W01-N5,straight away,0.684091,0.564994,0.802083,11
+rivers,varied,without W01-N5,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W01-S1,straight away,0.720455,0.604536,0.829545,11
+rivers,varied,without W01-S1,re-tuned,0.121591,0.0681818,0.177083,11
+rivers,varied,without W02-S1,straight away,0.720455,0.604536,0.829545,11
+rivers,varied,without W02-S1,re-tuned,0.121591,0.0681818,0.177083,11
+rivers,varied,without W02-U1,straight away,0.673864,0.564583,0.780682,11
+rivers,varied,without W02-U1,re-tuned,0.0988636,0.0522727,0.148958,11
+rivers,varied,without W03-M1,straight away,0.701389,0.55,0.85,9
+rivers,varied,without W03-M1,re-tuned,0.0986111,0.040625,0.16375,9
+rivers,varied,without W03-S1,straight away,0.684091,0.564994,0.802083,11
+rivers,varied,without W03-S1,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W04-M1,straight away,0.673864,0.56125,0.7825,11
+rivers,varied,without W04-M1,re-tuned,0.105682,0.0525,0.16375,11
+rivers,varied,without W04-N2,straight away,0.698864,0.576016,0.81875,11
+rivers,varied,without W04-N2,re-tuned,0.110227,0.055,0.169792,11
+rivers,varied,without W05-N3,straight away,0.680682,0.563634,0.794335,11
+rivers,varied,without W05-N3,re-tuned,0.106818,0.055,0.165909,11
+rivers,varied,without W05-S1,straight away,0.7575,0.656818,0.854167,10
+rivers,varied,without W05-S1,re-tuned,0.12875,0.0725,0.1875,10
+rivers,varied,without W05-U2,straight away,0.725,0.59625,0.844444,10
+rivers,varied,without W05-U2,re-tuned,0.10875,0.056804,0.163889,10
+rivers,varied,without W06-M2,straight away,0.707955,0.584714,0.82625,11
+rivers,varied,without W06-M2,re-tuned,0.123864,0.0725,0.179167,11
+rivers,varied,without W06-S2,straight away,0.696591,0.573864,0.816667,11
+rivers,varied,without W06-S2,re-tuned,0.119318,0.065,0.177083,11
+rivers,varied,without W07-M2,straight away,0.707955,0.584714,0.82625,11
+rivers,varied,without W07-M2,re-tuned,0.123864,0.0725,0.179167,11
+rivers,varied,without W07-U1,straight away,0.698864,0.576016,0.818182,11
+rivers,varied,without W07-U1,re-tuned,0.117045,0.062474,0.176136,11
+rivers,varied,without W08-S3,straight away,0.720455,0.604536,0.829545,11
+rivers,varied,without W08-S3,re-tuned,0.121591,0.0681818,0.177083,11
+rivers,varied,without W08-U1,straight away,0.730682,0.625,0.830208,11
+rivers,varied,without W08-U1,re-tuned,0.123864,0.0727273,0.178418,11
+rivers,varied,without W08-U2,straight away,0.707955,0.584714,0.82625,11
+rivers,varied,without W08-U2,re-tuned,0.123864,0.0725,0.179167,11
+rivers,varied,without W09-M2,straight away,0.730682,0.625,0.830208,11
+rivers,varied,without W09-M2,re-tuned,0.123864,0.0727273,0.178418,11
+rivers,varied,without W09-U1,straight away,0.698864,0.576016,0.81875,11
+rivers,varied,without W09-U1,re-tuned,0.110227,0.055,0.169792,11
+rivers,varied,without W09-U2,straight away,0.698864,0.576016,0.818182,11
+rivers,varied,without W09-U2,re-tuned,0.117045,0.062474,0.176136,11
+rivers,varied,without W10-M2,straight away,0.696591,0.573864,0.816667,11
+rivers,varied,without W10-M2,re-tuned,0.119318,0.065,0.177083,11
+rivers,varied,without W10-S3,straight away,0.673864,0.564583,0.780682,11
+rivers,varied,without W10-S3,re-tuned,0.0988636,0.0522727,0.148958,11
+rivers,varied,without W10-U1,straight away,0.684091,0.564994,0.802083,11
+rivers,varied,without W10-U1,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W11-S1,straight away,0.673864,0.564583,0.780682,11
+rivers,varied,without W11-S1,re-tuned,0.0988636,0.0522727,0.148958,11
+rivers,varied,without W11-U1,straight away,0.696591,0.573864,0.816667,11
+rivers,varied,without W11-U1,re-tuned,0.119318,0.065,0.177083,11
+rivers,varied,without W12-U3,straight away,0.720455,0.604536,0.829545,11
+rivers,varied,without W12-U3,re-tuned,0.121591,0.0681818,0.177083,11
+rivers,varied,without W13-N4,straight away,0.720455,0.603409,0.830208,11
+rivers,varied,without W13-N4,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W14-N1,straight away,0.730556,0.606927,0.85,9
+rivers,varied,without W14-N1,re-tuned,0.143056,0.0859375,0.201389,9
+rivers,varied,without W14-N2,straight away,0.673864,0.56125,0.7825,11
+rivers,varied,without W14-N2,re-tuned,0.105682,0.0525,0.16375,11
+rivers,varied,without W15-M1,straight away,0.730682,0.625,0.830208,11
+rivers,varied,without W15-M1,re-tuned,0.123864,0.0727273,0.178418,11
+rivers,varied,without W15-N7,straight away,0.698864,0.576016,0.818182,11
+rivers,varied,without W15-N7,re-tuned,0.117045,0.062474,0.176136,11
+rivers,varied,without W16-N1,straight away,0.696591,0.573864,0.816667,11
+rivers,varied,without W16-N1,re-tuned,0.119318,0.065,0.177083,11
+rivers,varied,without W16-N2,straight away,0.673864,0.56125,0.7825,11
+rivers,varied,without W16-N2,re-tuned,0.105682,0.0525,0.16375,11
+rivers,varied,without W18-M2,straight away,0.701136,0.577494,0.819453,11
+rivers,varied,without W18-M2,re-tuned,0.101136,0.0522727,0.154167,11
+rivers,varied,without W18-N1,straight away,0.680682,0.563634,0.794335,11
+rivers,varied,without W18-N1,re-tuned,0.106818,0.055,0.165909,11
+rivers,varied,without W18-U1,straight away,0.720455,0.603409,0.830208,11
+rivers,varied,without W18-U1,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W19-M1,straight away,0.679167,0.536357,0.820844,9
+rivers,varied,without W19-M1,re-tuned,0.0861111,0.0340909,0.15,9
+rivers,varied,without W19-S1,straight away,0.684091,0.564994,0.802083,11
+rivers,varied,without W19-S1,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W19-U1,straight away,0.673864,0.564583,0.780682,11
+rivers,varied,without W19-U1,re-tuned,0.0988636,0.0522727,0.148958,11
+rivers,varied,without W20-M1,straight away,0.65125,0.539994,0.760424,10
+rivers,varied,without W20-M1,re-tuned,0.09,0.04375,0.14375,10
+rivers,varied,without W20-S1,straight away,0.701136,0.577494,0.819453,11
+rivers,varied,without W20-S1,re-tuned,0.101136,0.0522727,0.154167,11
+rivers,varied,without W20-U1,straight away,0.720455,0.603409,0.830208,11
+rivers,varied,without W20-U1,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without W20-U2,straight away,0.673864,0.56125,0.7825,11
+rivers,varied,without W20-U2,re-tuned,0.105682,0.0525,0.16375,11
+rivers,varied,without W21-M1,straight away,0.695833,0.545833,0.841076,9
+rivers,varied,without W21-M1,re-tuned,0.120833,0.053125,0.190625,9
+rivers,varied,without W21-S1,straight away,0.68875,0.55875,0.815286,10
+rivers,varied,without W21-S1,re-tuned,0.1175,0.0625,0.177778,10
+rivers,varied,without W21-U2,straight away,0.720455,0.603409,0.830208,11
+rivers,varied,without W21-U2,re-tuned,0.117045,0.0625,0.175,11
+rivers,varied,without region 01,straight away,0.698958,0.586458,0.807292,12
+rivers,varied,without region 01,re-tuned,0.113542,0.0635417,0.167708,12
+rivers,varied,without region 02,straight away,0.692708,0.572917,0.80625,12
+rivers,varied,without region 02,re-tuned,0.11875,0.0666667,0.171875,12
+rivers,varied,without region 03,straight away,0.707292,0.60625,0.806276,12
+rivers,varied,without region 03,re-tuned,0.113542,0.059375,0.171875,12
+rivers,varied,without region 05,straight away,0.698958,0.590625,0.805208,12
+rivers,varied,without region 05,re-tuned,0.1125,0.0625,0.166667,12
+rivers,varied,without region 06,straight away,0.692708,0.578125,0.805208,12
+rivers,varied,without region 06,re-tuned,0.114583,0.065625,0.166667,12
+rivers,varied,without region 07,straight away,0.7,0.584375,0.811458,12
+rivers,varied,without region 07,re-tuned,0.121875,0.0739583,0.170833,12
+rivers,varied,without region 08,straight away,0.696875,0.5875,0.801042,12
+rivers,varied,without region 08,re-tuned,0.122917,0.075,0.170833,12
+rivers,varied,without region 12,straight away,0.694792,0.586458,0.802083,12
+rivers,varied,without region 12,re-tuned,0.126042,0.0729167,0.182318,12
+solar,one,as in the main results,straight away,0.628125,0.498304,0.751243,12
+solar,one,as in the main results,re-tuned,0.172917,0.065,0.270313,12
+solar,one,cutoff 0.1%,straight away,0.721875,0.617768,0.85364,12
+solar,one,cutoff 0.1%,re-tuned,0.278125,0.117768,0.416354,12
+solar,one,cutoff 0.5%,straight away,0.671875,0.551389,0.791667,12
+solar,one,cutoff 0.5%,re-tuned,0.202083,0.0775,0.315385,12
+solar,one,cutoff 2%,straight away,0.58125,0.43125,0.728971,12
+solar,one,cutoff 2%,re-tuned,0.147917,0.05,0.244231,12
+solar,one,cutoff 5%,straight away,0.509375,0.377885,0.675,12
+solar,one,cutoff 5%,re-tuned,0.075,0,0.158333,12
+solar,one,without wrong sign,straight away,0.616406,0.372617,0.829731,12
+solar,one,without wrong sign,re-tuned,0.144271,0.0416667,0.267857,12
+solar,one,without missing term,straight away,0.560069,0.396181,0.727059,12
+solar,one,without missing term,re-tuned,0.153993,0.0520833,0.241211,12
+solar,one,without wrong number,straight away,0.686806,0.579545,0.846075,12
+solar,one,without wrong number,re-tuned,0.192361,0.03125,0.365401,12
+solar,one,without unit mix-up,straight away,0.655729,0.48832,0.819674,12
+solar,one,without unit mix-up,re-tuned,0.195052,0.05,0.330664,12
+solar,one,without P01-M1,straight away,0.606818,0.461538,0.738889,11
+solar,one,without P01-M1,re-tuned,0.1625,0.06,0.266667,11
+solar,one,without P02-M1,straight away,0.62875,0.467472,0.771312,10
+solar,one,without P02-M1,re-tuned,0.1825,0.0571429,0.298214,10
+solar,one,without P02-N12,straight away,0.644318,0.506076,0.766667,11
+solar,one,without P02-N12,re-tuned,0.152273,0.06,0.240045,11
+solar,one,without P02-S3,straight away,0.65875,0.544444,0.775,10
+solar,one,without P02-S3,re-tuned,0.1775,0.0555556,0.297917,10
+solar,one,without P03-N3,straight away,0.657955,0.551658,0.766667,11
+solar,one,without P03-N3,re-tuned,0.179545,0.0640625,0.2875,11
+solar,one,without P03-N4,straight away,0.65875,0.508333,0.7775,10
+solar,one,without P03-N4,re-tuned,0.1475,0.05,0.24375,10
+solar,one,without P03-S2,straight away,0.60125,0.466691,0.703125,10
+solar,one,without P03-S2,re-tuned,0.17125,0.0555556,0.26875,10
+solar,one,without P03-U2,straight away,0.63875,0.478125,0.79,10
+solar,one,without P03-U2,re-tuned,0.1825,0.0520072,0.296875,10
+solar,one,without P04-N1,straight away,0.621591,0.484133,0.76,11
+solar,one,without P04-N1,re-tuned,0.172727,0.05,0.28125,11
+solar,one,without P04-N2,straight away,0.630682,0.491667,0.77692,11
+solar,one,without P04-N2,re-tuned,0.179545,0.0571429,0.277826,11
+solar,one,without P05-M1,straight away,0.639773,0.498271,0.76546,11
+solar,one,without P05-M1,re-tuned,0.170455,0.0539479,0.275,11
+solar,one,without P06-M1,straight away,0.623864,0.485477,0.759129,11
+solar,one,without P06-M1,re-tuned,0.160227,0.05,0.260966,11
+solar,one,without P06-S2,straight away,0.644318,0.506076,0.766667,11
+solar,one,without P06-S2,re-tuned,0.152273,0.06,0.240045,11
+solar,one,without P07-M1,straight away,0.65375,0.533674,0.771429,10
+solar,one,without P07-M1,re-tuned,0.1875,0.0583333,0.2975,10
+solar,one,without P07-S1,straight away,0.621591,0.485,0.759531,11
+solar,one,without P07-S1,re-tuned,0.188636,0.0941348,0.285,11
+solar,one,without P07-U2,straight away,0.606818,0.461538,0.738889,11
+solar,one,without P07-U2,re-tuned,0.1625,0.06,0.266667,11
+solar,one,without P08-N1,straight away,0.62125,0.471429,0.775,10
+solar,one,without P08-N1,re-tuned,0.15625,0.04,0.267054,10
+solar,one,without P08-N2,straight away,0.657955,0.551658,0.766667,11
+solar,one,without P08-N2,re-tuned,0.179545,0.0640625,0.2875,11
+solar,one,without P09-M1,straight away,0.62875,0.466354,0.775,10
+solar,one,without P09-M1,re-tuned,0.175,0.05,0.3,10
+solar,one,without P09-S1,straight away,0.607955,0.479167,0.7,11
+solar,one,without P09-S1,re-tuned,0.184091,0.06875,0.279576,11
+solar,one,without P09-U1,straight away,0.630682,0.491667,0.77692,11
+solar,one,without P09-U1,re-tuned,0.179545,0.0571429,0.277826,11
+solar,one,without P09-U2,straight away,0.588889,0.431818,0.75,9
+solar,one,without P09-U2,re-tuned,0.152778,0.04375,0.266667,9
+solar,one,without P10-M1,straight away,0.639773,0.498271,0.76546,11
+solar,one,without P10-M1,re-tuned,0.170455,0.0539479,0.275,11
+solar,one,without P10-N1,straight away,0.621591,0.484133,0.76,11
+solar,one,without P10-N1,re-tuned,0.172727,0.05,0.28125,11
+solar,one,without P10-S1,straight away,0.644318,0.506076,0.766667,11
+solar,one,without P10-S1,re-tuned,0.152273,0.06,0.240045,11
+solar,one,without P10-U2,straight away,0.621591,0.485,0.759531,11
+solar,one,without P10-U2,re-tuned,0.188636,0.0941348,0.285,11
+solar,one,without P11-M1,straight away,0.623864,0.485477,0.759129,11
+solar,one,without P11-M1,re-tuned,0.160227,0.05,0.260966,11
+solar,one,without P11-S1,straight away,0.621591,0.484133,0.76,11
+solar,one,without P11-S1,re-tuned,0.172727,0.05,0.28125,11
+solar,one,without P11-U3,straight away,0.639773,0.498271,0.76546,11
+solar,one,without P11-U3,re-tuned,0.170455,0.0539479,0.275,11
+solar,one,without P12-M3,straight away,0.639773,0.498271,0.76546,11
+solar,one,without P12-M3,re-tuned,0.170455,0.0539479,0.275,11
+solar,one,without P12-U1,straight away,0.657955,0.551658,0.766667,11
+solar,one,without P12-U1,re-tuned,0.179545,0.0640625,0.2875,11
+solar,one,without P12-U3,straight away,0.635227,0.4875,0.765909,11
+solar,one,without P12-U3,re-tuned,0.175,0.0625,0.287023,11
+solar,one,without P13-S1,straight away,0.644318,0.506076,0.766667,11
+solar,one,without P13-S1,re-tuned,0.152273,0.06,0.240045,11
+solar,one,without P13-U1,straight away,0.593056,0.457143,0.705,9
+solar,one,without P13-U1,re-tuned,0.191667,0.05,0.30625,9
+solar,one,without P14-M2,straight away,0.621591,0.485,0.759531,11
+solar,one,without P14-M2,re-tuned,0.188636,0.0941348,0.285,11
+solar,one,without P14-N1,straight away,0.607955,0.479167,0.7,11
+solar,one,without P14-N1,re-tuned,0.184091,0.06875,0.279576,11
+solar,one,without P14-N4,straight away,0.626136,0.487798,0.76,11
+solar,one,without P14-N4,re-tuned,0.170455,0.0567424,0.28125,11
+solar,one,without P14-N5,straight away,0.621591,0.484133,0.76,11
+solar,one,without P14-N5,re-tuned,0.172727,0.05,0.28125,11
+solar,one,without P14-S2,straight away,0.62375,0.473312,0.784007,10
+solar,one,without P14-S2,re-tuned,0.1875,0.05,0.2875,10
+solar,one,without P15-M2,straight away,0.553571,0.390909,0.7,7
+solar,one,without P15-M2,re-tuned,0.205357,0.1,0.316667,7
+solar,one,without P16-N1,straight away,0.62875,0.46875,0.772727,10
+solar,one,without P16-N1,re-tuned,0.1925,0.0909091,0.304167,10
+solar,one,without P16-N2,straight away,0.606818,0.461538,0.738889,11
+solar,one,without P16-N2,re-tuned,0.1625,0.06,0.266667,11
+solar,one,without region 12,straight away,0.62125,0.471429,0.775,10
+solar,one,without region 12,re-tuned,0.15625,0.04,0.267054,10
+solar,one,without region 4,straight away,0.60875,0.46875,0.708448,10
+solar,one,without region 4,re-tuned,0.1925,0.0625,0.292085,10
+solar,one,without region 5,straight away,0.69375,0.6,0.85,4
+solar,one,without region 5,re-tuned,0.165625,0.05,0.3125,4
+solar,varied,as in the main results,straight away,0.673958,0.583333,0.767708,12
+solar,varied,as in the main results,re-tuned,0.1375,0.075,0.204167,12
+solar,varied,cutoff 0.1%,straight away,0.761458,0.686458,0.833333,12
+solar,varied,cutoff 0.1%,re-tuned,0.258333,0.192708,0.326042,12
+solar,varied,cutoff 0.5%,straight away,0.698958,0.608333,0.789583,12
+solar,varied,cutoff 0.5%,re-tuned,0.158333,0.0895833,0.235417,12
+solar,varied,cutoff 2%,straight away,0.628125,0.536458,0.728125,12
+solar,varied,cutoff 2%,re-tuned,0.09375,0.0416667,0.154167,12
+solar,varied,cutoff 5%,straight away,0.571875,0.475,0.678125,12
+solar,varied,cutoff 5%,re-tuned,0.0416667,0.0125,0.0729167,12
+solar,varied,without wrong sign,straight away,0.66875,0.507806,0.805996,12
+solar,varied,without wrong sign,re-tuned,0.126042,0.05625,0.202083,12
+solar,varied,without missing term,straight away,0.652778,0.524306,0.782986,12
+solar,varied,without missing term,re-tuned,0.135764,0.0642361,0.215286,12
+solar,varied,without wrong number,straight away,0.750868,0.675347,0.830295,12
+solar,varied,without wrong number,re-tuned,0.164844,0.0859375,0.250007,12
+solar,varied,without unit mix-up,straight away,0.634896,0.522046,0.743056,12
+solar,varied,without unit mix-up,re-tuned,0.126736,0.0600608,0.204861,12
+solar,varied,without P01-M1,straight away,0.647727,0.5625,0.732297,11
+solar,varied,without P01-M1,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without P02-M1,straight away,0.66875,0.558924,0.78125,10
+solar,varied,without P02-M1,re-tuned,0.145,0.0722222,0.225,10
+solar,varied,without P02-N12,straight away,0.689773,0.593736,0.7875,11
+solar,varied,without P02-N12,re-tuned,0.136364,0.0681818,0.211146,11
+solar,varied,without P02-S3,straight away,0.69875,0.604167,0.797727,10
+solar,varied,without P02-S3,re-tuned,0.165,0.1,0.235,10
+solar,varied,without P03-N3,straight away,0.698864,0.6125,0.787526,11
+solar,varied,without P03-N3,re-tuned,0.15,0.085,0.220833,11
+solar,varied,without P03-N4,straight away,0.71125,0.6125,0.805682,10
+solar,varied,without P03-N4,re-tuned,0.11,0.055,0.17,10
+solar,varied,without P03-S2,straight away,0.6575,0.553409,0.765625,10
+solar,varied,without P03-S2,re-tuned,0.14,0.0681818,0.21875,10
+solar,varied,without P03-U2,straight away,0.68375,0.573214,0.795833,10
+solar,varied,without P03-U2,re-tuned,0.155,0.0832955,0.23125,10
+solar,varied,without P04-N1,straight away,0.676136,0.575,0.778409,11
+solar,varied,without P04-N1,re-tuned,0.140909,0.0727273,0.213636,11
+solar,varied,without P04-N2,straight away,0.680682,0.581818,0.781264,11
+solar,varied,without P04-N2,re-tuned,0.145455,0.0772727,0.218182,11
+solar,varied,without P05-M1,straight away,0.692045,0.597917,0.785006,11
+solar,varied,without P05-M1,re-tuned,0.113636,0.0625,0.166667,11
+solar,varied,without P06-M1,straight away,0.675,0.575,0.777273,11
+solar,varied,without P06-M1,re-tuned,0.131818,0.065,0.205,11
+solar,varied,without P06-S2,straight away,0.689773,0.593736,0.7875,11
+solar,varied,without P06-S2,re-tuned,0.136364,0.0681818,0.211146,11
+solar,varied,without P07-M1,straight away,0.69375,0.601134,0.793059,10
+solar,varied,without P07-M1,re-tuned,0.15,0.08,0.227273,10
+solar,varied,without P07-S1,straight away,0.654545,0.5625,0.7525,11
+solar,varied,without P07-S1,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without P07-U2,straight away,0.647727,0.5625,0.732297,11
+solar,varied,without P07-U2,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without P08-N1,straight away,0.6725,0.563636,0.785,10
+solar,varied,without P08-N1,re-tuned,0.145,0.075,0.222222,10
+solar,varied,without P08-N2,straight away,0.698864,0.6125,0.787526,11
+solar,varied,without P08-N2,re-tuned,0.15,0.085,0.220833,11
+solar,varied,without P09-M1,straight away,0.67875,0.567184,0.792195,10
+solar,varied,without P09-M1,re-tuned,0.15,0.075,0.227778,10
+solar,varied,without P09-S1,straight away,0.657955,0.564583,0.75625,11
+solar,varied,without P09-S1,re-tuned,0.145455,0.0777778,0.216667,11
+solar,varied,without P09-U1,straight away,0.680682,0.581818,0.781264,11
+solar,varied,without P09-U1,re-tuned,0.145455,0.0772727,0.218182,11
+solar,varied,without P09-U2,straight away,0.634722,0.533333,0.738547,9
+solar,varied,without P09-U2,re-tuned,0.116667,0.0416667,0.206272,9
+solar,varied,without P10-M1,straight away,0.692045,0.597917,0.785006,11
+solar,varied,without P10-M1,re-tuned,0.113636,0.0625,0.166667,11
+solar,varied,without P10-N1,straight away,0.676136,0.575,0.778409,11
+solar,varied,without P10-N1,re-tuned,0.140909,0.0727273,0.213636,11
+solar,varied,without P10-S1,straight away,0.689773,0.593736,0.7875,11
+solar,varied,without P10-S1,re-tuned,0.136364,0.0681818,0.211146,11
+solar,varied,without P10-U2,straight away,0.654545,0.5625,0.7525,11
+solar,varied,without P10-U2,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without P11-M1,straight away,0.675,0.575,0.777273,11
+solar,varied,without P11-M1,re-tuned,0.131818,0.065,0.205,11
+solar,varied,without P11-S1,straight away,0.676136,0.575,0.778409,11
+solar,varied,without P11-S1,re-tuned,0.140909,0.0727273,0.213636,11
+solar,varied,without P11-U3,straight away,0.692045,0.597917,0.785006,11
+solar,varied,without P11-U3,re-tuned,0.113636,0.0625,0.166667,11
+solar,varied,without P12-M3,straight away,0.692045,0.597917,0.785006,11
+solar,varied,without P12-M3,re-tuned,0.113636,0.0625,0.166667,11
+solar,varied,without P12-U1,straight away,0.698864,0.6125,0.787526,11
+solar,varied,without P12-U1,re-tuned,0.15,0.085,0.220833,11
+solar,varied,without P12-U3,straight away,0.676136,0.576136,0.778125,11
+solar,varied,without P12-U3,re-tuned,0.145455,0.0791667,0.216667,11
+solar,varied,without P13-S1,straight away,0.689773,0.593736,0.7875,11
+solar,varied,without P13-S1,re-tuned,0.136364,0.0681818,0.211146,11
+solar,varied,without P13-U1,straight away,0.643056,0.533333,0.763544,9
+solar,varied,without P13-U1,re-tuned,0.161111,0.085,0.242857,9
+solar,varied,without P14-M2,straight away,0.654545,0.5625,0.7525,11
+solar,varied,without P14-M2,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without P14-N1,straight away,0.657955,0.564583,0.75625,11
+solar,varied,without P14-N1,re-tuned,0.145455,0.0777778,0.216667,11
+solar,varied,without P14-N4,straight away,0.671591,0.572727,0.775,11
+solar,varied,without P14-N4,re-tuned,0.15,0.0863636,0.21875,11
+solar,varied,without P14-N5,straight away,0.676136,0.575,0.778409,11
+solar,varied,without P14-N5,re-tuned,0.140909,0.0727273,0.213636,11
+solar,varied,without P14-S2,straight away,0.67375,0.56375,0.786111,10
+solar,varied,without P14-S2,re-tuned,0.145,0.0708333,0.225,10
+solar,varied,without P15-M2,straight away,0.583929,0.49,0.673611,7
+solar,varied,without P15-M2,re-tuned,0.15,0.0666667,0.25,7
+solar,varied,without P16-N1,straight away,0.655,0.554545,0.7625,10
+solar,varied,without P16-N1,re-tuned,0.135,0.065,0.2125,10
+solar,varied,without P16-N2,straight away,0.647727,0.5625,0.732297,11
+solar,varied,without P16-N2,re-tuned,0.127273,0.0636364,0.2,11
+solar,varied,without region 10,straight away,0.672917,0.583333,0.765625,12
+solar,varied,without region 10,re-tuned,0.139583,0.075,0.210417,12
+solar,varied,without region 11,straight away,0.673958,0.583333,0.767708,12
+solar,varied,without region 11,re-tuned,0.1375,0.0729167,0.210417,12
+solar,varied,without region 13,straight away,0.671875,0.581224,0.766667,12
+solar,varied,without region 13,re-tuned,0.136458,0.0729167,0.205208,12
+solar,varied,without region 15,straight away,0.673958,0.582292,0.76875,12
+solar,varied,without region 15,re-tuned,0.14375,0.0791667,0.210417,12
+solar,varied,without region 16,straight away,0.671875,0.579167,0.767708,12
+solar,varied,without region 16,re-tuned,0.136458,0.071875,0.208333,12
+solar,varied,without region 20,straight away,0.676042,0.585417,0.769792,12
+solar,varied,without region 20,re-tuned,0.141667,0.0791667,0.208333,12
+solar,varied,without region 3,straight away,0.666667,0.56875,0.766667,12
+solar,varied,without region 3,re-tuned,0.145833,0.0791667,0.220833,12
+solar,varied,without region 5,straight away,0.665625,0.582292,0.752083,12
+solar,varied,without region 5,re-tuned,0.116667,0.0520833,0.191667,12
+solar,varied,without region 6,straight away,0.65625,0.564583,0.755208,12
+solar,varied,without region 6,re-tuned,0.133333,0.0645833,0.208333,12
+solar,varied,without region 7,straight away,0.676042,0.586458,0.769792,12
+solar,varied,without region 7,re-tuned,0.13125,0.0666667,0.202083,12
+solar,varied,without region 8,straight away,0.673958,0.583333,0.767708,12
+solar,varied,without region 8,re-tuned,0.136458,0.075,0.203125,12

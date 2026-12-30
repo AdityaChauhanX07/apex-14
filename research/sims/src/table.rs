@@ -100,9 +100,3 @@ pub fn tune_versions<'a>(
 pub fn flips(n: usize) -> Vec<Vec<usize>> {
     (0..1usize << n).map(|v| (0..n).map(|i| v ^ 1 << i).collect()).collect()
 }
-
-/// fits[unit][version] for all mixes of `bugs`. `series` holds what each unit is tuned to
-pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&str], alone: &Effort, again: &Effort, rounds: usize, seed: u64) -> Vec<Vec<Fit>> {
-    let versions: Vec<Bugs> = mixes(bugs.len()).iter().map(|m| Bugs::new(units.table(), &m.iter().map(|&i| bugs[i]).collect::<Vec<_>>())).collect();
-    tune_versions(versions.len(), units.settings(), |u, v| units.unit(which[u], versions[v]).2, series, &flips(bugs.len()), |_, _| vec![], (alone, again, rounds), seed)
-}

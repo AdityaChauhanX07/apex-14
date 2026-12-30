@@ -1,0 +1,39 @@
+Is the tuning good enough for the reruns of phase 8? check_search <simulator> long <rerun> 12, on trial data.
+The design asks for this test for the mean absolute error only: a better fit by more than 0.5% in no more than 1 of 100.
+
+racing: 12 sets from 22 draws, only sets that count
+  one fit takes 232 ms on one core and 828 calls
+  0 of 100 versions cannot run with any settings and are left out
+  the long search takes 5873 calls
+  it lowers the error by more than 0.5% in 1 of 100, by more than 0.1% in 6, by more than 1% in 0
+    0.81% Suzuka ["R06-N1", "R02-U1"] 14.7399 at [20.932, 0.012, 28663.131, 37251.364, 4.993], long search 14.6211 at [21.337, 0.011, 20923.973, 25734.675, 4.992]
+
+solar: 12 sets from 23 draws, only sets that count
+  one fit takes 190 ms on one core and 706 calls
+  0 of 100 versions cannot run with any settings and are left out
+  the long search takes 5754 calls
+  it lowers the error by more than 0.5% in 0 of 100, by more than 0.1% in 0, by more than 1% in 0
+
+rivers: 12 sets from 37 draws, only sets that count
+  one fit takes 480 ms on one core and 787 calls
+  0 of 100 versions cannot run with any settings and are left out
+  the long search takes 5786 calls
+  it lowers the error by more than 0.5% in 1 of 100, by more than 0.1% in 1, by more than 1% in 1
+    2.63% 06888500 2004 ["W18-N2", "W05-M1", "W16-N1", "W01-N2", "W02-S1"] 0.2821 at [379.194, -20.000, 9.669, 5.461], long search 0.2747 at [325.619, -20.000, 8.737, 5.460]
+
+racing: 12 sets from 22 draws, only sets that count
+  one fit takes 252 ms on one core and 514 calls
+  0 of 100 versions cannot run with any settings and are left out
+  the long search takes 5571 calls
+  it lowers the error by more than 0.5% in 0 of 100, by more than 0.1% in 0, by more than 1% in 0
+  among the 85 versions that explain half of the variance: by more than 0.5% in 0
+
+rivers: 12 sets from 37 draws, only sets that count
+  one fit takes 367 ms on one core and 596 calls
+  0 of 100 versions cannot run with any settings and are left out
+  the long search takes 5690 calls
+  it lowers the error by more than 0.5% in 2 of 100, by more than 0.1% in 3, by more than 1% in 1
+  among the 82 versions that explain half of the variance: by more than 0.5% in 1
+    17.12% 02137727 1994 ["W18-N2", "W05-M1", "W16-N1", "W02-S1"] 1.9274 at [186.820, -8.163, 44.425, 1.521], long search 1.5975 at [18.987, -20.000, 6.859, 1.499]
+    0.57% 08070200 1996 ["W21-U2", "W09-M2", "W02-S1", "W11-U1"] 0.7593 at [15.313, -20.000, 8.907, 19.583], long search 0.7550 at [13.797, -20.000, 7.692, 19.612]
+

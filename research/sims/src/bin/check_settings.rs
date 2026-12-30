@@ -1,27 +1,8 @@
 //! Do the stored settings give the stored errors back? check_settings <tables.jsonl> <settings.jsonl> <simulator> trial|main
 //! Prints only how many differ, never an error itself.
 use rayon::prelude::*;
-use sims::{cases::*, *};
+use sims::{cases::*, lines::*, *};
 use std::collections::HashMap;
-
-/// the numbers of `"name":[...]` in a line, with nothing for a failed run
-fn list(line: &str, name: &str) -> Vec<Option<f64>> {
-    let start = line.find(&format!("\"{name}\":[")).unwrap() + name.len() + 3;
-    let mut depth = 0;
-    let end = line[start..].find(|c| {
-        depth += (c == '[') as i32 - (c == ']') as i32;
-        depth == 0
-    });
-    let inside = line[start..start + end.unwrap()].replace(['[', ']'], "");
-    inside.split(',').map(|x| x.parse().ok()).collect()
-}
-fn word(line: &str, name: &str) -> String {
-    let start = line.find(&format!("\"{name}\":\"")).unwrap() + name.len() + 4;
-    line[start..start + line[start..].find('"').unwrap()].to_string()
-}
-fn head(line: &str) -> String {
-    line.split(',').take(2).collect()
-}
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
@@ -31,9 +12,7 @@ fn main() {
     let (tables, settings, sim) = (read(&a[1]), read(&a[2]), &a[3]);
     let units = Units::load(sim, a[4] == "trial", true);
     let k = units.settings().names.len();
-    let index: HashMap<String, usize> = (0..units.len())
-        .map(|i| (if sim == "racing" { format!("{}_{i}", units.name(i).split('_').next().unwrap()) } else { units.name(i).replace(' ', "_") }, i))
-        .collect();
+    let index = units.index(sim);
     let all: Vec<f64> = tables
         .par_iter()
         .flat_map_iter(|(key, line)| {

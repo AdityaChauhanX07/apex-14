@@ -103,6 +103,11 @@ impl Units {
             Units::Rivers(r) => r.iter().flat_map(|(r, years)| years.iter().map(|y| format!("{} {y}", r.name))).nth(i).unwrap(),
         }
     }
+    /// where to find each unit by the name it has in the plans
+    pub fn index(&self, sim: &str) -> HashMap<String, usize> {
+        let name = |i: usize| if sim == "racing" { format!("{}_{i}", self.name(i).split('_').next().unwrap()) } else { self.name(i).replace(' ', "_") };
+        (0..self.len()).map(|i| (name(i), i)).collect()
+    }
     /// n different places, then a type, then a bug of that type
     pub fn draw(&self, n: usize, rng: &mut StdRng) -> Vec<&'static str> {
         self.table()

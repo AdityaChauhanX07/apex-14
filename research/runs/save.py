@@ -1,6 +1,6 @@
 """Keep the tables of the main runs safe while they are being made.
 
-  python save.py main          pack the sets finished since the last time into raw/parts/, for each simulator
+  python save.py main          pack the sets finished since the last time into raw/parts/, for each simulator and rerun
   python save.py main join     put data/runs/ together again from the parts, on a new machine
 
 Parts hold the lines of the tables in the order they were made, so the program `experiment` can go on from there. The
@@ -38,8 +38,8 @@ def pack(name, lines):
         f.writelines(lines)
 
 
-for sim in ("racing", "rivers", "solar"):
-    name = f"{RUN}_{sim}"
+found = {p.name.split(".")[0] for p in (*runs.glob(f"{RUN}_*.jsonl"), *parts.glob(f"{RUN}_*.jsonl.xz"))}
+for name in sorted(n for n in found if not n.endswith("_settings")):
     done = saved(name)
     if JOIN:
         if done:
@@ -61,4 +61,4 @@ for sim in ("racing", "rivers", "solar"):
         assert saved(name) == now
     sets = [d for d in map(json.loads, now) if d.get("kind", "one") == "one" and "set" in d]
     if sets:
-        print(f"{sim}: {len(sets)} bug sets drawn, {sum(d['counts'] for d in sets)} count, {len(new)} new lines saved")
+        print(f"{name[len(RUN) + 1:].replace('_', ' ')}: {len(sets)} bug sets drawn, {sum(d['counts'] for d in sets)} count, {len(new)} new lines saved")

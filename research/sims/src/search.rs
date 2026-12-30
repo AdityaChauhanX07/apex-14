@@ -86,15 +86,12 @@ struct Search<'a> {
 }
 
 impl Search<'_> {
-    /// sum of squared errors of eight groups of settings. The series stay in `out`
+    /// sum of squared (or absolute) errors of eight groups of settings. The series stay in `out`
     fn eight(&mut self, q: &[X; L]) -> [f64; L] {
         let x = q.map(|q| from_scale(self.s, &q));
         let v: [V; K] = std::array::from_fn(|i| V::from(std::array::from_fn::<f64, L, _>(|l| x[l][i])));
         let mut sum = self.m.run(&v, &mut self.out, &mut self.room);
-        for (o, &y) in self.out.iter().zip(self.y) {
-            let d = *o - y;
-            sum += d * d;
-        }
+        add_up(self.m, &self.out, self.y, &mut sum);
         self.calls += 1;
         sum.to_array().map(|s| if s.is_finite() { s } else { NONE })
     }
@@ -137,15 +134,18 @@ impl Search<'_> {
             let width = at(to) - at(from);
             (to, from, if width == 0.0 { 0.0 } else { 1.0 / width })
         });
+        // for absolute errors every point is divided by the size of its error, which makes the squares absolute values
+        let least = if self.m.absolute() { 0.01 * r.iter().map(|r| r.abs()).sum::<f64>() / r.len() as f64 + 1e-300 } else { 0.0 };
         let (mut h, mut g) = ([[0.0; K]; K], [0.0; K]);
         for ((o, y), &r) in self.out.iter().zip(self.y).zip(r) {
             let o = o.as_array();
             let get = |i: usize| if i == 8 { r + y } else { o[i] };
             let j: X = std::array::from_fn(|a| if a < k && pair[a].2 != 0.0 { (get(pair[a].0) - get(pair[a].1)) * pair[a].2 } else { 0.0 });
+            let weight = if least > 0.0 { 1.0 / r.abs().max(least) } else { 1.0 };
             for a in 0..k {
-                g[a] -= j[a] * r;
+                g[a] -= j[a] * r * weight;
                 for b in 0..=a {
-                    h[a][b] += j[a] * j[b];
+                    h[a][b] += j[a] * j[b] * weight;
                 }
             }
         }
@@ -254,6 +254,22 @@ impl Search<'_> {
     }
 }
 
+fn add_up(m: &dyn Model, out: &[V], y: &[f64], sum: &mut V) {
+    if m.absolute() {
+        out.iter().zip(y).for_each(|(o, &y)| *sum += (*o - y).abs());
+    } else {
+        for (o, &y) in out.iter().zip(y) {
+            let d = *o - y;
+            *sum += d * d;
+        }
+    }
+}
+/// the error of one point, from the sum over all of them
+fn typical(m: &dyn Model, sum: f64) -> f64 {
+    let mean = sum / m.len() as f64;
+    if m.absolute() { mean } else { mean.sqrt() }
+}
+
 fn lowest(v: &[f64; L]) -> usize {
     (0..L).min_by(|&a, &b| v[a].total_cmp(&v[b])).unwrap()
 }
@@ -339,23 +355,20 @@ fn spread(h: &[X; K], rise: f64, k: usize) -> [X; K] {
     c
 }
 
-/// Which of these settings fits `y` best, its RMS error and the calls it took. None if all of them fail.
+/// Which of these settings fits `y` best, its error and the calls it took. None if all of them fail.
 pub fn best_of(m: &dyn Model, y: &[f64], x: &[X]) -> Option<(usize, f64, usize)> {
     let (mut out, mut room, mut best) = (vec![], vec![], None);
     for (part, eight) in x.chunks(L).enumerate() {
         let v: [V; K] = std::array::from_fn(|i| V::from(std::array::from_fn::<f64, L, _>(|l| eight[l.min(eight.len() - 1)][i])));
         let mut sum = m.run(&v, &mut out, &mut room);
-        for (o, &y) in out.iter().zip(y) {
-            let d = *o - y;
-            sum += d * d;
-        }
+        add_up(m, &out, y, &mut sum);
         for (l, e) in sum.to_array()[..eight.len()].iter().enumerate() {
             if e.is_finite() && best.map_or(true, |(_, b)| *e < b) {
                 best = Some((part * L + l, *e));
             }
         }
     }
-    best.map(|(i, e)| (i, (e / y.len() as f64).sqrt(), x.len().div_ceil(L)))
+    best.map(|(i, e)| (i, typical(m, e), x.len().div_ceil(L)))
 }
 
 /// Best settings for the series `y`. `starts` are tried first, next to the untuned settings.
@@ -455,5 +468,5 @@ pub fn tune(m: &dyn Model, s: &Settings, y: &[f64], starts: &[X], e: &Effort, se
             }
         }
     }
-    Fit { x: from_scale(s, &best.1), error: (best.0 / y.len() as f64).sqrt(), calls: f.calls }
+    Fit { x: from_scale(s, &best.1), error: typical(m, best.0), calls: f.calls }
 }

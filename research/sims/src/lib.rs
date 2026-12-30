@@ -2,7 +2,9 @@
 //!
 //! Everything that depends on the settings is worked out for eight groups of settings at once (`V`).
 pub mod cases;
+pub mod changes;
 pub mod data;
+pub mod lines;
 pub mod places;
 pub mod racing;
 pub mod rivers;
@@ -98,6 +100,10 @@ pub trait Model: Sync {
     /// Fills `out` with the scored series for eight groups of settings. The result is 0 for a run that worked and NaN for
     /// one in which any step gave a number that is not finite.
     fn run(&self, x: &[V; K], out: &mut Vec<V>, room: &mut Vec<V>) -> V;
+    /// scored by the mean absolute error instead of the root mean square, for one of the reruns
+    fn absolute(&self) -> bool {
+        false
+    }
 }
 
 /// one run with one group of settings, None if it failed

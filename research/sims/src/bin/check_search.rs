@@ -1,12 +1,13 @@
-//! Is the tuning good enough? check_search <simulator> known|long [drawn] [sets]
+//! Is the tuning good enough? check_search <simulator> known|long [drawn] [absolute|flow|three] [sets]
 //!
 //! known: a version with 0 to 5 bugs makes up the data at random settings. Does tuning that version find them again?
 //! long:  whole bug sets are tuned on real trial data the way the study does it, then random versions with 0 to 5 bugs
 //!        among them get a search about ten times as long. How often does it find something better?
-//! Only bug sets that count in the study are used (design, section 2), or with "drawn" all sets as they are drawn.
+//! Only bug sets that count in the study are used (design, section 2), or with "drawn" all sets as they are drawn. With the
+//! name of a rerun of section 9 the long test is done on that rerun, on 100 cases.
 use rand::{rngs::StdRng, Rng, SeedableRng};
 use rayon::prelude::*;
-use sims::{cases::*, search::*, table::*, *};
+use sims::{cases::*, changes::*, search::*, table::*, *};
 use std::time::Instant;
 
 struct Set {
@@ -18,7 +19,8 @@ struct Set {
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let units = Units::trial(&a[1]);
-    let s = units.settings();
+    let change = a.iter().map(|x| Change::named(x)).find(|c| *c != Change::Nothing).unwrap_or(Change::Nothing);
+    let s = &change.settings(&units);
     let k = s.names.len();
     let known = a[2] == "known";
     let all = a.iter().any(|x| x == "drawn");
@@ -29,7 +31,7 @@ fn main() {
         let (eight, bugs) = (units.eight(chosen.len() % 2 == 0, &mut rng), units.draw(5, &mut rng));
         drawn += 1;
         if all || counts(&units, &eight, &bugs, &ALONE, drawn as u64) {
-            let series = eight.iter().map(|&u| units.unit(u, Bugs::default()).1).collect();
+            let series = eight.iter().map(|&u| change.unit(&units, u, Bugs::default()).0).collect();
             chosen.push(Set { eight, bugs, series });
         }
     }
@@ -46,7 +48,7 @@ fn main() {
     let shown = |u: usize| units.name(u).split('_').take(if a[1] == "racing" { 1 } else { 9 }).collect::<Vec<_>>().join("_");
     let names = |set: &Set, v: usize| -> Vec<&'static str> { mixes[v].iter().map(|&i| set.bugs[i]).collect() };
     let mut cases: Vec<(usize, usize, usize, X)> = vec![];
-    for i in 0..if known { 200 } else { 300 } {
+    for i in 0..if known { 200 } else if change == Change::Nothing { 300 } else { 100 } {
         let (set, u) = (i % sets, if known { i / sets } else { rng.gen_range(0..8) });
         let mut v = version(&mut rng);
         let mut x = [0.0; K];
@@ -72,7 +74,10 @@ fn main() {
     }
 
     let t = Instant::now();
-    let fits: Vec<Vec<Vec<Fit>>> = chosen.iter().enumerate().map(|(i, c)| tune_all(&units, &c.eight, &c.series, &c.bugs, &ALONE, &AGAIN, ROUNDS, 5000 + i as u64)).collect();
+    let fits: Vec<Vec<Vec<Fit>>> = chosen.iter().enumerate().map(|(i, c)| {
+        let versions: Vec<Bugs> = (0..32).map(|v| Bugs::new(units.table(), &names(c, v))).collect();
+        tune_versions(32, s, |u, v| change.unit(&units, c.eight[u], versions[v]).1, &c.series, &flips(5), |_, _| vec![], (&ALONE, &AGAIN, ROUNDS), 5000 + i as u64)
+    }).collect();
     let n = (sets * 256) as f64;
     println!("  one fit takes {:.0} ms on one core and {:.0} calls", t.elapsed().as_secs_f64() * 1000.0 * rayon::current_num_threads() as f64 / n, fits.iter().flatten().flatten().map(|f| f.calls as f64).sum::<f64>() / n);
 
@@ -92,10 +97,10 @@ fn main() {
             .enumerate()
             .map(|(i, &(set, u, v, _))| {
                 let (c, f) = (&chosen[set], &fits[set][u][v]);
-                let (_, y, m) = units.unit(c.eight[u], Bugs::new(units.table(), &names(c, v)));
+                let (y, m) = change.unit(&units, c.eight[u], Bugs::new(units.table(), &names(c, v)));
                 let l = tune(&*m, s, &y, &[f.x], &LONG, 9000 + i as u64);
                 let gain = if f.error.is_finite() { 1.0 - l.error / f.error } else if l.error.is_finite() { 1.0 } else { 0.0 };
-                (gain, l.error.powi(2) < 0.5 * variance(&y), l.calls, format!("{} {:?} {:.4} at {:.3?}, long search {:.4} at {:.3?}", shown(c.eight[u]), names(c, v), f.error, &f.x[..k], l.error, &l.x[..k]), l.error.is_finite())
+                (gain, change != Change::Absolute && l.error.powi(2) < 0.5 * variance(&y), l.calls, format!("{} {:?} {:.4} at {:.3?}, long search {:.4} at {:.3?}", shown(c.eight[u]), names(c, v), f.error, &f.x[..k], l.error, &l.x[..k]), l.error.is_finite())
             })
             .collect();
         let tried = better.len();
