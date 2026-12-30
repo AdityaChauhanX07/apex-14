@@ -1,0 +1,83 @@
+check_search racing long 25
+racing: 25 sets from 57 draws, only sets that count
+  one fit takes 86 ms on one core and 546 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5743 calls
+  it lowers the error by more than 0.5% in 1 of 300, by more than 0.1% in 15, by more than 1% in 0
+  among the 289 versions that explain half of the variance: by more than 0.5% in 1
+    0.60% Monza ["R05-U2", "R07-M1", "R11-S1", "R03-U1"] 5.8616 at [0.570, 1.605, 13608.565, 60206.206, 1.420], long search 5.8264 at [0.640, 1.515, 13076.504, 18022.130, 1.381]
+
+check_search racing long drawn 25
+racing: 25 sets from 25 draws, as drawn
+  one fit takes 82 ms on one core and 508 calls
+  18 of 300 versions cannot run with any settings and are left out
+  the long search takes 5707 calls
+  it lowers the error by more than 0.5% in 1 of 282, by more than 0.1% in 6, by more than 1% in 0
+  among the 203 versions that explain half of the variance: by more than 0.5% in 0
+    0.62% Austin ["R10-U1", "R09-U2", "R04-S1", "R13-S1"] 19.3115 at [25.000, 0.012, 11127.442, 52921.350, 4.393], long search 19.1912 at [18.326, 0.010, 855.663, 5699.308, 2.347]
+
+check_search racing known drawn 25
+racing: 25 sets from 25 draws, as drawn
+  one fit takes 84 ms on one core and 529 calls
+  known answer found to within 0.1% of the average value: 199 of 200
+    0.59% Suzuka ["R05-M1", "R06-N1"] true [2.558, 1.463, 15900.757, 23633.242, 1.153] found [2.495, 1.461, 21161.973, 12289.345, 1.152]
+
+check_search rivers long 25
+rivers: 25 sets from 84 draws, only sets that count
+  one fit takes 154 ms on one core and 561 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5677 calls
+  it lowers the error by more than 0.5% in 1 of 300, by more than 0.1% in 3, by more than 1% in 1
+  among the 253 versions that explain half of the variance: by more than 0.5% in 0
+    1.10% 08070200 2010 ["W01-M1", "W11-S1", "W10-S2", "W15-N5", "W08-U2"] 0.2860 at [1024.597, 20.000, 232.527, 3.089], long search 0.2829 at [1071.469, 20.000, 190.077, 3.084]
+
+check_search rivers long drawn 25
+rivers: 25 sets from 25 draws, as drawn
+  one fit takes 157 ms on one core and 575 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5670 calls
+  it lowers the error by more than 0.5% in 8 of 300, by more than 0.1% in 13, by more than 1% in 6
+  among the 170 versions that explain half of the variance: by more than 0.5% in 0
+    4.86% 07291000 2003 ["W12-S1", "W07-N2", "W13-N2", "W21-U2", "W18-N3"] 1.0808 at [4947.886, 6.097, 2.242, 19.525], long search 1.0282 at [5000.000, 4.708, 1.643, 12.426]
+    3.00% 07291000 1993 ["W18-S3", "W11-S1", "W03-N3"] 0.8998 at [130.472, -0.285, 899.872, 1.651], long search 0.8728 at [150.726, -0.843, 680.458, 1.448]
+    2.95% 06918460 2014 ["W09-S2", "W06-M2", "W03-S1", "W16-N1"] 0.4104 at [4731.381, -20.000, 10.652, 6.566], long search 0.3983 at [4999.708, -19.949, 9.844, 3.522]
+    2.16% 05503800 1992 ["W09-U1", "W12-S1", "W19-U1"] 0.4926 at [65.217, 0.024, 1000.000, 20.000], long search 0.4820 at [14.873, 7.619, 997.789, 16.277]
+    2.05% 07291000 1998 ["W15-M1", "W18-S3", "W01-M1", "W11-S1", "W03-N3"] 1.0203 at [224.249, -0.617, 993.955, 1.934], long search 0.9994 at [231.365, -0.159, 789.056, 1.990]
+    2.03% 05503800 1999 ["W18-M2", "W09-U1", "W12-S1", "W19-U1"] 0.7867 at [28.392, 5.088, 948.019, 19.304], long search 0.7707 at [18.347, 7.985, 968.472, 18.887]
+    0.78% 05503800 2002 ["W18-M2", "W03-N1", "W09-U1", "W12-S1"] 0.7103 at [48.443, 1.848, 329.066, 20.000], long search 0.7047 at [46.739, 1.849, 289.315, 20.000]
+    0.62% 05503800 2006 ["W18-M2", "W03-N1", "W09-U1", "W12-S1"] 0.4155 at [1138.065, 1.190, 89.717, 20.000], long search 0.4129 at [234.590, 1.375, 55.114, 19.285]
+
+check_search rivers known 25
+rivers: 25 sets from 76 draws, only sets that count
+  one fit takes 148 ms on one core and 580 calls
+  known answer found to within 0.1% of the average value: 200 of 200
+
+check_search rivers known drawn 25
+rivers: 25 sets from 25 draws, as drawn
+  one fit takes 158 ms on one core and 588 calls
+  known answer found to within 0.1% of the average value: 197 of 200
+    24.71% 12025700 1997 ["W16-N1", "W19-S1", "W13-N1"] true [528.443, -1.514, 73.884, 3.183] found [2791.704, -3.640, 86.704, 2.739]
+    6.27% 12025700 2001 ["W16-N1", "W15-M2", "W05-U2", "W19-S1", "W13-N1"] true [180.244, -0.421, 98.228, 1.039] found [188.670, -0.553, 108.335, 0.543]
+    2.75% 12025700 2003 ["W09-S1", "W16-N1", "W05-U2", "W19-S1"] true [254.665, -0.211, 62.083, 2.072] found [208.329, -0.291, 66.861, 0.500]
+
+check_search solar long 25
+solar: 25 sets from 52 draws, only sets that count
+  one fit takes 94 ms on one core and 573 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5683 calls
+  it lowers the error by more than 0.5% in 0 of 300, by more than 0.1% in 0, by more than 1% in 0
+  among the 286 versions that explain half of the variance: by more than 0.5% in 0
+
+check_search solar long drawn 25
+solar: 25 sets from 25 draws, as drawn
+  one fit takes 66 ms on one core and 521 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5654 calls
+  it lowers the error by more than 0.5% in 0 of 300, by more than 0.1% in 1, by more than 1% in 0
+  among the 185 versions that explain half of the variance: by more than 0.5% in 0
+
+check_search solar known drawn 25
+solar: 25 sets from 25 draws, as drawn
+  one fit takes 94 ms on one core and 579 calls
+  known answer found to within 0.1% of the average value: 200 of 200
+

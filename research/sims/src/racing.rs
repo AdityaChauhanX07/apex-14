@@ -1,5 +1,5 @@
 //! apex-14's point-mass lap simulator (crates/apex-physics/src/qss.rs), rebuilt from the listed equations.
-use crate::{places::*, Bugs, Model, Settings, K, V};
+use crate::{places::*, Bugs, Model, Scale, Settings, K, V};
 
 pub mod constants {
     //! the f1_2024_calibrated car in crates/apex-physics/src/car_params.rs
@@ -22,7 +22,7 @@ pub const SETTINGS: Settings = Settings {
     untuned: [2.8, 1.1, 11000.0, 25000.0, 1.55],
     low: [0.05, 0.01, 550.0, 2500.0, 0.5],
     high: [25.0, 8.0, 66000.0, 125000.0, 5.0],
-    step: [0.0; 5],
+    scale: [Scale::Log; 5],
 };
 
 /// one lap: the line the car drove, and where on it the speed is read

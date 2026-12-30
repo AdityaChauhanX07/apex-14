@@ -1,0 +1,127 @@
+racing trial: 432 units, explained variance: median 96.5%, 5 to 95%: 84.7 to 98.6%, under half 0
+    Cl: median 2.8582, 5 to 95%: 1.6152 to 4.8660, at the lower limit 1, at the upper 0
+    Cd: median 1.2402, 5 to 95%: 1.0847 to 1.4546, at the lower limit 0, at the upper 0
+    Fe: median 10000.2920, 5 to 95%: 9182.9450 to 10951.2984, at the lower limit 0, at the upper 0
+    Fb: median 20651.8939, 5 to 95%: 15871.3799 to 26051.8641, at the lower limit 0, at the upper 0
+    mu: median 2.2010, 5 to 95%: 1.6112 to 2.9540, at the lower limit 0, at the upper 0
+racing main: 583 units, explained variance: median 96.1%, 5 to 95%: 83.2 to 98.3%, under half 0
+    Cl: median 2.9947, 5 to 95%: 1.5195 to 6.3633, at the lower limit 0, at the upper 2
+    Cd: median 1.2502, 5 to 95%: 1.0914 to 1.6652, at the lower limit 0, at the upper 0
+    Fe: median 10040.1413, 5 to 95%: 9208.2122 to 11975.0598, at the lower limit 0, at the upper 0
+    Fb: median 20599.9146, 5 to 95%: 15156.0511 to 26585.4705, at the lower limit 1, at the upper 0
+    mu: median 2.1861, 5 to 95%: 1.4930 to 3.2217, at the lower limit 0, at the upper 4
+
+rivers trial: 598 units, explained variance: median 77.1%, 5 to 95%: 55.6 to 90.7%, under half 14
+    02152100: 1 of 25
+    02479560: 3 of 25
+    05503800: 1 of 25
+    06918460: 1 of 25
+    07291000: 1 of 23
+    08070000: 1 of 25
+    08070200: 2 of 25
+    08175000: 1 of 25
+    08178880: 3 of 25
+    x1: median 490.4229, 5 to 95%: 102.0387 to 3175.6456, at the lower limit 4, at the upper 9
+    x2: median -1.3683, 5 to 95%: -10.2255 to 1.0132, at the lower limit 11, at the upper 0
+    x3: median 37.3362, 5 to 95%: 9.5750 to 139.0443, at the lower limit 0, at the upper 1
+    x4: median 1.9708, 5 to 95%: 1.2022 to 3.4486, at the lower limit 0, at the upper 0
+rivers main: 5250 units, explained variance: median 78.7%, 5 to 95%: 53.3 to 92.3%, under half 194
+    01580000: 1 of 25
+    01583500: 3 of 25
+    01591400: 1 of 25
+    01639500: 1 of 25
+    01669000: 1 of 25
+    01669520: 1 of 25
+    02027000: 1 of 25
+    02046000: 1 of 25
+    02053800: 1 of 25
+    02059500: 2 of 25
+    02074500: 1 of 25
+    02077200: 1 of 25
+    02125000: 1 of 21
+    02198100: 6 of 25
+    02202600: 1 of 25
+    02216180: 1 of 25
+    02231342: 3 of 25
+    02235200: 5 of 25
+    02246000: 1 of 25
+    02296500: 1 of 25
+    02297155: 1 of 25
+    02298123: 1 of 25
+    02299950: 1 of 25
+    02310947: 6 of 25
+    02312200: 11 of 25
+    02324400: 4 of 25
+    02327100: 1 of 25
+    02350900: 1 of 25
+    02361000: 1 of 25
+    02363000: 1 of 25
+    02481000: 2 of 24
+    02481510: 2 of 25
+    03159540: 1 of 25
+    03170000: 1 of 25
+    03241500: 1 of 25
+    03456500: 1 of 25
+    05487980: 2 of 25
+    05489000: 4 of 25
+    05495000: 2 of 25
+    05507600: 2 of 25
+    05508805: 2 of 25
+    05514500: 1 of 25
+    05591550: 1 of 25
+    05592050: 1 of 25
+    06803510: 8 of 25
+    06803530: 5 of 25
+    06814000: 4 of 25
+    06878000: 6 of 25
+    06885500: 2 of 25
+    06889200: 1 of 25
+    06889500: 1 of 25
+    06892000: 1 of 25
+    06903400: 3 of 25
+    06911900: 1 of 25
+    06919500: 1 of 25
+    06921070: 1 of 25
+    06921200: 1 of 25
+    07057500: 3 of 25
+    07066000: 1 of 25
+    07145700: 2 of 25
+    07151500: 6 of 25
+    07167500: 2 of 25
+    07180500: 1 of 25
+    07184000: 1 of 25
+    07196900: 1 of 25
+    07315700: 5 of 25
+    07375000: 1 of 25
+    07376000: 4 of 25
+    08013000: 1 of 25
+    08014500: 1 of 25
+    08025500: 1 of 25
+    08050800: 4 of 25
+    08101000: 12 of 25
+    08103900: 6 of 25
+    08104900: 2 of 25
+    08109700: 3 of 25
+    08155200: 4 of 25
+    08158700: 4 of 25
+    08164600: 4 of 25
+    08200000: 5 of 25
+    x1: median 375.2287, 5 to 95%: 75.5628 to 2005.1316, at the lower limit 40, at the upper 49
+    x2: median -1.4615, 5 to 95%: -14.3085 to 1.2648, at the lower limit 180, at the upper 0
+    x3: median 39.0585, 5 to 95%: 9.7920 to 206.3043, at the lower limit 3, at the upper 7
+    x4: median 2.0003, 5 to 95%: 1.1340 to 3.6318, at the lower limit 32, at the upper 8
+
+solar trial: 114 units, explained variance: median 89.9%, 5 to 95%: 76.4 to 95.4%, under half 1
+    11386: 1 of 3
+    P0: median 0.7762, 5 to 95%: 0.5785 to 0.9712, at the lower limit 0, at the upper 0
+    gamma: median -0.0013, 5 to 95%: -0.0118 to 0.0000, at the lower limit 3, at the upper 35
+    Tn: median 38.4276, 5 to 95%: 20.0000 to 100.0000, at the lower limit 32, at the upper 27
+    Pa: median 0.8061, 5 to 95%: 0.4865 to 6.9572, at the lower limit 0, at the upper 2
+solar main: 787 units, explained variance: median 91.1%, 5 to 95%: 77.5 to 96.4%, under half 5
+    10187: 1 of 3
+    10197: 1 of 3
+    10274: 3 of 3
+    P0: median 0.8134, 5 to 95%: 0.6087 to 0.9802, at the lower limit 0, at the upper 0
+    gamma: median -0.0017, 5 to 95%: -0.0113 to 0.0000, at the lower limit 3, at the upper 222
+    Tn: median 38.7109, 5 to 95%: 20.0000 to 100.0000, at the lower limit 194, at the upper 196
+    Pa: median 0.8200, 5 to 95%: 0.5433 to 4.8991, at the lower limit 0, at the upper 5

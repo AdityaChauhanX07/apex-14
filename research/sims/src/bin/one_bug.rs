@@ -1,12 +1,14 @@
-//! What can tuning do about each bug by itself? one_bug <simulator> writes one line for each bug, for one_bug.py
+//! What can tuning do about each bug by itself? Writes bugs/one_bug.csv: one_bug > ../bugs/one_bug.csv
 //!
-//! On 8 trial units from 8 places, all as shares of the average value of the series:
-//!   moves      how far the bug moves the output at the untuned and at the bug-free tuned settings (largest RMS)
-//!   cancelled  the bug-free tuned output is the data and the simulator with the bug is tuned to it: what is left (largest RMS)
-//!   copied     the output with the bug is the data, once at its own tuned settings and once at random ones, and the right
-//!              simulator is tuned to it: what is left (largest RMS)
-//! The last two stop at the first unit where more than 0.1% is left.
-use rand::{rngs::StdRng, Rng, SeedableRng};
+//! On 8 trial units from 8 places, "left" being an RMS difference as a share of the average value of the series:
+//!   moves      how far the bug moves the output, largest over the units at the untuned and the bug-free tuned settings
+//!   cancels    the bug-free tuned output is the data and the simulator with the bug is tuned to it: in how many of the 8
+//!              units is no more than 0.1% left?
+//!   copied     the output with the bug is the data, at its own tuned settings and at random ones, and the right simulator
+//!              is tuned to it: in how many of the up to 16 cases that run (copied_of) is no more than 0.1% left?
+//! cancelled and never_worse: yes if that holds in more than half of the cases, at least 9 of them for never_worse.
+//! left_cancels and left_copied are the medians of what is left. A test ends early once over half of the cases have failed.
+use rand::{rngs::StdRng, SeedableRng};
 use rayon::prelude::*;
 use sims::{cases::*, search::*, *};
 
@@ -22,15 +24,19 @@ fn mean(y: &[f64]) -> f64 {
 fn left(m: &dyn Model, s: &Settings, y: &[f64], start: &X, seed: u64) -> f64 {
     let a = tune(m, s, y, &[*start], &ALONE, seed);
     let mut b = tune(m, s, y, &[a.x, *start], &AGAIN, seed);
-    if b.error / mean(y) > LEFT && b.error / mean(y) < 30.0 * LEFT {
+    if b.error / mean(y) > LEFT && b.error / mean(y) < 5.0 * LEFT {
         b = tune(m, s, y, &[b.x, *start], &LONG, seed);
     }
     b.error / mean(y)
 }
 
 fn main() {
-    let sim = std::env::args().nth(1).unwrap();
-    let units = Units::trial(&sim);
+    println!("simulator,bug,moves,cancels,left_cancels,copied,copied_of,left_copied,cancelled,never_worse");
+    ["racing", "rivers", "solar"].iter().for_each(|sim| simulator(sim));
+}
+
+fn simulator(sim: &str) {
+    let units = Units::trial(sim);
     let s = units.settings();
     let eight = units.eight(false, &mut StdRng::seed_from_u64(1412));
     let real: Vec<Vec<f64>> = eight.iter().map(|&u| units.unit(u, Bugs::default()).1).collect();
@@ -57,29 +63,40 @@ fn main() {
                     moves = moves.max(run(u, bug, x).map_or(f64::INFINITY, |o| rms(&o, &base) / mean(&base)));
                 }
             }
-            let mut cancelled = 0.0f64;
+            let mut cancels = vec![];
             for u in 0..8 {
-                cancelled = cancelled.max(left(&*units.unit(eight[u], bug).2, s, &right[u], &free[u], u as u64));
-                if cancelled > LEFT {
+                cancels.push(left(&*units.unit(eight[u], bug).2, s, &right[u], &free[u], u as u64));
+                if cancels.iter().filter(|c| **c > LEFT).count() > 4 {
                     break;
                 }
             }
-            let mut copied = 0.0f64;
+            let mut copied = vec![];
             let mut rng = StdRng::seed_from_u64(1413);
-            'units: for u in 0..8 {
+            for u in 0..8 {
                 let m = units.unit(eight[u], bug).2;
                 let tuned = tune(&*m, s, &real[u], &[free[u]], &ALONE, u as u64);
-                let other = from_scale(s, &std::array::from_fn(|i| if i < s.names.len() { rng.gen_range(-0.5..0.5) } else { 0.0 }));
+                let other = random_near(s, 0.5, &mut rng);
                 for x in [tuned.x, other] {
                     if let Some(y) = once(&*m, &x).filter(|y| mean(y) > 0.0) {
-                        copied = copied.max(left(&*units.unit(eight[u], Bugs::default()).2, s, &y, &x, u as u64));
-                    }
-                    if copied > LEFT {
-                        break 'units;
+                        copied.push(left(&*units.unit(eight[u], Bugs::default()).2, s, &y, &x, u as u64));
                     }
                 }
+                if copied.iter().filter(|c| **c > LEFT).count() > 8 {
+                    break;
+                }
             }
-            format!("{name},{moves:.2e},{cancelled:.2e},{copied:.2e}")
+            let good = |v: &Vec<f64>| v.iter().filter(|c| **c <= LEFT).count();
+            let middle = |v: &Vec<f64>| {
+                if v.is_empty() {
+                    return f64::INFINITY;
+                }
+                let mut v = v.clone();
+                v.sort_by(f64::total_cmp);
+                v[v.len() / 2]
+            };
+            let (a, b, n) = (good(&cancels), good(&copied), copied.len());
+            let mark = |yes: bool| if yes { "yes" } else { "" };
+            format!("{sim},{name},{moves:.1e},{a},{:.1e},{b},{n},{:.1e},{},{}", middle(&cancels), middle(&copied), mark(a > 4), mark(n > 8 && 2 * b > n))
         })
         .collect();
     println!("{}", lines.join("\n"));

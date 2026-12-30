@@ -1,12 +1,12 @@
 //! GR4J river-flow model (Perrin et al. 2003) with evaporation worked out from temperature (Oudin et al. 2005).
-use crate::{places::*, Bugs, Model, Settings, K, L, V};
+use crate::{places::*, Bugs, Model, Scale, Settings, K, L, V};
 
 pub const SETTINGS: Settings = Settings {
     names: &["x1", "x2", "x3", "x4"],
     untuned: [350.0, 0.0, 90.0, 1.7, 0.0],
     low: [10.0, -20.0, 1.0, 0.5, 0.0],
     high: [5000.0, 20.0, 1000.0, 20.0, 0.0],
-    step: [0.0, 2.0, 0.0, 0.0, 1.0],
+    scale: [Scale::Log, Scale::Both, Scale::Log, Scale::Log, Scale::Plain(1.0)],
 };
 /// how full the soil store and the routing store are on the first day
 const START: (f64, f64) = (0.3, 0.5);

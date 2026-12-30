@@ -1,0 +1,7 @@
+rivers: 96 runs of one year on 24 rivers, largest gap to hydrogr 9e-07 mm, mean flow 3.76 mm
+solar, pvlib as it is: 72 runs of one year on 24 systems, largest RMS gap to pvlib 9.5e-05 of a typical day, worst single day 1.8e-03
+solar, pvlib with 23.45 degrees rounded to 0.4093 as in our list: 72 runs of one year on 24 systems, largest RMS gap to pvlib 2.1e-07 of a typical day, worst single day 4.0e-06
+racing 2024: 432 laps, 6 groups of settings each, largest gap to apex-14 5e-6 m/s
+racing 2024: the tie rule changes a speed by 1e-4 m/s at most, a lap by 7e-6 m/s RMS at most
+racing 2025: 583 laps, 6 groups of settings each, largest gap to apex-14 4e-6 m/s
+racing 2025: the tie rule changes a speed by 3e-5 m/s at most, a lap by 3e-6 m/s RMS at most

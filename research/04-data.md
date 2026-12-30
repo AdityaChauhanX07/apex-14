@@ -8,9 +8,9 @@ What was downloaded, which rules it had to pass, what dropped out and who owns i
 | | Main runs | Trial run | Set aside, never tuned on |
 |---|---|---|---|
 | Racing | 11 circuits of the 2025 season, 13 to 18 cars on each | 8 circuits of the 2024 season, 11 to 17 cars on each | 2 other laps of the same car, and its fastest lap on 2 circuits the bug set does not use |
-| Rivers | 211 rivers, 20 to 25 good years each | 24 rivers | 2 other years, drawn for each bug set |
+| Rivers | 211 rivers, 13 to 25 good years each | 24 rivers | 2 other years, drawn for each bug set |
 | Solar, one place | 38 systems, 8 years each | 6 systems | 2 other years, drawn once for each system |
-| Solar, varied data | 148 systems, 1 year each | 18 systems | 2 other years, drawn once for each system |
+| Solar, varied data | 145 systems, 1 year each | 17 systems | 2 other years, drawn once for each system |
 
 One unit is one lap, one river year or one solar year. In racing, the cars counted are those with three clean laps.
 
@@ -94,8 +94,24 @@ The three circuits whose maps do not match are Catalunya, Melbourne and Shanghai
 | system years: more than 1% of days above 10 hours at the rated size | -95 |
 | system years: yearly energy outside a factor of 1.3 of the other years | -293 |
 
-The last rule of the design, that the bug-free tuned simulator explains at least half of the variance, needs the
-simulators. It is applied in phase 5 and its drops are added here.
+**The last rule: a fair fit without bugs**
+
+A unit stays only if the bug-free tuned simulator explains at least half of its variance. This rule needs the simulators,
+so it was applied in phase 5 ([sims/drop_units.py](sims/drop_units.py)). The units that fail are in
+[get_data/lists/bad_fit.csv](get_data/lists/bad_fit.csv).
+
+| | Units tuned | Typical unit | 5 to 95% of units | Under half |
+|---|---:|---:|---|---:|
+| Racing 2025, main | 583 laps | 96.1% | 83 to 98% | 0 |
+| Racing 2024, trial | 432 laps | 96.5% | 85 to 99% | 0 |
+| Rivers, main | 5250 years | 78.7% | 53 to 92% | 194 |
+| Rivers, trial | 598 years | 77.1% | 56 to 91% | 14 |
+| Solar, main, years set aside included | 787 years | 91.1% | 78 to 96% | 5 |
+| Solar, trial, years set aside included | 114 years | 89.9% | 76 to 95% | 1 |
+
+In rivers a bad year drops out and the river stays: every river still has at least 13 good years, and ten are needed. A
+solar system has its years drawn once, so a system with a bad year drops out. That takes 3 varied systems out of the main
+runs (10187, 10197, 10274) and 1 out of the trial (11386).
 
 ## Does the data say what we think it says?
 

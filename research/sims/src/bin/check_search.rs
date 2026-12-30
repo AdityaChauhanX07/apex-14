@@ -2,7 +2,7 @@
 //!
 //! known: a version with 0 to 5 bugs makes up the data at random settings. Does tuning that version find them again?
 //! long:  whole bug sets are tuned on real trial data the way the study does it, then random versions with 0 to 5 bugs
-//!        among them get a search more than ten times as long. How often does it find something better?
+//!        among them get a search about ten times as long. How often does it find something better?
 //! Only bug sets that count in the study are used (design, section 2), or with "drawn" all sets as they are drawn.
 use rand::{rngs::StdRng, Rng, SeedableRng};
 use rayon::prelude::*;
@@ -23,7 +23,7 @@ fn main() {
     let known = a[2] == "known";
     let all = a.iter().any(|x| x == "drawn");
     let sets: usize = a.last().unwrap().parse().unwrap_or(25);
-    let mut rng = StdRng::seed_from_u64(if known { 1410 } else { 1411 });
+    let mut rng = StdRng::seed_from_u64(if known { 1510 } else { 1511 } + if all { 10 } else { 0 });
     let (mut chosen, mut drawn) = (vec![], 0);
     while chosen.len() < sets {
         let (eight, bugs) = (units.eight(chosen.len() % 2 == 0, &mut rng), units.draw(5, &mut rng));
@@ -33,7 +33,7 @@ fn main() {
             chosen.push(Set { eight, bugs, series });
         }
     }
-    println!("{}: {} sets from {drawn} draws", a[1], sets);
+    println!("{}: {} sets from {drawn} draws{}", a[1], sets, if all { ", as drawn" } else { ", only sets that count" });
 
     // the version each unit is tested with. Its number of bugs is 0 to 5 with equal chances
     let mixes = mixes(5);
@@ -42,17 +42,24 @@ fn main() {
         let of: Vec<usize> = (0..32).filter(|&v| mixes[v].len() == n).collect();
         of[rng.gen_range(0..of.len())]
     };
+    // laps are shown by circuit only, the rest of the name is a car number
+    let shown = |u: usize| units.name(u).split('_').take(if a[1] == "racing" { 1 } else { 9 }).collect::<Vec<_>>().join("_");
     let names = |set: &Set, v: usize| -> Vec<&'static str> { mixes[v].iter().map(|&i| set.bugs[i]).collect() };
     let mut cases: Vec<(usize, usize, usize, X)> = vec![];
     for i in 0..if known { 200 } else { 300 } {
         let (set, u) = (i % sets, if known { i / sets } else { rng.gen_range(0..8) });
-        let v = version(&mut rng);
+        let mut v = version(&mut rng);
         let mut x = [0.0; K];
         if known {
             // the made-up data: random settings that give a finite series that varies at least a third as much as the real one
-            let m = units.unit(chosen[set].eight[u], Bugs::new(units.table(), &names(&chosen[set], v))).2;
+            let mut tries = 0;
             loop {
-                x = from_scale(s, &std::array::from_fn(|i| if i < k { rng.gen_range(-0.7..0.7) } else { 0.0 }));
+                tries += 1;
+                if tries % 200 == 0 {
+                    v = version(&mut rng); // this one cannot run
+                }
+                let m = units.unit(chosen[set].eight[u], Bugs::new(units.table(), &names(&chosen[set], v))).2;
+                x = random_near(s, 0.7, &mut rng);
                 if let Some(y) = once(&*m, &x) {
                     if variance(&y) > variance(&chosen[set].series[u]) / 9.0 {
                         chosen[set].series[u] = y;
@@ -75,22 +82,25 @@ fn main() {
             let (f, y) = (&fits[*set][*u][*v], &chosen[*set].series[*u]);
             let miss = f.error / (y.iter().sum::<f64>() / y.len() as f64);
             if miss > 0.001 {
-                bad.push((miss, format!("{} {:?} true {:.3?} found {:.3?}", units.name(chosen[*set].eight[*u]), names(&chosen[*set], *v), &x[..k], &f.x[..k])));
+                bad.push((miss, format!("{} {:?} true {:.3?} found {:.3?}", shown(chosen[*set].eight[*u]), names(&chosen[*set], *v), &x[..k], &f.x[..k])));
             }
         }
         println!("  known answer found to within 0.1% of the average value: {} of {}", cases.len() - bad.len(), cases.len());
     } else {
-        let better: Vec<(f64, bool, usize, String)> = cases
+        let better: Vec<(f64, bool, usize, String, bool)> = cases
             .par_iter()
             .enumerate()
             .map(|(i, &(set, u, v, _))| {
                 let (c, f) = (&chosen[set], &fits[set][u][v]);
-                let (name, y, m) = units.unit(c.eight[u], Bugs::new(units.table(), &names(c, v)));
+                let (_, y, m) = units.unit(c.eight[u], Bugs::new(units.table(), &names(c, v)));
                 let l = tune(&*m, s, &y, &[f.x], &LONG, 9000 + i as u64);
                 let gain = if f.error.is_finite() { 1.0 - l.error / f.error } else if l.error.is_finite() { 1.0 } else { 0.0 };
-                (gain, l.error.powi(2) < 0.5 * variance(&y), l.calls, format!("{name} {:?} {:.4} at {:.3?}, long search {:.4} at {:.3?}", names(c, v), f.error, &f.x[..k], l.error, &l.x[..k]))
+                (gain, l.error.powi(2) < 0.5 * variance(&y), l.calls, format!("{} {:?} {:.4} at {:.3?}, long search {:.4} at {:.3?}", shown(c.eight[u]), names(c, v), f.error, &f.x[..k], l.error, &l.x[..k]), l.error.is_finite())
             })
             .collect();
+        let tried = better.len();
+        let better: Vec<_> = better.into_iter().filter(|b| b.4).collect();
+        println!("  {} of {tried} versions cannot run with any settings and are left out", tried - better.len());
         println!("  the long search takes {} calls", better.iter().map(|b| b.2).sum::<usize>() / better.len());
         let over = |far: f64| better.iter().filter(|b| b.0 > far).count();
         println!("  it lowers the error by more than 0.5% in {} of {}, by more than 0.1% in {}, by more than 1% in {}", over(0.005), better.len(), over(0.001), over(0.01));

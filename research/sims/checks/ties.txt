@@ -1,0 +1,4 @@
+racing without the tie rule: error jumps by more than 0.01% with 8 of 78 bugs R07-S1 (3.3% typical, 5.9% worst), R07-M1 (3.3% typical, 5.9% worst), R07-N1 (3.3% typical, 5.9% worst), R07-N4 (3.3% typical, 5.9% worst), R11-S1 (3.2% typical, 7.1% worst), R11-M1 (3.9% typical, 7.1% worst), R11-N1 (3.2% typical, 7.1% worst), R11-N4 (3.9% typical, 7.1% worst)
+racing: error jumps by more than 0.01% with 0 of 78 bugs 
+rivers: error jumps by more than 0.01% with 1 of 135 bugs W18-S3 (0.0% typical, 2.3% worst)
+solar: error jumps by more than 0.01% with 0 of 130 bugs 

@@ -79,8 +79,16 @@ pub struct Settings {
     pub untuned: X,
     pub low: X,
     pub high: X,
-    /// 0: search on a log scale, otherwise on a plain scale with this step
-    pub step: X,
+    pub scale: [Scale; K],
+}
+
+/// the scale the search works on. One step is a factor of e, or a plain amount, or e to the fourth for `Both`
+#[derive(Clone, Copy)]
+pub enum Scale {
+    Log,
+    Plain(f64),
+    /// logarithmic on both sides of zero, for a setting that can have either sign and any size
+    Both,
 }
 
 /// one unit of data with one version of its simulator, ready to run

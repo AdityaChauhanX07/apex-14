@@ -1,5 +1,5 @@
 //! PVWatts chain (Dobos 2014) with textbook sun angles (Duffie and Beckman): sunlight in, daily energy out.
-use crate::{places::*, Bugs, Model, Settings, K, V};
+use crate::{places::*, Bugs, Model, Scale, Settings, K, V};
 
 /// panel power and inverter limit are given as a share of the rated size
 pub const SETTINGS: Settings = Settings {
@@ -7,7 +7,7 @@ pub const SETTINGS: Settings = Settings {
     untuned: [0.86, -0.0047, 45.0, 1.0 / 1.1, 0.0],
     low: [0.1, -0.02, 20.0, 0.1, 0.0],
     high: [10.0, 0.0, 100.0, 10.0, 0.0],
-    step: [0.0, 0.004, 20.0, 0.0, 1.0],
+    scale: [Scale::Log, Scale::Plain(0.004), Scale::Plain(20.0), Scale::Log, Scale::Plain(1.0)],
 };
 /// below 2 degrees above the horizon there is no direct light, the same limit as in pvlib
 const HORIZON: f64 = 0.03489949670250097; // cos(88 degrees)

@@ -1,7 +1,7 @@
 //! Tuning: random starting points, least squares from the best ones, then a direct search. See section 5 of 03-design.md.
 //!
 //! The simulators run eight groups of settings at once, so every step here asks for eight.
-use crate::{Model, Settings, K, L, V, X};
+use crate::{Model, Scale, Settings, K, L, V, X};
 use rand::{rngs::StdRng, Rng, SeedableRng};
 use rand_distr::StandardNormal;
 
@@ -16,9 +16,6 @@ pub struct Effort {
     /// how many of them are followed with a few least-squares steps
     pub follow: usize,
     pub few: usize,
-    /// how many of those are followed to the end, and the most steps for each
-    pub keep: usize,
-    pub steps: usize,
     /// how many of the flattest directions are walked to the limits, both ways, from the best end so far
     pub walk: usize,
     pub few_far: usize,
@@ -29,19 +26,11 @@ pub struct Effort {
 }
 
 /// The search of the study: `ALONE` for each version by itself, then `AGAIN` from the settings of its neighbours.
-/// `LONG` is more than ten times as long as both together and only serves as a test.
-pub const ALONE: Effort = Effort { random: 16, herd: 6, breed: 30, follow: 3, few: 20, keep: 0, steps: 0, walk: 3, few_far: 8, polish: 0, rounds: 0 };
-pub const AGAIN: Effort = Effort { random: 0, herd: 0, breed: 0, follow: 6, few: 25, keep: 0, steps: 0, walk: 0, few_far: 0, polish: 1, rounds: 60 };
+/// `LONG` is about ten times as long as both together and only serves as a test.
+pub const ALONE: Effort = Effort { random: 16, herd: 6, breed: 30, follow: 3, few: 20, walk: 3, few_far: 8, polish: 0, rounds: 0 };
+pub const AGAIN: Effort = Effort { random: 0, herd: 0, breed: 0, follow: 6, few: 25, walk: 0, few_far: 0, polish: 1, rounds: 60 };
 pub const ROUNDS: usize = 2;
-pub const LONG: Effort = Effort { random: 160, herd: 32, breed: 160, follow: 16, few: 25, keep: 0, steps: 0, walk: 5, few_far: 12, polish: 4, rounds: 150 };
-
-impl Effort {
-    /// from numbers with commas in the order above, for trying things out
-    pub fn read(text: &str) -> Effort {
-        let v: Vec<usize> = text.split(',').map(|x| x.parse().unwrap()).collect();
-        Effort { random: v[0], herd: v[1], breed: v[2], follow: v[3], few: v[4], keep: v[5], steps: v[6], walk: v[7], few_far: v[8], polish: v[9], rounds: v[10] }
-    }
-}
+pub const LONG: Effort = Effort { random: 160, herd: 32, breed: 160, follow: 16, few: 25, walk: 5, few_far: 12, polish: 4, rounds: 150 };
 
 #[derive(Clone, Copy, Debug)]
 pub struct Fit {
@@ -56,15 +45,32 @@ const NONE: f64 = f64::INFINITY;
 /// step for the slopes, on the scale the search works on
 const H: f64 = 1e-4;
 
-/// Settings on the scale of the search: natural logarithms, or plain steps, both counted from the untuned value.
+/// Settings on the scale of the search, counted from the untuned value.
 pub fn to_scale(s: &Settings, x: &X) -> X {
-    std::array::from_fn(|i| if s.step[i] == 0.0 { (x[i] / s.untuned[i]).ln() } else { (x[i] - s.untuned[i]) / s.step[i] })
+    std::array::from_fn(|i| match s.scale[i] {
+        Scale::Log => (x[i] / s.untuned[i]).ln(),
+        Scale::Plain(step) => (x[i] - s.untuned[i]) / step,
+        Scale::Both => (x[i] / 0.001).asinh() / 4.0,
+    })
 }
 pub fn from_scale(s: &Settings, q: &X) -> X {
     std::array::from_fn(|i| {
-        let x = if s.step[i] == 0.0 { s.untuned[i] * q[i].exp() } else { s.untuned[i] + s.step[i] * q[i] };
+        let x = match s.scale[i] {
+            Scale::Log => s.untuned[i] * q[i].exp(),
+            Scale::Plain(step) => s.untuned[i] + step * q[i],
+            Scale::Both => 0.001 * (4.0 * q[i]).sinh(),
+        };
         x.clamp(s.low[i], s.high[i])
     })
+}
+
+/// random settings around the untuned ones, for making up data
+pub fn random_near(s: &Settings, width: f64, rng: &mut StdRng) -> X {
+    let q: X = std::array::from_fn(|i| {
+        let r = rng.gen_range(-width..width);
+        if i >= s.names.len() { 0.0 } else if let Scale::Both = s.scale[i] { (5.0 * r / 0.001).asinh() / 4.0 } else { r }
+    });
+    from_scale(s, &q)
 }
 
 struct Search<'a> {
@@ -393,16 +399,6 @@ pub fn tune(m: &dyn Model, s: &Settings, y: &[f64], starts: &[X], e: &Effort, se
     }
     let mut ends: Vec<(f64, X, [X; K])> = chosen.into_iter().map(|q| f.descend(q, e.few)).collect();
     ends.sort_by(|a, b| a.0.total_cmp(&b.0));
-    if e.steps > 0 {
-        let mut kept: Vec<X> = vec![];
-        for (_, q, _) in &ends {
-            if kept.len() < e.keep && kept.iter().all(|c| apart(c, q) > 0.05) {
-                kept.push(*q);
-            }
-        }
-        ends = kept.into_iter().map(|q| f.descend(q, e.steps)).collect();
-        ends.sort_by(|a, b| a.0.total_cmp(&b.0));
-    }
     let Some(first) = ends.first() else {
         return Fit { x: s.untuned, error: NONE, calls: f.calls };
     };
@@ -426,7 +422,7 @@ pub fn tune(m: &dyn Model, s: &Settings, y: &[f64], starts: &[X], e: &Effort, se
         let mut more: Vec<(f64, X, [X; K])> = far.into_iter().map(|q| f.descend(q, e.few_far)).collect();
         more.sort_by(|a, b| a.0.total_cmp(&b.0));
         let go: Vec<X> = more.iter().filter(|m| m.0 < NONE && apart(&m.1, &home) > 0.05).take(2).map(|m| m.1).collect();
-        ends.extend(go.into_iter().map(|q| f.descend(q, e.steps.max(25))));
+        ends.extend(go.into_iter().map(|q| f.descend(q, 25)));
         ends.sort_by(|a, b| a.0.total_cmp(&b.0));
     }
     let mut best = (ends[0].0, ends[0].1);

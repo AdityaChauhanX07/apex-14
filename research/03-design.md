@@ -123,12 +123,13 @@ change by a hundred-millionth. So forces that agree to 12 digits count as equal,
 simulator. After re-tuning such a fix changes nothing, by construction. There are 19 of these (3 in racing, 16 in
 solar), worked out from the equations, confirmed by calculation and marked in the list. They count in the main number,
 which they can only lower, and the share is also reported without them. Phase 5 looks for more of them on simulated
-data: a bug is cancelled if the tuned simulator with only that bug gets the bug-free output back to within 0.1%.
+data: a bug is cancelled if the tuned simulator with only that bug gets the bug-free output back to within 0.1%. It found
+16 more, and all 19 came out again ([bugs/one_bug.csv](bugs/one_bug.csv)).
 
 **Fixes that can never look worse.** The other direction matters as well. If the right equation can copy the wrong one
 with some setting, re-tuning makes the fix at least as good as the bug, whatever the data say. A panel model without the
-temperature term, for example, equals the right one with no heat loss. Phase 5 looks for these the same way, and they are
-marked and reported like the 19.
+temperature term, for example, equals the right one with no heat loss. Phase 5 looked for these the same way. There are 46,
+of which 33 are cancelled bugs as well. They are marked in the same table and reported like the 19.
 
 **Drawing a set.** [bugs/draw_sets.py](bugs/draw_sets.py) draws 5 different places, then for each one a mistake type,
 then a bug of that type, all with equal chances. Two more bugs from other places go with each set for the test of wrong
@@ -219,12 +220,13 @@ A missed best fit can look like a real change, so the search has to pass two tes
 - on simulated data it gets the known answer back, to within 0.1% of the signal, in at least 99% of 200 cases
 - on real data a search ten times as long lowers the error by more than 0.5% in no more than 1% of 300 random cases
 
-Both tests use versions with 0 to 5 bugs in, because bugs make the search harder. They run the whole procedure, second
-round included, on bug sets that count (section 2), because the study tunes no others. The pilot's quick search would not pass:
-on the new list it ended more than 0.5% above a longer one in 12% of racing, 15% of river and 2% of solar cases (the
-review's figures).
+Both tests use versions with 0 to 5 bugs in, because bugs make the search harder. They run the whole procedure,
+second round included, on bug sets as they are drawn. The long test is repeated on sets that count (section 2), because
+the main number comes from those. The pilot's quick search would not pass: on the new list it ended more than 0.5% above a
+longer one in 12% of racing, 15% of river and 2% of solar cases (the review's figures).
 
-If it fails, the search is made longer until it passes. The measured gap goes in the paper.
+If it fails, the search is made longer until it passes. The measured gap goes in the paper. The results are in
+[05-simulators.md](05-simulators.md); one case, rivers as drawn, still fails.
 
 If a run fails (section 2), those settings count as infinitely bad. A version with no working settings
 counts as worse than any version that has them.
@@ -375,6 +377,9 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | racing: 0.06 s stays for all cars | over all 387 cars and sessions the middle value is 0.055 s. Cars differ by a few hundredths, but two halves of one session hardly agree on it, so most of that is noise |
 | 30 Dec 2026 | racing: a tie rule at the limit of a corner | without it, rounding alone moved the error of a typical lap by 3 to 4% with 8 of the bugs, more than the 1% that counts as "looks worse". The rule moves a bug-free lap by less than 0.00001 m/s RMS |
 | 30 Dec 2026 | a flow below zero scores as no flow, and "near the horizon" means under 2 degrees | the design had left both open. The 2 degrees are pvlib's own limit |
-| 30 Dec 2026 | the second round of tuning also starts from the same version on the other 7 units | some best settings sit at the far end of a narrow valley, and a search that finds it for one lap helps the other seven. Without it a much longer search was needed |
-| 30 Dec 2026 | the two search tests run on bug sets that count | the others are never tuned in full. Some of them swing so wildly that no search can settle, for example a river whose store grows on itself |
+| 30 Dec 2026 | the second round of tuning also starts from the same version on the other 7 units | some best settings sit at the far end of a narrow valley, and a search that finds it for one lap helps the other seven. Searching each version on its own still missed 1 to 3% of the racing cases |
+| 30 Dec 2026 | the search tests run on sets as drawn, and the long one also on sets that count | the main number uses only sets that count, but the first 100 sets as drawn are reported too. In early tests nearly all misses were in sets that do not count, so testing only the others would have made it look better than it is |
+| 30 Dec 2026 | rivers: groundwater exchange is searched on a scale that is fine near zero | it can be a few mm or almost nothing, and on a plain scale 3 of 300 cases missed a better fit. The final tests use new random draws |
 | 30 Dec 2026 | how the match to apex-14 and pvlib is measured | the tie rule is ours, not apex-14's. In solar a half-hour near the horizon limit can fall on the other side of it because our list rounds 23.45 degrees to 0.4093, which moves one day by up to 0.2% and a year by almost nothing |
+| 30 Dec 2026 | rivers as drawn fail both search tests, and the search is not made longer for them | 8 of 300 cases missed against the 3 allowed, and 197 of 200 known answers found against the 198 asked for. All 8 misses are in versions that explain less than half of the data. A search almost three times as long did no better (8 of 300 on other draws). On sets that count, which make up the main number, rivers pass with 1 of 300 and 200 of 200 |
+| 30 Dec 2026 | 35 bugs count as cancelled, not 19, and 46 fixes as never worse | tested on 8 trial units each. The limits on the settings stop some bugs from being cancelled in every unit, even some of the 19, so a mark needs more than half of the units |

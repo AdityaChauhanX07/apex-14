@@ -1,0 +1,12 @@
+racing: 78 bugs alone, 711 runs, largest gap 5e-15 of the signal
+racing: random sets of 2 to 7 bugs, 600 runs, largest gap 3e-12 of the signal
+    unstable: R06-N1 R03-U1 R04-N2 R09-N3 R13-N3, gap 4e-03
+    unstable: R04-S1 R01-N3, gap 1e-02
+racing: runs that fail in both programs 158, in one only 0, too unstable to compare 2
+rivers: 135 bugs alone, 1224 runs, largest gap 1e-09 of the signal
+rivers: random sets of 2 to 7 bugs, 600 runs, largest gap 2e-09 of the signal
+    unstable: W14-N1 W20-U2 W08-S3 W09-U2 W05-N2 W18-S3, gap 1e+00
+rivers: runs that fail in both programs 153, in one only 0, too unstable to compare 1
+solar: 130 bugs alone, 1179 runs, largest gap 1e-15 of the signal
+solar: random sets of 2 to 7 bugs, 600 runs, largest gap 1e-15 of the signal
+solar: runs that fail in both programs 0, in one only 0, too unstable to compare 0
