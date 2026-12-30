@@ -128,3 +128,8 @@ tells people what to do.
 | 27 Dec 2026 | "do re-tuning and varied data make that rarer?" became "how much rarer do re-tuning and varied data make it?" | re-tuning can only lower the share, so a yes/no question had its answer built in |
 | 27 Dec 2026 | the contribution now opens with Dommenget and Rezny (2018) and claims only single fixes to code, judged on real measurements | phase 2 found that their Figure 12b already shows a version of the effect |
 | 27 Dec 2026 | a note that P1 and P2 are expected | same reason |
+| 30 Dec 2026 | a fourth thing follows from the definitions alone: on clean simulated data with one bug left, its fix can never look worse, because it brings the error to zero | P5's simulated half was built in. P5 is now judged on a second control with realistic errors, see [03-design.md](03-design.md) |
+| 30 Dec 2026 | each prediction holds, fails or stays unsettled by the rule in section 7 of the design. This replaces the last column of the table above | the column mixed whole ranges and single values |
+| 30 Dec 2026 | X% and Y% in the contribution become one number for each simulator, and the lowest and highest in the abstract | an average over unrelated simulators means nothing |
+| 30 Dec 2026 | the question covers bug sets whose tuned simulator still explains half of the variance | nobody would trust the others |
+| 30 Dec 2026 | P6 in racing is judged on another circuit | laps of the same car in the same session are nearly copies |

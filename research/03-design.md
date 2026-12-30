@@ -3,7 +3,8 @@
 Written on 27 December 2026, before any main run. The simulators for the main study are not built yet, and none of its
 bug sets has been run on anything. The pilot used an older, shorter list made by hand. Phases 5 and 6 build and test
 everything below. After the trial run the code and this design are frozen in one commit, named in the log at the bottom.
-Every later change goes in that log too, with its reason.
+Every later change goes in that log too, with its reason. A review on 30 December changed several rules before any data
+for the main study were downloaded. The author approved the bug list the same day.
 
 The question, the terms and the predictions P1 to P7 are in [01-question.md](01-question.md) and stay as they are.
 
@@ -17,7 +18,7 @@ The question, the terms and the predictions P1 to P7 are in [01-question.md](01-
 | Data for each set | 8 units from one place, and 8 units from 8 places |
 | Judging | straight away, after re-tuning, and after re-tuning on data the tuning never saw |
 | Main number | share of single correct fixes that raise the error by more than 1% after re-tuning |
-| Control | the same sets on simulated data, where the planted bugs are the only thing wrong |
+| Control | the same sets on simulated data, once clean and once with realistic errors that have nothing to do with the simulator |
 
 ## 1. Simulators
 
@@ -31,8 +32,14 @@ The question, the terms and the predictions P1 to P7 are in [01-question.md](01-
 | Checked against | the original code in this repository | hydrogr and pyet | pvlib |
 
 The error of a data set is the mean over its 8 units. The square root in rivers is the usual way to stop a few floods
-from deciding everything. Rivers run one extra year before the scored one, so that the starting water level does not
-matter. The other two have no memory from one unit to the next.
+from deciding everything. "Variance" below always means the variance of the scored series in the unit: speed, square root
+of flow, daily energy.
+
+Rivers run four extra years before the scored one, so that the starting water level does not matter. One year is not
+enough: on the pilot's rivers, starting the soil store at 10, 30 or 90% then still moves the error by more than 1% in 8
+of 16. After four years only one river moves, and the bug-free fit is too poor to keep that river anyway. Every version
+starts with the soil store at 30% and the routing store at 50%. The other two simulators have no memory from one unit to
+the next.
 
 The settings that get tuned are the numbers an outside user could not look up:
 
@@ -75,8 +82,23 @@ The bug-free equations are right as far as we can test them: the solar and river
 ([bugs/check_equations.txt](bugs/check_equations.txt)). The racing ones are copied from apex-14's code and get their
 check in phase 5.
 
-Doubled powers and flipped units can wreck a simulator. They stay in: deciding which bugs are "realistic" would be a
-choice made by hand. The checks in section 6 show what happens without them.
+**What the rule does not touch.** The first term of a sum is never left out (direct sunlight in P11, for example). The
+number 1, square roots and `max(0, x)` are left alone. So the list covers most single slips in an equation, not all.
+
+Doubled powers and flipped units can wreck a simulator. They stay on the list: deciding which bugs are "realistic" would
+be a choice made by hand. What counts is whether the whole set still passes for a working simulator, and a rule decides
+that:
+
+**Which sets count.** A bug set counts only if the simulator with all five bugs in, once tuned, still explains at least
+half of the variance in the typical unit, on the one-place data and on the varied data. The bug-free simulator has to
+pass the same bar. The typical unit is the median of the 8. A set that fails is replaced by the next one in the random
+order. The number replaced is reported, and so is the main number for the first 100 sets as drawn, without this rule.
+The trial run uses the rule too.
+
+The question is about tuned simulators that people trust, and nobody trusts one that misses most of the data. The rule
+looks only at the version with all five bugs and never at a fix. It leans towards P1: on the pilot's tables it moves the
+re-tuned share from 16 to 20% in racing, from 14 to 15% for one river and from 12 to 14% for eight rivers. That is why
+the number without the rule is reported next to it.
 
 **When a bug is dropped.** Two reasons only, both tested in the trial run with one bug at a time, and each dropped bug is
 listed with its reason in `bugs/dropped.csv`:
@@ -85,15 +107,27 @@ listed with its reason in `bugs/dropped.csv`:
    tuned ones.
 2. It cannot run: no settings give a finite result in at least one trial unit in twenty.
 
+**What counts as a failed run.** A run fails if any step inside it gives a number that is not finite, even if a later
+step would hide it. An ordinary `min` hides such numbers silently, so every step is checked. The bug-free code has its
+own guards, and these are not failures: corner speed is capped at 200 m/s and never drops below 0.1 m/s, no grip is left
+when the sideways force uses all of it, rivers cannot hold less than no water, light on the panel is zero when the sun is
+near the horizon or behind the panel, and power is never below zero.
+
 **Bugs that tuning can cancel completely.** If drag is doubled by mistake, a drag coefficient half as big gives the same
 simulator. After re-tuning such a fix changes nothing, by construction. There are 19 of these (3 in racing, 16 in
 solar), worked out from the equations, confirmed by calculation and marked in the list. They count in the main number,
 which they can only lower, and the share is also reported without them. Phase 5 looks for more of them on simulated
 data: a bug is cancelled if the tuned simulator with only that bug gets the bug-free output back to within 0.1%.
 
+**Fixes that can never look worse.** The other direction matters as well. If the right equation can copy the wrong one
+with some setting, re-tuning makes the fix at least as good as the bug, whatever the data say. A panel model without the
+temperature term, for example, equals the right one with no heat loss. Phase 5 looks for these the same way, and they are
+marked and reported like the 19.
+
 **Drawing a set.** [bugs/draw_sets.py](bugs/draw_sets.py) draws 5 different places, then for each one a mistake type,
 then a bug of that type, all with equal chances. Two more bugs from other places go with each set for the test of wrong
-changes. The seeds are already in the script.
+changes. The seeds are already in the script. It can go on drawing for as long as the rule above needs replacements, and
+the sets drawn so far never change.
 
 ## 3. How many bug sets
 
@@ -107,7 +141,9 @@ changes. The seeds are already in the script.
 | Racing: chance of seeing a true difference of 2 points | 99% | over 99% |
 
 The plan was about 100. Twice as many costs a few hours of computing and brings a 2-point difference within reach. The
-number is fixed: no early stop, and no extra sets after seeing results.
+number is fixed: 200 sets that pass the rule in section 2, no early stop, and no extra sets after seeing results. The
+review expects this to take about 560 draws in racing, 1200 in rivers and 300 in solar. A replaced set costs one tuned
+version, not 32.
 
 ## 4. Data
 
@@ -115,27 +151,40 @@ number is fixed: no early stop, and no extra sets after seeing results.
 |---|---|---|---|
 | Measured series | qualifying telemetry, OpenF1 | daily flow, USGS | daily energy, PVDAQ (OEDI) |
 | Input | circuit maps, TUMFTM | Daymet weather at the gauge | NSRDB satellite sunlight, 4 km grid |
-| Places | about 14 circuits | about 235 rivers | about 100 regions, 30 or more with ten good years |
+| Places | about 14 circuits | about 230 rivers | about 165 regions for varied data, about 50 with ten good years for one place |
 
-A bug set gets its own places, drawn at random with a fixed seed. **One place** is 8 laps from at least 4 cars in one
+A bug set gets its own places, drawn at random with a fixed seed. **One place** is one lap from each of 8 cars in one
 session, 8 years of one river or 8 years of one solar system. **Varied** is one unit from each of 8 places. Both use the
 same bug set, so they are compared pair by pair.
 
-**Data kept apart.** For every unit used in tuning, 2 more units from the same place (in racing also the same car) are
-set aside and never tuned on. They serve only the third way of judging and the harm test.
+**Data kept apart.** Each group of tuned settings is also scored on data it was never tuned on. These serve only the
+third way of judging and the harm test.
 
-**Data the pilot saw.** The predictions came from the pilot, so its 16 rivers and its laps are not used again. The trial
-run also uses its own places in rivers and solar, and its own laps in racing.
+| | Set aside |
+|---|---|
+| Racing, same circuit | 2 other laps of the same car in the same session |
+| Racing, other circuit | laps of the same car on one other circuit that is not in the data set, same season |
+| Rivers and solar, one place | 2 other years, the same 2 for all 8 units |
+| Rivers and solar, varied | 2 other years of each of the 8 places |
+
+In racing the harm test uses the other circuit. Two laps of one car in one session are close to copies: they differ by
+1.4 m/s, while the bug-free simulator misses by 2 to 4 m/s, so they say little about new data. Judging re-tuned fixes on
+unseen data is reported for both.
+
+**Data already seen.** The predictions came from the pilot, so its 16 rivers and its laps stay out of the main runs. So do
+the solar systems looked at while the design was written or reviewed: 14 for a bug-free test fit, and 10176, 10200, 10323,
+10618, 10746, 10805, 10905 and 11685 with bugs from the new list. The trial run uses places of its own in rivers and
+solar. In racing it uses the 2024 season, which the pilot used too, and the main runs use other seasons.
 
 **What gets thrown out.** These rules use the data alone or the bug-free simulator. None of them looks at a bug.
 
 | | Rule |
 |---|---|
-| Circuit | the map's length is within 0.6% of today's lap, the session was dry |
+| Circuit | the map's length is within 0.6% of today's lap, the cars drive where the map says, the session was dry |
 | Lap | soft tyres, no gap in the telemetry over 1.35 s, ends within 8 m of where it started, start line within 10 m of the circuit's median, time within 3% of the car's best |
 | River | on the CAMELS list, under 10% of rain falling as snow, 50 to 2500 km², flow between 10 and 95% of rain, aridity under 1.5 |
 | River year | flow on at least 95% of days |
-| Solar system | fixed panels, one known tilt of 5° or more, known direction, in the 48 states, one system for each 60 km region, drawn at random |
+| Solar system | fixed panels, one known tilt of 5° or more, known direction, in the 48 states. One system for each 60 km region, drawn at random. For one-place data the draw is among the systems with ten good years |
 | Solar year | energy on at least 330 days, and no more than 5% of days with almost none |
 | Any unit | the bug-free tuned simulator explains less than half of the variance |
 
@@ -157,9 +206,13 @@ A missed best fit can look like a real change, so the search has to pass two tes
 - on simulated data it gets the known answer back, to within 0.1% of the signal, in at least 99% of 200 cases
 - on real data a search ten times as long lowers the error by more than 0.5% in no more than 1% of 300 random cases
 
+Both tests use versions with 0 to 5 bugs in, because bugs make the search harder. The pilot's quick search would not pass:
+on the new list it ended more than 0.5% above a longer one in 12% of racing, 15% of river and 2% of solar cases (the
+review's figures).
+
 If it fails, the search is made longer until it passes. The measured gap goes in the paper.
 
-If a run gives a number that is not finite, those settings count as infinitely bad. A version with no working settings
+If a run fails (section 2), those settings count as infinitely bad. A version with no working settings
 counts as worse than any version that has them.
 
 ## 6. Experiments
@@ -171,20 +224,35 @@ from that table.
 |---|---|---|
 | **How often** | all 80 single fixes, straight away and re-tuned, one place and varied | P1, P2, P3 |
 | **Loop** | the keep-if-better loop from all 5 bugs, 200 random orders for each set, one place and varied, with re-tuning | P4 |
-| **Control** | the same sets, with the measured series replaced by the bug-free tuned output | P5 |
-| **Harm** | where each loop ends, against the bug-free version, on the units set aside | P6 |
+| **Clean control** | the same sets, with the measured series replaced by the bug-free tuned output | shows the method works |
+| **Noisy control** | the same, plus the unit's own real misfit moved to the wrong time | P5 |
+| **Harm** | where each loop ends, against the bug-free version, on the data set aside | P6 |
 | **Wrong changes** | the 2 outside bugs added to each of the 32 versions, straight away and re-tuned | P7 |
 
-Second results, planned now and reported whatever they show:
+**Why two controls.** In the clean control, fixing the last bug brings the error to exactly zero, so with one bug left a
+fix can never look worse. That is arithmetic and says nothing about P5. The noisy control can fail. It takes the
+difference between the measured series and the bug-free tuned output, shifts it in time and adds it to the bug-free tuned
+output. The errors then have the size and the rhythm of the real ones, but no link to what the simulator gets wrong. In
+rivers and solar the shift is a random 30 days or more in either direction, wrapping round the year. In racing it is a
+random tenth of the lap or more, wrapping round the lap. If fixes look worse on real data but not here, the cause is what
+the simulator leaves out, not noise.
 
-- the re-tuned fix judged on the units set aside
+**Share among visible fixes.** Many bugs barely move the error once the simulator is tuned, above all in solar, and a fix
+that cannot be seen cannot look worse. So the main number comes with a second one: of the fixes that move the error by
+more than 1% in either direction, the share that moves it up. In the pilot, after re-tuning, that is 25% in racing, 19%
+for one river and 16% for eight rivers. A low main number with a high second number means "hard to see", not "safe".
+
+Other results, planned now and reported whatever they show:
+
+- the re-tuned fix judged on the data set aside
+- the first 100 sets as drawn, without the rule on wrecked simulators
 - several bugs fixed at once, 1 to 5, to test "fix in batches, then re-tune" and to compare with Dommenget and Rezny
 - fixes judged at the untuned values, to separate errors that cancel by chance from errors that tuning made cancel
 - one shared group of settings for the whole data set, except across different rivers
 - results by mistake type, by number of bugs left, and by which pairs of places cancel
-- without the bugs tuning can cancel
+- without the bugs tuning can cancel, and without the fixes that can never look worse
 - without obvious bugs, those that alone more than double the tuned error in the typical unit
-- the control by number of bugs left, next to the 2018 climate study
+- the controls by number of bugs left, next to the 2018 climate study
 
 Anything else that turns up is labelled as found afterwards.
 
@@ -194,22 +262,28 @@ Anything else that turns up is labelled as found afterwards.
 - **Loop:** a fix is kept if the error falls by more than 0.1%. A blocked fix raises it by more than 0.1%.
 - **Floor:** a change smaller than 0.01% of the average measured value is no change. This only matters in the control,
   where the error can be zero.
-- **Main number:** each bug set gives one share out of 80. The result is the mean over the 200 sets.
-- **Range:** the middle 95% of 10 000 resamples of the bug sets. Racing has few places, and one place supplies several
-  sets, so results for one place are also resampled by place and the wider range is reported.
+- **Main number:** each bug set gives one share out of 80. The result is the mean over the 200 sets. Each simulator has its
+  own number. They are never averaged: a sentence about all three gives the lowest and the highest.
+- **Range:** the middle 95% of 10 000 resamples of the bug sets. Where there are few places, racing for both kinds of data
+  and solar for one place, each resample draws the places again as well, and a unit counts as often as its place was
+  drawn.
 - **Differences** (one place against varied, real against simulated) are taken within each bug set first.
 
-| | How it is decided |
-|---|---|
-| P1 | varied and one place each: the re-tuned share and its range against 5% |
-| P2 | re-tuned share divided by the straight-away share, against one half |
-| P3 | re-tuned share for one place minus varied, and its range, against 5 points |
-| P4 | share of loops from one place that end with a blocked fix, and its range, against 25% |
-| P5 | share that looks worse from versions with one bug left, real minus simulated, and its range against zero |
-| P6 | share of loops that end more than 5% worse than the bug-free version on unseen data, against one third |
-| P7 | rise in wrong changes that look better, from straight away to re-tuned, minus the same rise for correct fixes |
+A prediction **holds** if the whole range is on its side of the line, **fails** if the whole range is on the other side,
+and is **unsettled** in between. One about all three simulators holds if it holds in all three and fails if it fails in
+one.
 
-A prediction about "all three simulators" fails if one of them fails. Failures are reported as plainly as the rest.
+| | The number | Its side of the line |
+|---|---|---|
+| P1 | re-tuned share, for one place and for varied data | above 5% |
+| P2 | re-tuned share divided by the straight-away share, for both | below one half |
+| P3 | re-tuned share for one place minus varied | between -5 and 5 points |
+| P4 | share of loops from one place that end with a blocked fix | above 25% |
+| P5 | share that looks worse from versions with one bug left, real minus noisy control | above zero |
+| P6 | share of loops that end more than 5% worse than the bug-free version on unseen data | below one third |
+| P7 | rise in wrong changes that look better, from straight away to re-tuned, minus the same rise for correct fixes | below zero |
+
+All of them are reported, whichever way they go.
 
 ## 8. Trial run and freeze
 
@@ -220,21 +294,26 @@ are not mixed into the main results. The main runs start when all of these hold:
 1. The bug-free simulators match their references: racing to 0.00001 m/s, rivers to 0.00001 mm, solar to 0.1%.
 2. Every bug's switch gives the same numbers as a second program built straight from the equations in `bugs.csv`.
 3. The search passes both tests in section 5.
-4. Racing has at least 10 circuits, rivers at least 200 rivers, solar at least 40 regions, 30 of them with ten good
-   years.
+4. Racing has at least 10 circuits, rivers at least 200 rivers, solar at least 100 regions for varied data and 30 with
+   ten good years.
 5. The typical solar unit has a bug-free fit that explains at least 80% of the variance.
 6. The script that turns raw tables into the paper's numbers runs on the trial output.
 
 If solar fails 4 or 5, a snow model on mountain snow records takes its place, with a bug list made by the same rule and
 logged here before it runs.
 
-The main runs are done once. Each output file records the commit, seed, settings and computing time.
+The main runs are done once. Each output file records the commit, seed, settings and computing time. One fit takes 18 to
+30 ms on one core with the pilot's search, and the design needs about half a million for each simulator. That is about 5
+hours on 4 cores for all three, and several times that if the search has to be longer.
+
+When the design is frozen it also gets a timestamp from an outside archive, because commit dates can be set by hand.
 
 ## 9. Trying to break the result (phase 8)
 
 Fixed now so that they cannot be picked later: cutoffs of 0.1, 0.5, 2 and 5%; mean absolute error instead of RMS; plain
 flow in rivers; three tuned settings in racing, as in the pilot; a search ten times as long on 20 sets; leaving out one
-circuit, region or mistake type at a time; and the planted bugs against real ones from public changelogs.
+circuit, region, mistake type or bug at a time, because in racing two bugs are each in about a fifth of the sets; and the
+planted bugs against real ones from public changelogs.
 
 ## What this design cannot show
 
@@ -251,3 +330,22 @@ circuit, region or mistake type at a time; and the planted bugs against real one
 | 27 Dec 2026 | racing tunes 5 settings, the pilot's main number used 3 | brake force and grip cannot be looked up either. The pilot's loop runs with 5 gave 11 to 15%, against 16% with 3, so this does not favour P1 |
 | 27 Dec 2026 | solar uses satellite sunlight and daily energy, not the sunlight sensors of 44 systems | those sensors measure light on the panel, which skips the sun-angle equations and leaves about six places for bugs. Daily energy also has far more regions, about 100 against 13 |
 | 27 Dec 2026 | the bug list comes from a script | the pilot's list was made by hand |
+| 30 Dec 2026 | the author approved the 343 bugs | asked for by the plan |
+| 30 Dec 2026 | a set counts only if the tuned simulator with all five bugs still explains half of the variance. The first 100 sets are also reported without this rule | the review built all three simulators from the list: with five bugs in, 64% of racing sets, 83% of river sets and 32% of solar sets miss that bar. Nobody would trust those simulators, so they are not what the question is about. The rule leans towards P1, by 1 to 4 points in the pilot |
+| 30 Dec 2026 | a second, noisy control, and P5 is judged on it | the clean control cannot fail with one bug left: the last fix always brings the error to zero |
+| 30 Dec 2026 | rivers run 4 extra years, not 1 | repeated on the pilot's rivers: with 1 year the starting level moves the error by more than 1% in 8 of 16, with 4 years in 1, which fails the bug-free fit rule |
+| 30 Dec 2026 | one-place solar data are drawn among systems with ten good years | drawing one system per region first leaves too few regions with ten good years |
+| 30 Dec 2026 | one lap from each of 8 cars, not 8 laps from at least 4 cars | with laps set aside for every lap used, hardly any car had enough. 27 of the pilot's 32 cars have the 3 laps needed now |
+| 30 Dec 2026 | the same 2 years are set aside for all 8 units of one place | the old wording could be read as 16 extra years |
+| 30 Dec 2026 | racing's harm is tested on another circuit | two laps of one car in one session differ by 1.4 m/s (241 pairs in the pilot), so they are nearly copies |
+| 30 Dec 2026 | racing's trial run uses the 2024 season and the main runs use others | keeps the pilot's and the trial's laps away from the main runs |
+| 30 Dec 2026 | what the bug rule skips is written down | "nobody skips a bug by hand" was not quite true |
+| 30 Dec 2026 | what counts as a failed run is written down | four racing bugs (R07-N2, R07-N3, R11-N2, R11-N3) take the square root of a negative number, and an ordinary `min` hides it |
+| 30 Dec 2026 | predictions hold, fail or stay unsettled by one rule | some compared the whole range with the line, others only the value |
+| 30 Dec 2026 | each simulator keeps its own number | an average over three unrelated simulators means nothing |
+| 30 Dec 2026 | places are resampled too, for racing with varied data and solar with one place | these also have few places |
+| 30 Dec 2026 | the search is tested on versions with bugs in | bugs make the search harder |
+| 30 Dec 2026 | a second number: the share among fixes that move the error | many bugs are invisible after tuning, 80 of 130 in solar by the review's count, so a low share could mean "cannot be seen" |
+| 30 Dec 2026 | fixes that can never look worse are marked as well | the 19 marks cover only one direction |
+| 30 Dec 2026 | phase 8 also leaves out one bug at a time | R02-U1 and R03-U1 are each in 44 of the first 200 racing sets |
+| 30 Dec 2026 | an outside timestamp at the freeze | commit dates can be set by hand |
