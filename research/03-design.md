@@ -151,11 +151,14 @@ version, not 32.
 |---|---|---|---|
 | Measured series | qualifying telemetry, OpenF1 | daily flow, USGS | daily energy, PVDAQ (OEDI) |
 | Input | circuit maps, TUMFTM | Daymet weather at the gauge | NSRDB satellite sunlight, 4 km grid |
-| Places | about 14 circuits | about 230 rivers | about 165 regions for varied data, about 50 with ten good years for one place |
+| Places | 11 circuits, 2025 season | 211 rivers | 148 regions for varied data, 38 with ten good years for one place |
+
+The counts are those of phase 4, see [04-data.md](04-data.md).
 
 A bug set gets its own places, drawn at random with a fixed seed. **One place** is one lap from each of 8 cars in one
 session, 8 years of one river or 8 years of one solar system. **Varied** is one unit from each of 8 places. Both use the
-same bug set, so they are compared pair by pair.
+same bug set, so they are compared pair by pair. The 8 cars are drawn too, among those with three clean laps. Sunlight is
+slow to download, so each solar system has its years drawn once: 8 and 2 set aside for one place, 1 and 2 for varied data.
 
 **Data kept apart.** Each group of tuned settings is also scored on data it was never tuned on. These serve only the
 third way of judging and the harm test.
@@ -163,29 +166,31 @@ third way of judging and the harm test.
 | | Set aside |
 |---|---|
 | Racing, same circuit | 2 other laps of the same car in the same session |
-| Racing, other circuit | laps of the same car on one other circuit that is not in the data set, same season |
+| Racing, other circuits | the same car's fastest lap on 2 circuits this bug set does not use, same season |
 | Rivers and solar, one place | 2 other years, the same 2 for all 8 units |
 | Rivers and solar, varied | 2 other years of each of the 8 places |
 
-In racing the harm test uses the other circuit. Two laps of one car in one session are close to copies: they differ by
+In racing the harm test uses the other circuits. Two laps of one car in one session are close to copies: they differ by
 1.4 m/s, while the bug-free simulator misses by 2 to 4 m/s, so they say little about new data. Judging re-tuned fixes on
 unseen data is reported for both.
 
 **Data already seen.** The predictions came from the pilot, so its 16 rivers and its laps stay out of the main runs. So do
 the solar systems looked at while the design was written or reviewed: 14 for a bug-free test fit, and 10176, 10200, 10323,
-10618, 10746, 10805, 10905 and 11685 with bugs from the new list. The trial run uses places of its own in rivers and
-solar. In racing it uses the 2024 season, which the pilot used too, and the main runs use other seasons.
+10618, 10746, 10805, 10905 and 11685 with bugs from the new list. The trial run uses places of its own in rivers (24)
+and solar (6 for one place, 18 for varied data). In racing it uses the 2024 season, which the pilot used too, and the main
+runs use 2025. The trial has fewer circuits, so it also takes sessions with some rain if every car stayed on dry tyres, and
+its varied data are tested on other circuits of its own.
 
 **What gets thrown out.** These rules use the data alone or the bug-free simulator. None of them looks at a bug.
 
 | | Rule |
 |---|---|
-| Circuit | the map's length is within 0.6% of today's lap, the cars drive where the map says, the session was dry |
-| Lap | soft tyres, no gap in the telemetry over 1.35 s, ends within 8 m of where it started, start line within 10 m of the circuit's median, time within 3% of the car's best |
+| Circuit | the map's length is within 0.6% of today's lap, a typical lap stays within 15 m of the map's centre line, the session was dry, 8 cars have three clean laps |
+| Lap | soft tyres, no gap in the telemetry over 1.35 s, ends within 8 m of where it started, start line within 10 m of the circuit's median, time within 3% of the car's best. Up to three a car, fastest first |
 | River | on the CAMELS list, under 10% of rain falling as snow, 50 to 2500 km², flow between 10 and 95% of rain, aridity under 1.5 |
 | River year | flow on at least 95% of days |
 | Solar system | fixed panels, one known tilt of 5° or more, known direction, in the 48 states. One system for each 60 km region, drawn at random. For one-place data the draw is among the systems with ten good years |
-| Solar year | energy on at least 330 days, and no more than 5% of days with almost none |
+| Solar year | energy on at least 330 days, no more than 5% of days with almost none (under 2% of that year's typical day), no more than 1% of days above 10 hours at the rated size, and all years used from one system within a factor of 1.3 of each other |
 | Any unit | the bug-free tuned simulator explains less than half of the variance |
 
 A unit that drops out is replaced by the next one in the random order. The number dropped by each rule is reported.
@@ -349,3 +354,10 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | fixes that can never look worse are marked as well | the 19 marks cover only one direction |
 | 30 Dec 2026 | phase 8 also leaves out one bug at a time | R02-U1 and R03-U1 are each in 44 of the first 200 racing sets |
 | 30 Dec 2026 | an outside timestamp at the freeze | commit dates can be set by hand |
+| 30 Dec 2026 | racing: "the cars drive where the map says" means within 15 m | the limit was set after seeing 5 circuits in the pilot and before the other 9. It drops Catalunya (38 m), Melbourne (29 m) and Shanghai (16 to 18 m), whose maps show an older or different layout |
+| 30 Dec 2026 | racing: no circuit is set aside for good. Unseen circuits are 2 the bug set does not use | the draw had picked Mexico City, at 2200 m with thin air. One circuit is a poor test of harm, and this matches how rivers do it |
+| 30 Dec 2026 | racing: the main runs use 2025 only, and the trial accepts rain if every car stayed on dry tyres | in 2025 all 14 sessions were dry. In 2024 too few were, and the trial's numbers are not used in the paper |
+| 30 Dec 2026 | racing: the speed stream is shifted by 0.06 s, not 0.11 | the pilot's 0.11 was wrong. On made-up positions with a known lag the new measurement is right to within 0.01 s, and it gives 0.06 on the pilot's data as well ([get_data/check_data.txt](get_data/check_data.txt)) |
+| 30 Dec 2026 | solar: two new year rules, on steady energy and on days above 10 hours | some systems got more panels, one year giving up to 3.3 times another. In others the energy stops at exactly 12 hours at the rated size, a cut-off by the provider. Both would spoil the scores on unseen years. Only the energy records were looked at |
+| 30 Dec 2026 | solar: each system's years are drawn once | the sunlight files take 70 MB of downloads for one system and year |
+| 30 Dec 2026 | trial places: 24 rivers, 6 and 18 solar systems | the design had left the number open |

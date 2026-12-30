@@ -1,6 +1,7 @@
 """OpenF1 raw json -> one apex-14 telemetry csv per push lap (within 2% of that car's best).
 
-The speed stream runs 0.11 s behind the position stream, measured once over all laps, and is shifted back here.
+The speed stream runs behind the position stream and is shifted back here. The pilot used 0.11 s. A better measurement
+made later gives 0.06 s (get_data/check_data.py), which the main study uses.
 """
 import json
 import os
