@@ -7,20 +7,53 @@ What was downloaded, which rules it had to pass, what dropped out and who owns i
 
 | | Main runs | Trial run | Set aside, never tuned on |
 |---|---|---|---|
-| Racing | 11 circuits of the 2025 season, downloading | up to 8 circuits of the 2024 season, downloading | 2 other laps of the same car, and its fastest lap on 2 circuits the bug set does not use |
+| Racing | 11 circuits of the 2025 season, 13 to 18 cars on each | 8 circuits of the 2024 season, 11 to 17 cars on each | 2 other laps of the same car, and its fastest lap on 2 circuits the bug set does not use |
 | Rivers | 211 rivers, 20 to 25 good years each | 24 rivers | 2 other years, drawn for each bug set |
 | Solar, one place | 38 systems, 8 years each | 6 systems | 2 other years, drawn once for each system |
 | Solar, varied data | 148 systems, 1 year each | 18 systems | 2 other years, drawn once for each system |
 
-**Not finished on 30 December:** race telemetry and the sunlight files were still downloading. Their final counts, the
-racing drops and `check_data.txt` on the full data follow.
-
-One unit is one lap, one river year or one solar year.
+One unit is one lap, one river year or one solar year. In racing, the cars counted are those with three clean laps.
 
 ## What dropped out
 
 Every rule was applied in the order shown. The counts come straight from the scripts
 ([get_data/lists/](get_data/lists/)).
+
+**Racing, main runs (2025)**
+
+| Rule | |
+|---|---:|
+| circuits whose map has the right length | 14 |
+| not raced that season | 0 |
+| wet qualifying | 0 |
+| cars leave the map by more than 15 m | -3 |
+| under 8 cars with three clean laps | 0 |
+| circuits left | 11 |
+| cars with three clean laps, all circuits | 165 |
+| laps: fast laps on soft tyres | 977 |
+| laps: a hole of over 1.35 s in the telemetry | -10 |
+| laps: ends over 8 m from where it started | -123 |
+| laps: start line over 10 m from the circuit's median | -56 |
+| laps kept, up to three a car | 583 |
+
+**Racing, trial run (2024)**
+
+| Rule | |
+|---|---:|
+| circuits whose map has the right length | 14 |
+| not raced that season | 0 |
+| wet qualifying | -3 |
+| cars leave the map by more than 15 m | -3 |
+| under 8 cars with three clean laps | 0 |
+| circuits left | 8 |
+| cars with three clean laps, all circuits | 117 |
+| laps: fast laps on soft tyres | 708 |
+| laps: a hole of over 1.35 s in the telemetry | -3 |
+| laps: ends over 8 m from where it started | -77 |
+| laps: start line over 10 m from the circuit's median | -51 |
+| laps kept, up to three a car | 432 |
+
+The three circuits whose maps do not match are Catalunya, Melbourne and Shanghai, in both seasons.
 
 **Rivers**
 
@@ -71,10 +104,11 @@ simulators. It is applied in phase 5 and its drops are added here.
 
 - **Rivers.** Our mean flow equals the CAMELS average to three digits in nearly every river. Our rain is taken at the gauge
   and CAMELS averages over the whole catchment, so it differs a little: the middle river has 98% of theirs.
-- **Solar.** Energy could be stored under the wrong day. In every system year read, the day-to-day changes in energy follow
-  the same day's sunlight and not that of the day before or after.
-- **Racing.** Speed and position arrive in two separate streams, and the speed runs 0.06 s behind. The measurement finds
-  known lags of 0, 0.06 and 0.11 s exactly on made-up positions. The pilot had used 0.11 s.
+- **Solar.** Energy could be stored under the wrong day. In all 901 system years the day-to-day changes in energy follow
+  the same day's sunlight and not that of the day before or after. In 10 of them the link is weak (0.5 or less).
+- **Racing.** Speed and position arrive in two separate streams, and the speed runs about 0.055 s behind (middle of 387
+  cars and sessions). The scripts shift it by 0.06 s for every car, which fits nearly as well as each car's own best value.
+  The measurement finds known lags of 0, 0.06 and 0.11 s exactly on made-up positions. The pilot had used 0.11 s.
 
 ## Where it comes from
 
@@ -104,11 +138,11 @@ hydrogr 1.2.2 (GPL 2, used for comparison only, no code taken). Laps are put on 
 
 ```sh
 cd research/get_data
-python3 rivers.py          # about 2 minutes
-python3 solar.py pick      # about 2 minutes
-python3 solar.py sun       # 65 GB of requests, 240 MB kept
-python3 racing.py 2025     # needs cargo build --release first, 30 requests a minute is the limit
-python3 racing.py 2024
+python3 rivers.py          # 2 minutes
+python3 solar.py pick      # 2 minutes
+python3 solar.py sun       # 20 minutes, 65 GB of requests, 60 MB kept
+python3 racing.py 2025     # 20 minutes, 30 requests a minute is the limit. Needs cargo build --release first
+python3 racing.py 2024     # 15 minutes
 python3 check_data.py > check_data.txt
 ```
 
