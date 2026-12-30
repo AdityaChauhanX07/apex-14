@@ -1,0 +1,24 @@
+[package]
+name = "sims"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+apex-correlate = { path = "../../crates/apex-correlate" }
+apex-physics = { path = "../../crates/apex-physics" }
+apex-telemetry = { path = "../../crates/apex-telemetry" }
+apex-track = { path = "../../crates/apex-track" }
+rand = "0.8"
+rand_distr = "0.4"
+rayon = "1.10"
+wide = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+
+# own workspace, so the main build and CI never pick this up
+[workspace]

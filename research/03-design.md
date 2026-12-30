@@ -110,8 +110,14 @@ listed with its reason in `bugs/dropped.csv`:
 **What counts as a failed run.** A run fails if any step inside it gives a number that is not finite, even if a later
 step would hide it. An ordinary `min` hides such numbers silently, so every step is checked. The bug-free code has its
 own guards, and these are not failures: corner speed is capped at 200 m/s and never drops below 0.1 m/s, no grip is left
-when the sideways force uses all of it, rivers cannot hold less than no water, light on the panel is zero when the sun is
-near the horizon or behind the panel, and power is never below zero.
+when the sideways force uses all of it, rivers cannot hold less than no water and a flow below zero scores as no flow,
+direct light is zero when the sun is less than 2 degrees above the horizon or behind the panel, and power is never below
+zero.
+
+**Ties.** At the limit of a corner the sideways force and the grip are equal, up to rounding. The guard "no grip is left"
+then hangs on the last digit of the computer. The bug-free code does not care, but with 8 of the 78 racing bugs (R07 and
+R11, types S1, M1, N1 and N4) it means all grip or none, and the error of a typical lap jumps by 3 to 4% when the settings
+change by a hundred-millionth. So forces that agree to 12 digits count as equal, and no grip is left.
 
 **Bugs that tuning can cancel completely.** If drag is doubled by mistake, a drag coefficient half as big gives the same
 simulator. After re-tuning such a fix changes nothing, by construction. There are 19 of these (3 in racing, 16 in
@@ -205,14 +211,16 @@ laps carry no driver names.
 
 Every version of a simulator gets the same search: random starting points, then least squares from the best ones, then a
 direct search to finish. After all 32 versions of a bug set are tuned, each is tuned again from the settings of its
-neighbours, the versions with one bug more or one bug less. The best result counts.
+neighbours: the versions with one bug more or one bug less, and the same version on the other 7 units. The best result
+counts.
 
 A missed best fit can look like a real change, so the search has to pass two tests in the trial run:
 
 - on simulated data it gets the known answer back, to within 0.1% of the signal, in at least 99% of 200 cases
 - on real data a search ten times as long lowers the error by more than 0.5% in no more than 1% of 300 random cases
 
-Both tests use versions with 0 to 5 bugs in, because bugs make the search harder. The pilot's quick search would not pass:
+Both tests use versions with 0 to 5 bugs in, because bugs make the search harder. They run the whole procedure, second
+round included, on bug sets that count (section 2), because the study tunes no others. The pilot's quick search would not pass:
 on the new list it ended more than 0.5% above a longer one in 12% of racing, 15% of river and 2% of solar cases (the
 review's figures).
 
@@ -297,7 +305,8 @@ The trial run (phase 6) uses 12 bug sets for each simulator, with other seeds an
 things only: the dropped bugs, the length of the search, and the number of places that pass the data rules. Its numbers
 are not mixed into the main results. The main runs start when all of these hold:
 
-1. The bug-free simulators match their references: racing to 0.00001 m/s, rivers to 0.00001 mm, solar to 0.1%.
+1. The bug-free simulators match their references: racing to 0.00001 m/s with the tie rule off, rivers to 0.00001 mm,
+   solar to 0.1% (RMS over the days of a year, as a share of a typical day).
 2. Every bug's switch gives the same numbers as a second program built straight from the equations in `bugs.csv`.
 3. The search passes both tests in section 5.
 4. Racing has at least 10 circuits, rivers at least 200 rivers, solar at least 100 regions for varied data and 30 with
@@ -364,3 +373,8 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | trial places: 24 rivers, 6 and 18 solar systems | the design had left the number open |
 | 30 Dec 2026 | racing: a car can only be drawn if it has a clean lap on 2 circuits the bug set does not use | with varied data 1.5% of the drawn cars would otherwise have fewer than two |
 | 30 Dec 2026 | racing: 0.06 s stays for all cars | over all 387 cars and sessions the middle value is 0.055 s. Cars differ by a few hundredths, but two halves of one session hardly agree on it, so most of that is noise |
+| 30 Dec 2026 | racing: a tie rule at the limit of a corner | without it, rounding alone moved the error of a typical lap by 3 to 4% with 8 of the bugs, more than the 1% that counts as "looks worse". The rule moves a bug-free lap by less than 0.00001 m/s RMS |
+| 30 Dec 2026 | a flow below zero scores as no flow, and "near the horizon" means under 2 degrees | the design had left both open. The 2 degrees are pvlib's own limit |
+| 30 Dec 2026 | the second round of tuning also starts from the same version on the other 7 units | some best settings sit at the far end of a narrow valley, and a search that finds it for one lap helps the other seven. Without it a much longer search was needed |
+| 30 Dec 2026 | the two search tests run on bug sets that count | the others are never tuned in full. Some of them swing so wildly that no search can settle, for example a river whose store grows on itself |
+| 30 Dec 2026 | how the match to apex-14 and pvlib is measured | the tie rule is ours, not apex-14's. In solar a half-hour near the horizon limit can fall on the other side of it because our list rounds 23.45 degrees to 0.4093, which moves one day by up to 0.2% and a year by almost nothing |

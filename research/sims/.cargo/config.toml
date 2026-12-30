@@ -1,0 +1,3 @@
+# eight numbers at once needs the wide registers. The results do not depend on it, only the speed
+[build]
+rustflags = ["-C", "target-cpu=native"]
