@@ -1,0 +1,285 @@
+source,version,number,entry
+pvlib,v0.1.0,1,"Fixed DISC algorithm bugs concerning modifying input zenith Series (24), the Kt conditional evaluation (6), and ignoring the input pressure (25)."
+pvlib,v0.1.0,2,"Many more bug fixes were made, but you'll have to look at the detailed commit history."
+pvlib,v0.1.0,3,Fixed inconsistent azimuth angle in the ephemeris function (40)
+pvlib,v0.2.0,4,"fix local build of the documentation (49, 56)"
+pvlib,v0.2.0,5,The release date of 0.1 was fixed in the documentation (see whatsnew_0100)
+pvlib,v0.2.0,6,fix casting of DateTimeIndex to int64 epoch timestamp on machines with 32 bit python int (63)
+pvlib,v0.2.0,7,fixed some docstrings with failing doctests (62)
+pvlib,v0.2.1,8,Fix incorrect call to Perez irradiance function (76)
+pvlib,v0.2.1,9,Fix numerous bugs in the IPython notebook tutorials (30)
+pvlib,v0.2.2,10,"irradiance.total_irrad had a typo that required the Klucher model to be accessed with 'klutcher'. Both spellings will work for the remaining 0.2.* versions of pvlib, but the misspelled method will be removed in 0.3. (97)"
+pvlib,v0.2.2,11,Fixes an import and KeyError in the IPython notebook tutorials (94).
+pvlib,v0.2.2,12,Uses the logging module properly by replacing format calls with args. This results in a 5x speed increase for tracking.singleaxis (89).
+pvlib,v0.2.2,13,Adds a link to the 2015 PVSC paper (81)
+pvlib,v0.3.0,14,Fixed the metadata key specification in documentation of the readtmy2 function.
+pvlib,v0.3.0,15,Fixes the import of tkinter on Python 3 (112)
+pvlib,v0.3.0,16,Add a decorator to skip test_calcparams_desoto on pandas 0.18.0. (130)
+pvlib,v0.3.0,17,Fixes i_from_v documentation. (126)
+pvlib,v0.3.0,18,Fixes two minor sphinx documentation errors: a too short heading underline in whatsnew/v0.2.2.txt and a table format in pvsystem. (123)
+pvlib,v0.3.1,19,"Fixes night tare issue in snlinverter. When the DC input power (p_dc) to an inverter is below the inversion startup power (Ps0), the model should set the AC output (ac_power) to the night tare value (Pnt). The night tare power indicates the power consumed by the inverter to sense PV array voltage. The model was erroneously comparing Ps0 with the AC output power (ac_power), rather than the DC input power (p_dc). (140)"
+pvlib,v0.3.1,20,Fixed the azimuth calculation of rotated PV panel in function pvlib.tracking.singleaxis(...) so that the results are consistent with PVsyst. (144)
+pvlib,v0.3.2,21,Updates the SAM file URL. (152)
+pvlib,v0.3.3,22,Fix another bug with the Appveyor continuous integration builds. (170)
+pvlib,v0.3.3,23,Add classifiers to setup.py. (181)
+pvlib,v0.3.3,24,"Fix snlinverter and singlediode documentation. They incorrectly said that inverter/module must be a DataFrame, when in reality they can be any dict-like object. (157)"
+pvlib,v0.3.3,25,Fix numpy 1.11 deprecation warnings caused by some functions using non-integer indices.
+pvlib,v0.3.3,26,"Propagate airmass data through ModelChain's get_irradiance call so that the perez model can use it, if necessary. (172)"
+pvlib,v0.3.3,27,Fix problem in which the perez function dropped nighttime values. Nighttime values are now set to 0. (191)
+pvlib,v0.4.0,28,"Fixed an error in pvsystem.singlediode's i_mp, v_mp, and p_mp calculations when using array or Series input. The function wrongly returned solutions when any single point is within the error tolerance, rather than requiring that the solution for all points be within the error tolerance. Results in test scenarios changed by 1-10%. (221)"
+pvlib,v0.4.0,29,Fixed a numerical overflow error in pvsystem.singlediode's v_oc determination for some combinations of parameters. (225)
+pvlib,v0.4.0,30,dirint function yielded the wrong results for non-sea-level pressures. Fixed. (212)
+pvlib,v0.4.0,31,Fixed a bug in the day angle calculation used by the 'spencer' and 'asce' extraterrestrial radiation options. Most modeling results will be changed by less than 1 part in 1000. (211)
+pvlib,v0.4.0,32,irradiance.extraradiation now raises a ValueError for invalid method input. It previously failed silently. (215)
+pvlib,v0.4.1,33,Fixed an error in the irradiance.klucher transposition model. The error was introduced in version 0.4.0. (228)
+pvlib,v0.4.1,34,Update RAP forecast model variable names. (241)
+pvlib,v0.4.1,35,Fix incompatibility with pandas 0.19 and solar position calculations. (246)
+pvlib,v0.4.2,36,Fixed typo in __repr__ method of ModelChain and in its regarding test.
+pvlib,v0.4.2,37,PVSystem.pvwatts_ac could not use the eta_inv_ref kwarg and PVSystem.pvwatts_dc could not use the temp_ref kwarg. Fixed. (252)
+pvlib,v0.4.2,38,Fixed typo in ModelChain.infer_spectral_model error message. (251)
+pvlib,v0.4.2,39,Fixed Linke turbdity factor out of bounds error at 90-degree latitude or at 180-degree longitude (262)
+pvlib,v0.4.2,40,Fixed Linke turbidity factor grid spacing and centers (263)
+pvlib,v0.4.4,41,Resolved several issues with the forecast module tests. Library import errors were resolved by prioritizing the conda-forge channel over the default channel. Stalled ci runs were resolved by adding a timeout to the HRRR_ESRL test. (293)
+pvlib,v0.4.4,42,Fixed issue with irradiance jupyter notebook tutorial. (309)
+pvlib,v0.4.5,43,"Fix pandas 0.20 incompatibilities in Location.get_clearsky, solarposition.ephemeris (325)"
+pvlib,v0.4.5,44,Fixes timezone issue in solarposition spa_c function (237)
+pvlib,v0.4.5,45,Added NREL Bird clear sky model. (276)
+pvlib,v0.4.5,46,"Added lower accuracy formulas for equation of time, declination, hour angle and solar zenith."
+pvlib,v0.4.5,47,Remove all instances of .ix (322)
+pvlib,v0.4.5,48,"Update docstring in pvlib.spa.solar_position - change units of pressure to millibars. *NOTE*: units of pressure in pvlib.solar_position.spa_python and pvlib.solar_position.spa_c are still Pascals. This update should have no effect on most users, since it only applies to the low-level spa.py module. (327)"
+pvlib,v0.5.0,49,Method of multi-inheritance has changed to make it possible to use kwargs in the parent classes of LocalizedPVSystem and LocalizedSingleAxisTracker (330)
+pvlib,v0.5.0,50,"Fix the __repr__ method of ModelChain, crashing when orientation_strategy is set to 'None' (352)"
+pvlib,v0.5.0,51,Fix the ModelChain's angle of incidence calculation for SingleAxisTracker objects (351)
+pvlib,v0.5.0,52,Fix issue with ForecastModel.cloud_cover_to_transmittance_linear method of forecast.py ignoring 'offset' parameter. (343)
+pvlib,v0.5.1,53,Remove condition causing Overflow warning from clearsky.haurwitz (363)
+pvlib,v0.5.1,54,modelchain.basic_chain now correctly passes 'solar_position_method' arg to solarposition.get_solarposition (370)
+pvlib,v0.5.1,55,Fixed: Variables and Symbols extra references not available <https://github.com/pvlib/pvlib-python/issues/380>_ (380)
+pvlib,v0.5.1,56,Removed unnecessary calculations of alpha_prime in spa.solar_position_numpy and spa.solar_position_loop (366)
+pvlib,v0.5.1,57,Fixed args mismatch for solarposition.pyephem call from solarposition.get_solarposition with method='pyephem' arg to solarposition.get_solarposition (370)
+pvlib,v0.5.1,58,ModelChain.prepare_inputs and ModelChain.complete_irradiance now correctly pass the 'solar_position_method' argument to solarposition.get_solarposition (377)
+pvlib,v0.5.1,59,Fixed usage of inplace parameter for tmy._recolumn (342)
+pvlib,v0.5.2,60,fixed redeclaration of test_simplified_solis_series_elevation (387)
+pvlib,v0.5.2,61,physicaliam now returns a Series if called with a Series as an argument. (397)
+pvlib,v0.5.2,62,corrected docstring for irradiance.total_irrad (:issue: '423')
+pvlib,v0.5.2,63,"modified solar_azimuth_analytical to handle some borderline cases, thereby avoiding the NaN values and/or warnings that were previously produced (:issue: '420')"
+pvlib,v0.5.2,64,"removed RuntimeWarnings due to divide by 0 or nans in input data within irradiance.perez, clearsky.simplified_solis, pvsystem.adrinverter, pvsystem.ashraeiam, pvsystem.physicaliam, pvsystem.sapm_aoi_loss, pvsystem.v_from_i. (428)"
+pvlib,v0.6.0,65,Unset executable bits of irradiance.py and test_irradiance.py (460)
+pvlib,v0.6.0,66,Fix failing tests due to column order on Python 3.6+ and Pandas 0.23+ (464)
+pvlib,v0.6.0,67,ModelChain.prepare_inputs failed to pass solar_position and airmass to Location.get_clearsky. Fixed. (481)
+pvlib,v0.6.0,68,Add User-Agent specification to TMY3 remote requests to avoid rejection. (493)
+pvlib,v0.6.0,69,Fix pvlib.irradiance.klucher output is different for Pandas Series vs. floats and NumPy arrays. (508)
+pvlib,v0.6.0,70,"Make GitHub recognize the license, add AUTHORS.md, clarify shared copyright. (503)"
+pvlib,v0.6.0,71,"Fix issue with non-zero direct irradiance contribution to Reindl, Klucher, and Hay-Davies diffuse sky algorithms when the sun is behind the array. (526)"
+pvlib,v0.6.0,72,Fix issue with dividing by near-0 cos(solar_zenith) values in Reindl and Hay-Davies diffuse sky algorithms. (432)
+pvlib,v0.6.0,73,Fix argument order of longitude and latitude when querying weather forecasts by lonlat bounding box (521)
+pvlib,v0.6.0,74,Fix issue with unbounded clearness index calculation in disc. (540)
+pvlib,v0.6.0,75,Limit pvwatts_ac results to be greater than or equal to 0. (541)
+pvlib,v0.6.0,76,Fix bug in get_relative_airmass(model='youngirvine1967'). (545)
+pvlib,v0.6.0,77,Fix bug in variable names returned by forecast.py's HRRR_ESRL model. (557)
+pvlib,v0.6.0,78,Fixed bug in tracking.singleaxis that mistakenly assigned nan values when the Sun was still above the horizon. No effect on systems with axis_tilt=0. (569)
+pvlib,v0.6.0,79,"Source distribution did not contain LICENSE file. Added LICENSE, AUTHORS.md, and some docs to MANIFEST. (579)"
+pvlib,v0.6.0,80,Patch SPA C-files to fix timezone macro name clash with pyconfig.h. (168)
+pvlib,v0.6.1,81,Fix when building documentation using Matplotlib 3.0 or greater.
+pvlib,v0.6.1,82,"~pvlib.spa.calculate_deltat: Fix constant coefficient of the polynomial expression for years >= 1860 and < 1900, fix year 2050 which was returning 0. (600)"
+pvlib,v0.6.1,83,Fix and improve pvlib.solarposition.hour_angle (598)
+pvlib,v0.6.1,84,Fix error in pvlib.clearsky.detect_clearsky (506)
+pvlib,v0.6.1,85,Fix documentation errors when using IPython >= 7.0.
+pvlib,v0.6.1,86,Fix error in pvlib.modelchain.ModelChain.infer_spectral_model (619)
+pvlib,v0.6.1,87,Fix error in pvlib.spa when using Python 3.7 on some platforms.
+pvlib,v0.6.1,88,Fix error in pvlib.irradiance._delta_kt_prime_dirint (637). The error affects the first and last values of DNI calculated by the function pvlib.irradiance.dirint
+pvlib,v0.6.1,89,Fix errors on Python 2.7 and Numpy 1.6. (642)
+pvlib,v0.6.1,90,Replace deprecated np.asscalar with array.item(). (642)
+pvlib,v0.6.2,91,Compatibility with pandas 0.24 deprecations. (659)
+pvlib,v0.6.2,92,pvlib.pvsystem.pvwatts_ac raised ZeroDivisionError when called with scalar pdc=0 and a RuntimeWarning for array(0) input. Now correctly returns 0s of the appropriate type. (675)
+pvlib,v0.6.2,93,Fixed pvlib.irradiance.erbs behavior when zenith is near 90 degrees. (681)
+pvlib,v0.6.2,94,pvlib.irradiance.dni now referenced in API under Decomposing and Combining irradiance header. (686)
+pvlib,v0.6.2,95,Fixed NaN output from pvlib.tracking.singleaxis when sun near horizon. (656)
+pvlib,v0.6.2,96,Fixed numpy warnings in pvlib.tracking.singleaxis when comparing NaN values to limits. (622)
+pvlib,v0.6.2,97,Change ModelChain to apply pvwatts_losses to mc.dc instead of mc.ac. (696)
+pvlib,v0.6.2,98,Fixed a bug in the day angle equation for the ASCE extraterrestrial irradiance model. (211)
+pvlib,v0.6.2,99,Silenced divide by 0 irradiance warnings in pvlib.irradiance.klucher and pvlib.pvsystem.calcparams_desoto. (698)
+pvlib,v0.6.2,100,Fix pvlib.forecast.NDFD model by updating variables.
+pvlib,v0.6.2,101,Fix pvlib.iotools.srml.format_index to parse non one-minute data correctly. (709)
+pvlib,v0.6.3,102,Fix installation issue due to missing requests dependency. (725)
+pvlib,v0.7.0,103,Fix handling of keyword arguments in forecasts.get_processed_data. (745)
+pvlib,v0.7.0,104,Fix output as Series feature in pvlib.pvsystem.ashraeiam.
+pvlib,v0.7.0,105,"Fix rounding issue in clearsky._linearly_scale, a function that converts longitude or latitude degree to an index number in a Linke turbidity lookup table. Also rename the function to clearsky._degrees_to_index. (754)"
+pvlib,v0.7.0,106,Fix reading raw MIDC CSV files from NREL where the number of header columns does not match the number of data columns.
+pvlib,v0.7.0,107,Fix installation issue due to missing requests dependency. (725)
+pvlib,v0.7.0,108,PVSystem.pvwatts_ac now uses inverter DC input limit PVSystem.inverter_parameters['pdc0'] instead of module nameplate capacity PVSystem.module_parameters['pdc0']. (734)
+pvlib,v0.7.1,109,Fix error in logic for emitting deprecation warning in pvlib.pvsystem.sapm (844)
+pvlib,v0.7.1,110,Changed the PSM3 API endpoint for TMY requests in iotools.get_psm3.
+pvlib,v0.7.2,111,Fix pvlib.iotools.read_tmy3 parsing when February contains a leap year. (866)
+pvlib,v0.7.2,112,Implement NREL Developer Network API key for consistent success with API calls in pvlib.tests.iotools.test_psm3. (873)
+pvlib,v0.7.2,113,Fix issue with pvlib.location.Location creation when passing tz=datetime.timezone.utc. (879)
+pvlib,v0.7.2,114,"Fix documentation homepage title to ""pvlib python"" based on first heading on the page. (890) (888)"
+pvlib,v0.7.2,115,Fix missing 0.7.0 what's new <https://pvlib-python.readthedocs.io/en/stable/whatsnew.html#v0-7-0-december-18-2019>_ entries about changes to PVSystem.pvwatts_ac. Delete unreleased 0.6.4 what's new file. (898)
+pvlib,v0.7.2,116,Compatibility with cftime 1.1. (895)
+pvlib,v0.7.2,117,"Minor implemention changes to avoid runtime and deprecation warnings in pvlib.clearsky.detect_clearsky, pvlib.iam.martin_ruiz_diffuse, pvlib.losses.soiling_hsu, and various test functions."
+pvlib,v0.7.2,118,Fix pvlib.iotools.read_tmy3 so that when coerced to a single year the TMY3 index will be monotonically increasing. (910)
+pvlib,v0.7.2,119,Fix pvlib.spa.julian_day_dt so that microseconds are scaled correctly (940) (942)
+pvlib,v0.8.0,120,"Fixed unit and default value errors in pvlib.soiling.hsu. (977, 980)"
+pvlib,v0.8.0,121,Handle NUL characters and fix version column dtype in pvlib.iotools.read_crn. (1025)
+pvlib,v0.8.0,122,Fix low sun angle tracker rotation calculation. (824)
+pvlib,v0.8.0,123,Fix issue with big-endian and little-endian data in forecast.py. (921)
+pvlib,v0.8.1,124,"Fix issue with pvlib.temperature.fuentes with timezone-aware inputs. (1071, 1072)"
+pvlib,v0.8.1,125,"Raise ValueError from  pvlib.modelchain.ModelChain.prepare_inputs when input does not have a 'dhi' column. (1092, 1093)"
+pvlib,v0.8.1,126,Add missing modules (including shading and scaling) to __init__.py. (1103)
+pvlib,v0.9.0,127,"Corrected an error in pvlib.irradiance.perez where the horizon irradiance component was prevented from taking negative values. Negative values are intentional according to the original publication. Changes in output are expected to be small and primarily occur at low irradiance conditions. (1238, 1239)"
+pvlib,v0.9.0,128,"Pass weather data to solar position calculations in pvlib.modelchain.ModelChain.prepare_inputs_from_poa. (1065, 1140)"
+pvlib,v0.9.0,129,"Reindl model fixed to generate sky_diffuse=0 when GHI=0. (1153, 1154)"
+pvlib,v0.9.0,130,"Fix floating point round-off issue in pvlib.irradiance.aoi_projection (1185, 1191)"
+pvlib,v0.9.0,131,"Update GFS product names for GFS v16. (1202, 1203)"
+pvlib,v0.9.0,132,"Take into account EgRef, dEgdT, irrad_ref and temp_ref when calling pvlib.pvsystem.calcparams_cec. (1215, 1216)"
+pvlib,v0.9.0,133,"Corrected methodology error in pvlib.scaling.wvm. Tracks with fix in PVLib for MATLAB. (1206, 1213)"
+pvlib,v0.9.0,134,"Corrected an error affecting pvlib.clearsky.detect_clearsky when data time step is not one minute. Error was introduced in v0.8.1. (1241, 1242)"
+pvlib,v0.9.0,135,"Corrected error affecting pvlib.scaling._compute_wavelet when passing a pandas time series with a sampling rate faster than 1 second. (1257, 1258)"
+pvlib,v0.9.0,136,"Changed deprecated use of .astype() to .view() in pvlib.solarposition. (1256, 1261, 1262)"
+pvlib,v0.9.0,137,"Fix pvlib.tracking.singleaxis AOI wrong when sun behind module. (1273, 1221)"
+pvlib,v0.9.0,138,"Fix pvlib.forecast.ForecastModel.get_data failure to correct for non-UTC timezones. (1237, 1285)"
+pvlib,v0.9.0,139,"Fixed pvlib.forecast.HRRR by changing model name to reflect change on the server. (1291, 1292)"
+pvlib,v0.9.1,140,"Address round-off effects in pvlib.ivtools.utils._schumaker_qspline (1311, 1315)"
+pvlib,v0.9.1,141,"Fixed a bug in pvlib.spectrum.spectrl2 where negative spectral irradiance values were returned when the sun is behind the plane of array (1348, 1349)"
+pvlib,v0.9.1,142,Fixed bug in pvlib.iotools.get_pvgis_hourly where the optimal_surface_tilt argument was not being passed to the optimalinclination request parameter (1356)
+pvlib,v0.9.1,143,"Fixed bug in pvlib.bifacial.pvfactors.pvfactors_timeseries where scalar surface_tilt and surface_azimuth inputs caused an error (1127, 1332, 1361)"
+pvlib,v0.9.1,144,"Added -99999 to list of values to map to nan in pvlib.iotools.read_crn (1372, 1368)"
+pvlib,v0.9.1,145,"Changed the metadata entry for the wind speed unit to ""Wind Speed Units"" in the PSM3 iotools function (1375)"
+pvlib,v0.9.1,146,"Improved convergence when determining the maximum power point using for pvlib.pvsystem.singlediode with method='lambertw'. Tolerance is determined for the voltage at the maximum power point, and is improved from 0.01 V to 1e-8 V. (1087, 1089)"
+pvlib,v0.9.2,147,pvlib.irradiance.get_total_irradiance and pvlib.solarposition.spa_python now raise an error instead of silently ignoring unknown parameters. (1437)
+pvlib,v0.9.2,148,"Fix a bug in pvlib.solarposition.sun_rise_set_transit_ephem where passing localized timezones with large UTC offsets could return rise/set/transit times for the wrong day in recent versions of ephem. (1449, 1448)"
+pvlib,v0.9.2,149,pvlib.iotools.read_tmy3 is now able to accept midnight timestamps as either 24:00 (which is the standard) as well as 00:00. Previously 00:00 timestamps would incorrectly be moved one day forward. (1494)
+pvlib,v0.9.2,150,"pvlib.iotools.get_psm3 now raises a deprecation warning if the leap_day parameter is not specified in a single-year request. Starting in pvlib 0.11.0 leap_day will default to True instead of False. (1481, 1511)"
+pvlib,v0.9.4,151,"Fixed bug in pvlib.shading.masking_angle and pvlib.bifacial.infinite_sheds._ground_angle where zero gcr input caused a ZeroDivisionError. (1576, 1589)"
+pvlib,v0.9.4,152,"Fixed bug in pvlib.tools._golden_sect_DataFrame so that a result is returned when the search interval is length 0 (which occurs in pvlib.pvsystem.singlediode if v_oc is 0.) (1603, 1606)"
+pvlib,v0.9.5,153,"Added a limit to pvlib.snow.loss_townsend to guard against incorrect loss results for systems that are near the ground. (1636, 1653)"
+pvlib,v0.9.5,154,"Fixed incorrect mapping of requested parameters names when using pvlib.iotools.get_psm3. Also fixed the random reordering of the dataframe columns. (1629, 1647, 1648)"
+pvlib,v0.9.5,155,"When using utc_time_range with pvlib.iotools.read_ecmwf_macc, the time index subset is now selected with nearest instead of before and after for consistency with cftime>=1.6.0. (1609, 1656)"
+pvlib,v0.9.5,156,"pvlib.ivtools.sdm.pvsyst_temperature_coeff no longer raises a scipy deprecation warning (and is slightly more accurate). (1644, 1674)"
+pvlib,v0.10.0,157,"Prevent small negative values of v_oc in pvlib.singlediode._lambertw which result from accumulated roundoff error. (1780, 1673, 1782)"
+pvlib,v0.10.0,158,"Corrects an error in view factor calculations which are part of pvlib.bifacial.infinite_sheds.get_irradiance. The error affects rear surface irradiance by a few W/m2. As part of the correction, average view factors are now computed by exact formulas rather than by numerical integration. (1665, 1666)"
+pvlib,v0.10.0,159,"data can no longer be left unspecified in pvlib.modelchain.ModelChain.run_model_from_effective_irradiance. (1713, 1720)"
+pvlib,v0.10.0,160,d2mutau and NsVbi are now correctly passed through pvlib.pvsystem.max_power_point instead of being hardcoded. (1733)
+pvlib,v0.10.0,161,"pvlib.iam.physical no longer returns NaN when n=1 and aoi>90. This bug was introduced in v0.9.5.  (1706, 1707)"
+pvlib,v0.10.2,162,pvlib.iotools.get_psm3 no longer incorrectly returns clear-sky DHI instead of clear-sky GHI when requesting ghi_clear. (1819)
+pvlib,v0.10.2,163,"pvlib.singlediode.bishop88 with method='newton' no longer crashes when passed pandas.Series of length one. (1787, 1822)"
+pvlib,v0.10.2,164,pvlib.pvsystem.PVSystem now correctly passes n_ar module parameter to pvlib.iam.physical when this IAM model is specified or inferred. (1832)
+pvlib,v0.10.3,165,"Fixed CAMS error message handler in pvlib.iotools.get_cams. (1799, 1905)"
+pvlib,v0.10.3,166,Fix mapping of the dew point column to temp_dew when map_variables is True in pvlib.iotools.get_psm3. (1920)
+pvlib,v0.10.3,167,Fix pvlib.modelchain.ModelChain to use attribute clearsky_model. (1924)
+pvlib,v0.10.4,168,Fixed an error in solar position calculations when using pandas.DatetimeIndex with unit other than 'ns' (1932). The following functions were affected: - pvlib.modelchain.ModelChain and pvlib.solarposition.get_solarposition with the nrel_numpy and nrel_numba methods - pvlib.solarposition.spa_python - pvlib.solarposition.sun_rise_set_transit_spa - pvlib.solarposition.nrel_earthsun_distance - pvlib.solarposition.hour_angle - pvlib.solarposition.sun_rise_set_transit_geometric
+pvlib,v0.10.4,169,pvlib.modelchain.ModelChain now raises a more useful error when temperature_model_parameters are specified on the passed system instead of on its arrays. (1759).
+pvlib,v0.10.4,170,"pvlib.irradiance.ghi_from_poa_driesse_2023 now correctly makes use of the xtol argument. Previously, it was ignored. (1970, 1971)"
+pvlib,v0.10.4,171,Fixed incorrect unit conversion of precipitable water used for the Solcast iotools functions. (1969)
+pvlib,v0.10.4,172,pvlib.modelchain.ModelChain.infer_temperature_model now raises a more useful error when the temperature model cannot be inferred (1946)
+pvlib,v0.10.4,173,"The default URL for retrieving irradiance data from the SRML network was updated in pvlib.iotools.get_srml (1957, 1922)"
+pvlib,v0.10.5,174,"Compatibility with numpy 2.0. (2026, 2027)"
+pvlib,v0.10.5,175,"Improved reliability of pvlib.singlediode.bishop88_mpp, pvlib.singlediode.bishop88_i_from_v and pvlib.singlediode.bishop88_v_from_i by improving the initial guess for the newton and brentq algorithms. (2013, 2032)"
+pvlib,v0.10.5,176,"Corrected equation for Ixx0 in pvlib.pvsystem.sapm. (2016, 2019)"
+pvlib,v0.10.5,177,"Fixed pvlib.pvsystem.retrieve_sam silently ignoring the path parameter when name was provided. Now an exception is raised requesting to only provide one of the two parameters. (2018, 2020)"
+pvlib,v0.11.1,178,"To prevent simulation output from differing slightly based on the time zone of the time stamps, models that use day of year for sun position and irradiance calculations now determine the day of year according to the UTC equivalent of the specified time stamps.  The following functions are affected: pvlib.clearsky.lookup_linke_turbidity, pvlib.irradiance.get_extra_radiation, pvlib.irradiance.disc, pvlib.irradiance.dirint, pvlib.spectrum.spectrl2. (2054, 2055)"
+pvlib,v0.11.1,179,"pvlib.solarposition.hour_angle and pvlib.solarposition.sun_rise_set_transit_geometric now raise ValueError when given timezone-naive inputs, instead of assuming UTC. (2055)"
+pvlib,v0.11.2,180,"pvlib.pvsystem.PVSystem.get_irradiance accepts float inputs. (1338, 2227)"
+pvlib,v0.11.2,181,Handle DST transitions that happen at midnight in pvlib.solarposition.hour_angle (2132 2133)
+pvlib,v0.11.2,182,Change dni_extra to a required parameter in pvlib.irradiance.ghi_from_poa_driesse_2023 (2279 2331)
+pvlib,v0.11.2,183,"pvlib.spa.julian_day_dt now accounts for the 10 day difference between Julian and Gregorian calendars prior to the year 1582. (2077, 2249)"
+pvlib,v0.11.2,184,"Correct sign of temperature coefficient dEgdT in pvlib.ivtools.sdm.fit_desoto_sandia. Results may differ slightly from previous versions. (2311, 2322)"
+pvlib,v0.12.0,185,"Add a check to pvlib.snow.fully_covered_nrel and pvlib.snow.coverage_nrel. The check uses snow depth on the ground to improve modeling for systems with shallow tilt angles. The check adds a new, optional parameter snow_depth. (1171, 2292)"
+pvlib,v0.12.0,186,"Fix a bug in pvlib.bifacial.infinite_sheds.get_irradiance_poa which may have yielded non-zero ground irradiance when the sun was below the horizon. (2245, 2359)"
+pvlib,v0.12.0,187,Fix a bug where pvlib.transformer.simple_efficiency could only be imported using the from pvlib.transformer syntax. (2388)
+pvlib,v0.12.0,188,"pvlib.modelchain.ModelChain now requires only a minimal set of parameters to run the SAPM electrical model. (2369, 2393)"
+pvlib,v0.12.0,189,"Correct keys for First Solar modules in pvlib.spectrum.spectral_factor_pvspec. (2398, 2400)"
+pvlib,v0.12.0,190,"Ensure proper tz and pytz types in pvlib.location.Location. To ensure that the time zone in pvlib.location.Location remains internally consistent if/when the time zone is updated, the tz attribute is now the single source of time-zone truth, is the single time-zone setter interface, and its getter returns an IANA string. (2340, 2341)"
+pvlib,v0.12.0,191,"pvlib.iotools.get_pvgis_tmy with outputformat='csv' now works with the updated data format returned by PVGIS. (2344, 2395)"
+pvlib,v0.13.0,192,"pvlib.iotools.get_pvgis_tmy now returns the correct dtypes when when outputformat='epw'. (2399, 2417)"
+pvlib,v0.13.1,193,"Fix pvlib.clearsky.detect_clearsky to use inferred window length when infer_limits=True. (2542, 2550)"
+pvlib,v0.15.1,194,"Fix a bug in pvlib.scaling.latlon_to_xy where latitude scaling was incorrectly applied to both latitude and longitude components. (2614, 2712)"
+pvlib,v0.15.1,195,"Fix a division-by-zero condition in pvlib.transformer.simple_efficiency when load_loss = 0. (2645, 2646)"
+pvlib,v0.15.1,196,"Update URLs in pvlib.iotools.psm4 to use nlr.gov instead of nrel.gov. (2701, 2705)"
+pvlib,v0.15.1,197,"Fix a bug in pvlib.iotools.get_era5 where conversion of precipitation in meters to cm was underestimated by a factor of 10,000 when map_variables=True. (2724, 2725)"
+pvlib,v0.15.2,198,"Fix pvlib.temperature.fuentes truncating the output if poa_global input was data type integer. Users can expect modeled cell temperature values to increase slightly. (2608, 2745)"
+pvlib,v0.15.2,199,"Fix a regression in pvlib.tracking.calc_surface_orientation introduced in v0.15.1 (2702) that caused a broadcasting ValueError when tracker_theta was a 2-D (or higher rank) array. (2747, 2749)"
+pvlib,v0.15.2,200,"Document that timestamps returned by pvlib.iotools.get_era5 represent the end of the averaging interval, consistent with ERA5 conventions. (2772, 2773)"
+pvlib,v0.15.2,201,"Fix header parsing in pvlib.iotools.read_nsrdb_psm4 with quoted commas in column names. This allows spectral-on-demand files to be read. (2736, 2771)"
+pvlib,v0.15.2,202,"Update pvlib.iotools.get_meteonorm_tmy to comply with the updated Meteonorm API.  As part of this, the data_version parameter now has no effect and will be removed in the future. (2781)"
+pvlib,v0.16.0,203,"Fix incorrect column naming when parsing data from logical record 0500 using pvlib.iotools.read_bsrn or pvlib.iotools.get_bsrn. (2835, 2841)"
+pvlib,v0.16.0,204,Fix pvlib.irradiance.perez raising ZeroDivisionError on scalar dhi=0 input. (2826)
+pvlib,v0.16.0,205,"Fix a TypeError in pvlib.modelchain.ModelChain when dc_ohmic_model=""dc_ohms_from_percent"" is used with a single-Array system and the weather/irradiance input is passed as a length-1 list or tuple. (2829)"
+pvlib,v0.16.0,206,Fix pvlib.iotools.get_merra2 to work with a new API endpoint now that the previous one is retired.  Format of returned data and metadata is slightly different. (2839)
+pvlib,v0.16.0,207,Fix model='gueymard2003' not being available in pvlib.location.Location.get_airmass and pvlib.modelchain.ModelChain. (2857)
+pvlib,v0.16.0,208,"Fix asymmetry in how max_rows is interpreted in pvlib.bifacial.utils.vf_ground_sky_2d. The difference should be negligible for typical simulations. (1867, 2740)"
+pvlib,v0.16.0,209,"Fix regression in pvlib.solarposition.sun_rise_set_transit_spa. It now returns sunrise, sunset, and transit for the *local* calendar day of each input timestamp, restoring the behavior from before v0.11.1. Evening-local timestamps, which fall on the next calendar day in UTC, previously returned the following day's values. (2238)"
+pvlib,v0.16.0,210,"Fix pvlib.irradiance.dirint so that an interior missing value in the input series no longer halves the single valid neighbor difference when computing the stability index delta_kt_prime. (1847, 2821)"
+pvlib,v0.16.2,211,"pvlib.clearsky.haurwitz no longer truncates ghi to integers when apparent_zenith has an integer dtype, and returns NaN, instead of 0, for NaN apparent_zenith. (2978)"
+pvlib,v0.16.2,212,"Correct the Series name in ModelChain.results.dc_ohmic_losses from i_mp to p_dc_ohmic_loss when using dc_ohms_from_percent. (1959, 2912)"
+pvlib,v0.16.2,213,"pvlib.tracking.calc_surface_orientation returns scalar when input is scalar (2881, 2882)"
+pvlib,v0.16.2,214,"pvlib.scaling.wvm no longer returns all NaNs when positions contains a single site (2895, 2896)"
+pvlib,v0.16.2,215,"pvlib.iam.schlick_diffuse no longer returns inf and nan for surface_tilt=180, and is now accurate close to 0 and 180 degrees. (2939, 2942)"
+pvlib,v0.16.2,216,pvlib.inverter.sandia now returns a 0-d array when v_dc and p_dc are 0-d arrays. Previously it returned a float. (2976)
+pvlib,v0.16.2,217,"pvlib.modelchain.ModelChain now raises an informative ValueError when the 'sandia' or 'adr' AC model is used with a DC model that does not calculate v_mp (e.g. 'pvwatts'), instead of an unclear KeyError. (1761, 2981)"
+pvlib,v0.16.2,218,"pvlib.shading.masking_angle_passias returns NaN, instead of 0, for NaN surface_tilt. (2977)"
+pvlib,v0.16.2,219,"pvlib.singlediode.bishop88_i_from_v, pvlib.singlediode.bishop88_v_from_i and pvlib.singlediode.bishop88_mpp with method='brentq' now return NaN for NaN inputs. The same applies to pvlib.pvsystem.max_power_point, which uses method='brentq' by default, and to pvlib.pvsystem.singlediode, pvlib.pvsystem.i_from_v and pvlib.pvsystem.v_from_i with method='brentq'. (2997, 2999)"
+pvlib,v0.16.2,220,"Where temp_dew is NaN, pvlib.irradiance.dirint and pvlib.irradiance.gti_dirint now use the coefficients for no dew point. Previously they returned NaN. (2900, 2987)"
+pvlib,v0.16.2,221,"pvlib.irradiance.dirindex now returns 0 when GHI and clear-sky GHI are 0, e.g. at night. Previously it returned NaN. (2900, 2987)"
+pvlib,v0.16.2,222,pvlib.irradiance.klucher no longer raises ZeroDivisionError for scalar ghi=0 input (e.g. nighttime). (2979)
+pvlib,v0.16.2,223,"pvlib.shading.masking_angle_passias no longer raises ZeroDivisionError for scalar gcr=0. (3008, 3009)"
+pvlib,v0.16.2,224,"pvlib.iotools.get_surfrad now passes its map_variables argument through to pvlib.iotools.read_surfrad. Previously the column names were always renamed, so map_variables=False had no effect. (3005)"
+airGR,1.7.9,1,"CreateRunOptions() no longer displays irrelevant warnings about unused initial states (e.g., CemaNeige or Interception states) when IniStates is not provided by the user. (#204)"
+airGR,1.7.9,2,CreateRunOptions() now correctly takes into account the IniStates argument when using the RunModel_GR2M() function. (#209)
+airGR,1.7.9,3,"RunModel_GR2M() now uses the fixed 60 mm capacity of the routing reservoir to calculate its initial state, instead of incorrectly using the groundwater exchange coefficient (X2). This fix only impacts results when no warm-up period is used (i.e., when the simulation starts at the first time step). (#206)"
+airGR,1.7.9,4,Fixed a crash in the internal .GetOutputsModelGR() function that occurred when WarmUpQsim was explicitly requested in the Outputs_Sim argument of CreateRunOptions(). (#208)
+airGR,1.7.8,5,RunModel_CemaNeige() now run alone without GR models at the hourly time step. (#179)
+airGR,1.7.8,6,"SeriesAggreg() now correctly handles time series provided with diverse input time steps (e.g., 15-minute data aggregated to monthly values). (#149)"
+airGR,1.7.8,7,"SeriesAggreg() now correctly compute LayerFracSolidPrecip. This variable, representing a fraction, was previously aggregated using a sum, which was incorrect. It is now recalculated from the aggregated liquid and solid precipitation values to ensure physically consistent results. (#160)"
+airGR,1.7.8,8,SeriesAggreg() now correctly handles inputs provided as tibble format. (#187)
+airGR,1.7.8,9,"Restored the missing IsIntStore argument in CreateCalibOptions(), which had been unintentionally since version 1.4.1.18. Without it, the GR5H model with interception storage was using the parameter transformations of the version without interception, leading to suboptimal calibration results. (#165)"
+airGR,1.7.8,10,"CreateRunOptions() now run when used with RunModel_Lag(), preventing the error and ensuring compatibility with RunModel_Lag() and potential future non-GR models. (#167)"
+airGR,1.7.8,11,"CreateRunOptions() and RunModel_GR5H*() now properly handle cases where the Imax argument is set to NULL. Previously, no error was raised and a default warm-up configuration was silently applied, which could lead to incorrect simulations. (#181)"
+airGR,1.7.8,12,ErrorCrit_RMSE() now correctly ignores missing values in either the observed or the simulated time series due to inv” or “log” transformations producing additional NA values in simulated flows.
+airGR,1.7.6,13,CreateCalibOptions() now uses parameter screening for RunModel_Lag() which are now expressed in the transformed space instead of the parameter space. (#156)
+airGR,1.7.6,14,RunModel_CemaNeige*() now takes into account the case when dG = 0. (#178)
+airGR,1.7.0,15,SeriesAggreg() now correctly reorders regime time series when the monthly regime is computed from a time series that does not start in January. It also keeps original data.frame column names. (#133)
+airGR,1.7.0,16,DataAltiExtrapolation_Valery() now correctly extract HypsoData values for each elevation layers. The selected indices were wrong (one less than expected) (#144)
+airGR,1.7.0,17,CreateIniStates() does not return anymore an error message when IntStore is set and RunModel_GR5H is used. (#144)
+airGR,1.6.12,18,Fixed bug in RunModel. The RunModel_Lag() can now be passed to the FUN_MOD argument. (#108)
+airGR,1.6.12,19,Fixed bug in RunModel_Lag(). The function no longer returns two values for a single time step run. (#102)
+airGR,1.6.12,20,Fixed bug in RunModel_Lag(). The StateEnd value is now correct when there are more than a single upstream basin. (#103)
+airGR,1.6.12,21,Fixed bug in RunModel_Lag(). The StateEnd value is now correct when the upstream flow unit is mm/time step. (#104)
+airGR,1.6.12,22,Fixed bug in RunModel_CemaNeigeGR5H(). The solid precipitation are now taken into account in the GR5H model. (#105)
+airGR,1.6.12,23,Fixed bug in RunModel_CemaNeige() and CreateInputsModel(). RunModel_CemaNeige() now runs at the hourly time step. (#106)
+airGR,1.6.12,24,Fixed the ‘param_optim’ vignette. The starting points used for the multi-start approach are now in the transformed space.(#101)
+airGR,1.6.9.27,25,Fixed bug inSeriesAggreg(). The function now runs when TimeLag >= 3600. (#41)
+airGR,1.6.9.27,26,Fixed bug inSeriesAggreg(). The function now runs when the time series contain some columns entirely filled with missing values. (#43)
+airGR,1.6.9.27,27,"Fixed bug in RunModel_GR1A(). Reversed PotEvap and Precip outputs are now reordered (in the previous versions PotEvap contained the precipitation values and Precip contained the evapotranspiration values, the Qsim values were already correct). (#65)"
+airGR,1.4.3.60,28,Fixed bug in Imax(). The default value of the TestedValues argument was wrong due to a mistyped argument name in the seq() function.
+airGR,1.4.3.52,29,Fixed bug in TransfoParam_GR1A(). The number of model parameters was wrong (2 instead of 1) which caused an error during the GR1A model calibration. (#1)
+airGR,1.4.3.52,30,"Fixed bug in plot.OutputsModel(). The function does not return any error message when log_scale = TRUE, Qobs = NULL and user want to draw flows time series."
+airGR,1.4.3.52,31,"Fixed bug in RunModel_*GR*(). The functions do not return any error message anymore due to slightly negative values returned by GR4H, GR4J, GR5J or GR6J Fortran codes (the message was returned by CreateIniStates() when the final states were created). The RunModel_*GR*() functions now return zero instead of these slightly negative values, except for the ExpStore where negatives values are allowed."
+airGR,1.4.3.52,32,Fixed bug in the .ErrorCrit() function. The Box-Cox transformation formula is now corrected when the ErrorCrit*() functions are used.
+airGR,1.3.2.42,33,Fixed bug in RunModel_CemaNeige(). The function now runs correctly when IndPeriod_WarmUp = 0L in CreateRunOptions() in order to completely disable the warm-up period (e.g. to perform a forecast form a given initial state).
+airGR,1.3.2.42,34,Fixed bug in CreateIniStates(). The function now returns the right number of end states when CemaNeige is used without hysteresis.
+airGR,1.3.2.42,35,Fixed bug in the RunModel_CemaNeige*() functions. G and Gthr end states are no more inverted in the output values.
+airGR,1.3.2.23,36,"Fixed bug in plot.OutputsModel(). The function now runs correctly when the which argument contains the ""CorQQ"" value without ""CumFreq""."
+airGR,1.0.15.2,37,Fixed bug in CreateRunOptions(). The function now accounts correctly for leap years when no warm-up period is defined.
+airGR,1.0.10.11,38,Fixed bug in RunModel_GR2M(). The function now returns the total precipitation (P) instead of the net rainfall (P1).
+airGR,1.0.9.64,39,"Fixed bug in RunModel_GR4H(): in frun_GR4H Fortran subroutine, St(2) is now set to 0 (instead of St(1)) when St(2) < 0."
+airGR,1.0.9.64,40,Fixed bug in plot.OutputsModel() for the regime plot when the period is less than 1 year.
+airGR,1.0.9.64,41,Fixed bug in plot.OutputsModel() when there is no common data to plot the cumulative frequency or the correlation QQ.
+airGR,1.0.9.64,42,Fixed bug in plot.OutputsModel() for the y-axis labelling of flows time series when log_scale = TRUE and BasinArea is used.
+airGR,1.0.5.12,43,Fixed bug in DataAltiExtrapolation_Valery(). The elevation gradients for air temperature returned by CreateInputsModel() are improved.
+airGR,1.0.3,44,Fixed bug in CreateCalibOptions() when StartParamList or StartParamDistrib arguments are used.
+airGR,1.0.2,45,The value sort for the transfo argument of CreateInputsCrit() was not taken into account. It is now fixed.
+airGR,0.8.1.2,46,Fixed bug in CreateInputsModel() that was related to the handling of missing values.
+airGR,0.8.1.2,47,Fixed bug in CreateRunOptions() that prevented the correct use of the IniResLevels argument (to manually set the filling rate of the production and routing stores).
+airGR,0.8.0.2,48,Fixed bug in ErrorCrit_RMSE() which led to incorrect calibration (the criterion was maximised instead of minimised).
+airGR,0.7.4,49,Fixed bug in CreateCalibOptions() to handle models with only one parameter.
+airGR,0.7.4,50,Fixed bug in Calibration_HBAN(). The function was not working properly with models having only one parameter.
+airGR,0.6.2,51,RC11 bug correction: the automatic selection of the warm-up period was not working properly when no data was available from warm-up (i.e. when the user had set the run to start at the very first index).
+airGR,0.6.2,52,RC10 bug correction: the CalibrationAlgo_HBAN() function was not working in the very rare case when the diagonal search was activated and lead to a set outside the authorised range.
+airGR,0.6.2,53,RC9 bug correction: the CalibrationAlgo_HBAN() function was not working properly with models having only one parameter.
+airGR,0.6.2,54,RC8 bug correction of the ModelDefaultIniOptions() function (this bug was introduced in the RC7 and caused an error when IndPeriod_WarmUp = NULL.
+airGR,0.6.2,55,RC7 bug correction of the ModelDefaultIniOptions() function (the automatic selection of one year for warm-up was not handling properly missing data).
+airGR,0.6.2,56,RC6 correction of the help files (the description of CemaNeige parameters were inverted).
+airGR,0.6.2,57,"RC5 differs from previous releases in the way the data are read and stored (in a list instead of individual vectors). The package is similar, only the examples of Main and the files in MyScriptBlocks have changed. All basin data are now stored inside a list named BasinData. This will greatly ease the future use of Rdata files (instead of txt files) as storage format for the time series of observation."
+airGR,0.5.1,58,Incorrect arguments in the call to RunModelAndCrit from CalibrationAlgo_optim_stats and CalibrationAlgo_nlminb_stats.
+airGR,0.5.1,59,CalibrationAlgo_nlminb_stats argument was wrongly defined in DefineFunctions_CalibrationAlgo() (optim instead of nlminb).
+airGR,0.5.1,60,Format checking for RunOptions was incorrectly made in CheckArg() function.
