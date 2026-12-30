@@ -165,7 +165,8 @@ The counts are those of phase 4, see [04-data.md](04-data.md).
 A bug set gets its own places, drawn at random with a fixed seed. **One place** is one lap from each of 8 cars in one
 session, 8 years of one river or 8 years of one solar system. **Varied** is one unit from each of 8 places. Both use the
 same bug set, so they are compared pair by pair. The 8 cars are drawn too, among those with three clean laps there and one
-on at least 2 circuits the bug set does not use. Sunlight is slow to download, so each solar system has its years drawn
+on at least 2 circuits the bug set does not use. The lap is the car's fastest. Every set and every unit is fixed in advance
+in [runs/](runs/), and [runs/check_plan.py](runs/check_plan.py) checks them against these rules. Sunlight is slow to download, so each solar system has its years drawn
 once: 8 and 2 set aside for one place, 1 and 2 for varied data.
 
 **Data kept apart.** Each group of tuned settings is also scored on data it was never tuned on. These serve only the
@@ -213,7 +214,8 @@ laps carry no driver names.
 Every version of a simulator gets the same search: random starting points, then least squares from the best ones, then a
 direct search to finish. After all 32 versions of a bug set are tuned, each is tuned again from the settings of its
 neighbours: the versions with one bug more or one bug less, and the same version on the other 7 units. The best result
-counts.
+counts. At the end each version also tries the settings of all other versions of the same unit, and is tuned again from the
+best of them if they do better.
 
 A missed best fit can look like a real change, so the search has to pass two tests in the trial run:
 
@@ -240,7 +242,7 @@ from that table.
 | Experiment | What is compared | Answers |
 |---|---|---|
 | **How often** | all 80 single fixes, straight away and re-tuned, one place and varied | P1, P2, P3 |
-| **Loop** | the keep-if-better loop from all 5 bugs, 200 random orders for each set, one place and varied, with re-tuning | P4 |
+| **Loop** | the keep-if-better loop from all 5 bugs, worked out over all orders, one place and varied, with re-tuning | P4 |
 | **Clean control** | the same sets, with the measured series replaced by the bug-free tuned output | shows the method works |
 | **Noisy control** | the same, plus the unit's own real misfit moved to the wrong time | P5 |
 | **Harm** | where each loop ends, against the bug-free version, on the data set aside | P6 |
@@ -265,7 +267,8 @@ Other results, planned now and reported whatever they show:
 - the first 100 sets as drawn, without the rule on wrecked simulators
 - several bugs fixed at once, 1 to 5, to test "fix in batches, then re-tune" and to compare with Dommenget and Rezny
 - fixes judged at the untuned values, to separate errors that cancel by chance from errors that tuning made cancel
-- one shared group of settings for the whole data set, except across different rivers
+- one shared group of settings for the whole data set, except across different rivers. The error is then the root of the
+  mean squared error over the 8 units, which is what the shared settings are tuned to
 - results by mistake type, by number of bugs left, and by which pairs of places cancel
 - without the bugs tuning can cancel, and without the fixes that can never look worse
 - without obvious bugs, those that alone more than double the tuned error in the typical unit
@@ -281,14 +284,16 @@ Anything else that turns up is labelled as found afterwards.
   where the error can be zero.
 - **Main number:** each bug set gives one share out of 80. The result is the mean over the 200 sets. Each simulator has its
   own number. They are never averaged: a sentence about all three gives the lowest and the highest.
+- **Shares among some of the fixes**, such as one mistake type, are taken over all those fixes together. Leaving bugs out
+  works like the main number: each set gives its share among the fixes that are left.
 - **Range:** the middle 95% of 10 000 resamples of the bug sets. Where there are few places, racing for both kinds of data
   and solar for one place, each resample draws the places again as well, and a unit counts as often as its place was
-  drawn.
+  drawn. That is its weight in the error of its data set, and a bug set counts with the summed weight of its units.
 - **Differences** (one place against varied, real against simulated) are taken within each bug set first.
 
 A prediction **holds** if the whole range is on its side of the line, **fails** if the whole range is on the other side,
 and is **unsettled** in between. One about all three simulators holds if it holds in all three and fails if it fails in
-one.
+one. The same goes for the two kinds of data: P1, P2, P5, P6 and P7 are about both.
 
 | | The number | Its side of the line |
 |---|---|---|
@@ -384,3 +389,10 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | how the match to apex-14 and pvlib is measured | the tie rule is ours, not apex-14's. In solar a half-hour near the horizon limit can fall on the other side of it because our list rounds 23.45 degrees to 0.4093, which moves one day by up to 0.2% and a year by almost nothing |
 | 30 Dec 2026 | rivers as drawn fail both search tests, and the search is not made longer for them | 8 of 300 cases missed against the 3 allowed, and 197 of 200 known answers found against the 198 asked for. All 8 misses are in versions that explain less than half of the data. A search almost three times as long did no better (8 of 300 on other draws). On sets that count, which make up the main number, rivers pass with 1 of 300 and 200 of 200 |
 | 30 Dec 2026 | 35 bugs count as cancelled, not 19, and 46 fixes as never worse | tested on 8 trial units each. The limits on the settings stop some bugs from being cancelled in every unit, even some of the 19, so a mark needs more than half of the units |
+| 30 Dec 2026 | rivers as drawn stay as they are, with a warning in the paper | accepted by the author. They feed one side number |
+| 30 Dec 2026 | five bugs are dropped, 338 are left | the two rules of section 2, on every trial unit: four racing bugs cannot run in at least 427 of 432 laps, and P04-S1 does nothing. See [bugs/drop_test.csv](bugs/drop_test.csv) |
+| 30 Dec 2026 | the loop is worked out exactly, not with 200 random orders | the next fix it keeps is any of those that help, with equal chances, so the chance of every ending can be calculated. Same loop as in the pilot, without the noise |
+| 30 Dec 2026 | racing uses each car's fastest lap | the design said one lap for each car, not which one. The simulator drives at the limit |
+| 30 Dec 2026 | details the design had left open: P5 to P7 are about both kinds of data, how shares among some fixes are taken, what a place's weight does, the error for shared settings | written down before the trial results were looked at, except for four racing sets used to try out the scripts |
+| 30 Dec 2026 | more starting points in the later rounds of tuning | versions with a wrong change start from the version without it, and the other way round. In the controls each version also starts from its settings on the real data, and shared settings from those of the 8 units |
+| 30 Dec 2026 | a last look at the end of tuning: the settings of all other versions of the same unit | in the first racing trial about 1 in 6000 comparisons had a re-tuned error above the one with the old settings, by up to 5.5%, which a perfect search cannot do. The step takes 3% more calls and can only lower errors, so the search tests that were passed still hold. Rivers as drawn go from 8 misses to 6 of 300. The trial was run again from the start |

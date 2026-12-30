@@ -69,6 +69,30 @@ pub fn tune_versions<'a>(
             })
             .collect();
     }
+
+    // A last look: settings that any other version of the same unit ended with may fit better still. Tune again from the
+    // best of them until nothing changes, so that a version never does worse with its own settings than with borrowed ones.
+    for pass in 0..5 {
+        let old = &fits;
+        let found: Vec<Option<Fit>> = (0..nu * nv)
+            .into_par_iter()
+            .map(|c| {
+                let (u, v) = (c / nv, c % nv);
+                let others: Vec<X> = old[u * nv..(u + 1) * nv].iter().filter(|f| f.error.is_finite()).map(|f| f.x).collect();
+                let m = model(u, v);
+                let (i, error, calls) = best_of(&*m, &series[u], &others)?;
+                if error >= old[c].error * (1.0 - 1e-7) {
+                    return None;
+                }
+                let new = tune(&*m, s, &series[u], &[others[i]], again, seed.wrapping_mul(999_983).wrapping_add((pass * nu * nv + c) as u64));
+                Some(Fit { calls: old[c].calls + calls + new.calls, ..new })
+            })
+            .collect();
+        if found.iter().all(|f| f.is_none()) {
+            break;
+        }
+        fits = found.into_iter().zip(fits).map(|(new, old)| new.unwrap_or(old)).collect();
+    }
     fits.chunks(nv).map(|c| c.to_vec()).collect()
 }
 

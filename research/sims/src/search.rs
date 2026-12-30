@@ -339,6 +339,25 @@ fn spread(h: &[X; K], rise: f64, k: usize) -> [X; K] {
     c
 }
 
+/// Which of these settings fits `y` best, its RMS error and the calls it took. None if all of them fail.
+pub fn best_of(m: &dyn Model, y: &[f64], x: &[X]) -> Option<(usize, f64, usize)> {
+    let (mut out, mut room, mut best) = (vec![], vec![], None);
+    for (part, eight) in x.chunks(L).enumerate() {
+        let v: [V; K] = std::array::from_fn(|i| V::from(std::array::from_fn::<f64, L, _>(|l| eight[l.min(eight.len() - 1)][i])));
+        let mut sum = m.run(&v, &mut out, &mut room);
+        for (o, &y) in out.iter().zip(y) {
+            let d = *o - y;
+            sum += d * d;
+        }
+        for (l, e) in sum.to_array()[..eight.len()].iter().enumerate() {
+            if e.is_finite() && best.map_or(true, |(_, b)| *e < b) {
+                best = Some((part * L + l, *e));
+            }
+        }
+    }
+    best.map(|(i, e)| (i, (e / y.len() as f64).sqrt(), x.len().div_ceil(L)))
+}
+
 /// Best settings for the series `y`. `starts` are tried first, next to the untuned settings.
 pub fn tune(m: &dyn Model, s: &Settings, y: &[f64], starts: &[X], e: &Effort, seed: u64) -> Fit {
     assert_eq!(m.len(), y.len());

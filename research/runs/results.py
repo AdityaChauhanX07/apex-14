@@ -1,0 +1,296 @@
+"""Turn the raw tables of the program `experiment` into the numbers of the paper: python results.py trial|main
+
+Reads data/runs/<run>_<simulator>.jsonl, writes <run>_numbers.csv (every number with its range) and <run>_results.txt.
+The rules are those of section 7 of ../03-design.md. Needs numpy.
+
+How a range is made. Each of 10 000 resamples draws the bug sets again. In racing, and in solar for one place, it draws the
+places again too, and a unit counts as often as its place came up: it gets that weight in the error of its data set, and
+the bug set gets the summed weight of its units.
+"""
+import csv, json, sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+RUN = sys.argv[1]
+SETS, DRAWN = (12, 12) if RUN == "trial" else (200, 100)
+RESAMPLES = 10_000
+SIMS, KINDS = ("racing", "rivers", "solar"), ("one", "varied")
+FAILED = 1e200  # stands for the error of a failed run while averaging
+
+FIX = [(v, i) for v in range(1, 32) for i in range(5) if v >> i & 1]
+ANY = [(v, w) for v in range(1, 32) for w in range(v) if w & v == w]
+FROM, TO = np.array([v for v, _ in FIX]), np.array([v ^ 1 << i for v, i in FIX])
+WHICH, LEFT = np.array([i for _, i in FIX]), np.array([v.bit_count() for v, _ in FIX])
+FROM_ANY, TO_ANY = np.array(ANY).T
+GONE = np.array([(v ^ w).bit_count() for v, w in ANY])
+# where the 80 single fixes are in ANY
+ONE_AT_A_TIME = np.array([ANY.index((v, w)) for v, w in zip(FROM, TO)])
+
+marks = {r["bug"]: r for r in csv.DictReader(open(HERE.parent / "bugs/one_bug.csv"))}
+
+
+class Table:
+    """all bug sets of one simulator on one kind of data"""
+
+    def __init__(self, lines):
+        self.lines = lines
+        self.units = [l["units"].split() for l in lines]
+        self.places = sorted({u.split("_")[0] for l in self.units for u in l})
+        self.place = np.array([[self.places.index(u.split("_")[0]) for u in l] for l in self.units])
+        self.bugs = [l["bugs"].split() for l in lines]
+
+    def __getattr__(self, name):
+        rows = [l[name] for l in self.lines]
+        if name == "tuned" and not all(l["counts"] for l in self.lines):
+            rows = [[u[:32] for u in r] for r in rows]  # sets that do not count have no wrong changes
+        a = np.array(rows, dtype=float)
+        a[~np.isfinite(a)] = FAILED
+        setattr(self, name, a)
+        return a
+
+
+def average(a, weight):
+    """over the 8 units: a[set, unit, ...] with weight[resample, set, unit] or none"""
+    if weight is None:
+        m = a.mean(1)
+    else:
+        total = weight.sum(-1)
+        m = np.einsum("rsu,su...->rs...", weight, a) / np.maximum(total, 1e-9).reshape(total.shape + (1,) * (a.ndim - 2))
+    return np.where(m > FAILED / 1e6, np.inf, m)
+
+
+def rises(a, b, floor, cut=0.01):
+    with np.errstate(invalid="ignore"):
+        return (b > a * (1 + cut)) & (b - a > floor)
+
+
+def falls(a, b, floor, cut=0.01):
+    with np.errstate(invalid="ignore"):
+        return (b < a * (1 - cut)) & (a - b > floor)
+
+
+def loop(e, floor):
+    """The keep-if-better loop, worked out over all orders: the next fix kept is any of those that help, with equal chances.
+    Returns the chance to end in each of the 32 versions and whether a blocked fix is left there."""
+    here, end, blocked = np.zeros(e.shape), np.zeros(e.shape), np.zeros(e.shape, bool)
+    here[..., 31] = 1
+    for v in sorted(range(32), key=lambda v: -v.bit_count()):
+        to = [v ^ 1 << i for i in range(5) if v >> i & 1]
+        if not to:
+            end[..., v] = here[..., v]
+            continue
+        now, then = e[..., [v]], e[..., to]
+        good = falls(now, then, floor, 0.001)
+        n = good.sum(-1)
+        end[..., v] = np.where(n == 0, here[..., v], 0)
+        blocked[..., v] = rises(now, then, floor, 0.001).any(-1)
+        for j, w in enumerate(to):
+            here[..., w] += np.where(good[..., j], here[..., v] / np.maximum(n, 1), 0)
+    return end, blocked
+
+
+def numbers(t, sim, weight=None, full=True):
+    """For each number a pair (top, bottom) with one value for each bug set. The number is the sum of the tops over the sum
+    of the bottoms. A plain mean over bug sets has 1 at the bottom."""
+    out = {}
+    floor = 1e-4 * average(t.mean, weight)[..., None]
+    tuned = average(t.tuned, weight)
+    e = tuned[..., :32]
+    straight = average(t.straight, weight)
+    ones = np.ones(e.shape[:-1])
+    put = lambda name, hits, of=None: out.__setitem__(name, (hits.mean(-1), ones) if of is None else (hits.sum(-1), of.sum(-1)))
+
+    def share(name, hits, keep):
+        """each bug set's share among some of its fixes, sets without any are left out"""
+        n = (hits | True) & keep
+        out[name] = ((hits & keep).sum(-1) / np.maximum(n.sum(-1), 1), (n.sum(-1) > 0) * 1.0)
+
+    before, first, after = e[..., FROM], straight[..., ONE_AT_A_TIME], e[..., TO]
+    ways = {"straight away": (before, first), "re-tuned": (before, after)}
+    for way, (a, b) in ways.items():
+        worse, better = rises(a, b, floor), falls(a, b, floor)
+        put(f"looks worse, {way}", worse)
+        if not full:
+            continue
+        put(f"looks better, {way}", better)
+        put(f"looks worse among visible fixes, {way}", worse, worse | better)
+        for n in range(1, 6):
+            put(f"looks worse, {way}, {n} left", worse[..., LEFT == n])
+        kind = np.array([[b[i].split("-")[1][0] for i in WHICH] for b in t.bugs])
+        for k, name in zip("SMNU", ("wrong sign", "missing term", "wrong number", "unit mix-up")):
+            put(f"looks worse, {way}, {name}", worse & (kind == k), np.broadcast_to(kind == k, worse.shape))
+        flag = lambda column: np.array([[marks[b[i]][column] == "yes" for i in WHICH] for b in t.bugs])
+        cancelled, never = flag("cancelled"), flag("never_worse")
+        share(f"looks worse, {way}, without cancelled bugs", worse, ~cancelled)
+        share(f"looks worse, {way}, without never-worse fixes", worse, ~never)
+        share(f"looks worse, {way}, without both", worse, ~cancelled & ~never)
+        alone = np.median(t.tuned[:, :, [1 << i for i in range(5)]] / t.tuned[:, :, [0]], axis=1)
+        share(f"looks worse, {way}, without obvious bugs", worse, ~(alone > 2)[:, WHICH])
+    if not full:
+        return out
+
+    for n in range(1, 6):
+        some = GONE == n
+        put(f"looks worse, {n} fixed at once, straight away", rises(e[..., FROM_ANY[some]], straight[..., some], floor))
+        put(f"looks worse, {n} fixed at once, re-tuned", rises(e[..., FROM_ANY[some]], e[..., TO_ANY[some]], floor))
+    rough = average(t.untuned, weight)
+    put("looks worse, never tuned", rises(rough[..., FROM], rough[..., TO], floor))
+
+    end, blocked = loop(e, floor)
+    size = np.array([v.bit_count() for v in range(32)])
+    out["loop ends with a blocked fix"] = ((end * blocked).sum(-1), ones)
+    out["loop, bugs left"] = ((end * size).sum(-1), ones)
+    aside = {"unseen data": slice(None)} if sim != "racing" else {"unseen data": slice(2, 4), "other laps": slice(0, 2)}
+    for name, which in aside.items():
+        u = average(t.unseen[:, :, which].mean(2), weight)
+        put(f"looks worse, re-tuned, {name}", rises(u[..., FROM], u[..., TO], floor))
+        with np.errstate(invalid="ignore"):
+            out[f"loop ends over 5% worse, {name}"] = ((end * (u > u[..., [0]] * 1.05)).sum(-1), ones)
+
+    wrong = average(t.wrong, weight)
+    was = np.tile(np.arange(32), 2)
+    put("wrong change looks better, straight away", falls(e[..., was], wrong, floor))
+    put("wrong change looks better, re-tuned", falls(e[..., was], tuned[..., 32:], floor))
+
+    for control in ("clean", "noisy") + (("shared",) if "shared" in t.lines[0] else ()):
+        c = average(getattr(t, control), weight) if control != "shared" else np.sqrt(average(t.shared**2, weight))
+        s = getattr(t, control + "_straight")
+        s = average(s, weight) if control != "shared" else np.sqrt(average(np.minimum(s, 1e100) ** 2, weight))
+        for way, b in (("straight away", s), ("re-tuned", c[..., TO])):
+            worse = rises(c[..., FROM], b, floor)
+            put(f"{control}: looks worse, {way}", worse)
+            if control != "shared":
+                for n in range(1, 6):
+                    put(f"{control}: looks worse, {way}, {n} left", worse[..., LEFT == n])
+    return out
+
+
+def resampled(t, sim, kind, draws, pool, places, full=True):
+    """The number itself and its value in every resample. `pool` names the places and `places` says how often each came up."""
+    point = {k: a.sum() / max(b.sum(), 1e-300) for k, (a, b) in numbers(t, sim, None, full).items()}
+    boot = {k: np.empty(RESAMPLES) for k in point}
+    ratio = lambda top, bottom: top / np.where(bottom > 0, bottom, np.nan)
+    if places is None or kind == "one":
+        w = draws.astype(float)
+        if places is not None:
+            w = w * places[:, [pool.index(t.places[p]) for p in t.place[:, 0]]]
+        for k, (a, b) in numbers(t, sim, None, full).items():
+            boot[k] = ratio(w @ a, w @ b)
+        return point, boot
+    column = np.array([pool.index(p) for p in t.places])
+    for start in range(0, RESAMPLES, 50):
+        r = slice(start, start + 50)
+        weight = places[r][:, column[t.place]].astype(float)
+        w = draws[r] * weight.sum(-1) / 8
+        for k, (a, b) in numbers(t, sim, weight, full).items():
+            boot[k][r] = ratio((w * a).sum(-1), (w * b).sum(-1))
+    return point, boot
+
+
+def read(sim):
+    lines = {}
+    for l in open(HERE.parent / f"data/runs/{RUN}_{sim}.jsonl"):
+        d = json.loads(l)
+        if "set" in d:
+            lines[d["set"], d.get("kind", "one")] = d
+    return lines
+
+
+points, boots, text, rows = {}, {}, [], []
+say = lambda s="": (text.append(s), print(s))
+pct = lambda v: f"{100 * v:.1f}"
+
+
+def note(sim, kind, name, value, boot, sets):
+    low, high = np.nanpercentile(boot, [2.5, 97.5])
+    rows.append([sim, kind, name, f"{value:.6g}", f"{low:.6g}", f"{high:.6g}", sets])
+    return low, high
+
+
+for sim in SIMS:
+    lines = read(sim)
+    order = sorted({s for s, _ in lines})
+    counting = [s for s in order if lines[s, "one"]["counts"]][:SETS]
+    tried = order.index(counting[-1]) + 1
+    say(f"== {sim}: {len(counting)} bug sets that count, from {tried} drawn")
+    rng = np.random.default_rng(20261230)
+    draws = rng.multinomial(len(counting), np.ones(len(counting)) / len(counting), RESAMPLES)
+    early = [s for s in order if s < DRAWN]
+    some = rng.multinomial(len(early), np.ones(len(early)) / len(early), RESAMPLES)
+    places = None
+    for kind in KINDS:
+        if kind == "one" and sim != "rivers":
+            pool = sorted({u.split("_")[0] for s in {*counting, *early} for k in (KINDS if sim == "racing" else ["one"]) for u in lines[s, k]["units"].split()})
+            places = rng.multinomial(len(pool), np.ones(len(pool)) / len(pool), RESAMPLES)
+        elif sim != "racing":
+            pool = places = None
+        t, n = Table([lines[s, kind] for s in counting]), len(early)
+        points[sim, kind], boots[sim, kind] = resampled(t, sim, kind, draws, pool, places)
+        p, b = resampled(Table([lines[s, kind] for s in early]), sim, kind, some, pool, places, False)
+        for k in p:
+            points[sim, kind][f"{k}, first {n} as drawn"], boots[sim, kind][f"{k}, first {n} as drawn"] = p[k], b[k]
+
+        P, B = points[sim, kind], boots[sim, kind]
+        straight, re = "looks worse, straight away", "looks worse, re-tuned"
+        for d in (P, B):
+            d["re-tuned over straight away"] = d[re] / d[straight]
+            d["one bug left, real minus noisy"] = d[f"{re}, 1 left"] - d[f"noisy: {re}, 1 left"]
+            d["one bug left, real minus clean"] = d[f"{re}, 1 left"] - d[f"clean: {re}, 1 left"]
+            wrong = d["wrong change looks better, re-tuned"] - d["wrong change looks better, straight away"]
+            right = d["looks better, re-tuned"] - d["looks better, straight away"]
+            d["rise in wrong changes minus rise in fixes"] = wrong - right
+        ranges = {k: note(sim, kind, k, P[k], B[k], n if "as drawn" in k else len(counting)) for k in P}
+        say(f"\n-- {sim}, {'one place' if kind == 'one' else 'varied data'}")
+        for k in P:
+            low, high = ranges[k]
+            plain = k in ("loop, bugs left", "re-tuned over straight away")
+            show = (lambda v: f"{v:.2f}") if plain else pct
+            say(f"  {k:62s} {show(P[k]):>6s}  [{show(low)}, {show(high)}]")
+
+        # which pairs of places hide each other: two bugs in, fixing one of them looks worse after re-tuning
+        e, floor = average(t.tuned, None), 1e-4 * average(t.mean, None)
+        pairs = {}
+        for s, bugs in enumerate(t.bugs):
+            for i in range(5):
+                for j in range(5):
+                    if i != j:
+                        key = " ".join(sorted((bugs[i][:3], bugs[j][:3])))
+                        pairs.setdefault(key, []).append(bool(rises(e[s, 1 << i | 1 << j], e[s, 1 << i], floor[s])))
+        top = sorted(pairs.items(), key=lambda x: (-sum(x[1]), x[0]))[:8]
+        say("  pairs of places, how often fixing one of two bugs looks worse: " + ", ".join(f"{k} {sum(v)} of {len(v)}" for k, v in top))
+    for k in ("looks worse, straight away", "looks worse, re-tuned"):
+        d, b = points[sim, "one"][k] - points[sim, "varied"][k], boots[sim, "one"][k] - boots[sim, "varied"][k]
+        points[sim, "one"][f"one minus varied, {k}"], boots[sim, "one"][f"one minus varied, {k}"] = d, b
+        low, high = note(sim, "both", f"one minus varied, {k}", d, b, len(counting))
+        say(f"  one place minus varied, {k:40s} {pct(d):>6s}  [{pct(low)}, {pct(high)}]")
+    say()
+
+say("== Predictions")
+UP = lambda line: lambda low, high: (low > line, high < line)
+DOWN = lambda line: lambda low, high: (high < line, low > line)
+for name, number, kinds, test in (
+    ("P1 re-tuned share above 5%", "looks worse, re-tuned", KINDS, UP(0.05)),
+    ("P2 re-tuned over straight away below one half", "re-tuned over straight away", KINDS, DOWN(0.5)),
+    ("P3 one place minus varied between -5 and 5 points", "one minus varied, looks worse, re-tuned", ("one",), lambda lo, hi: (lo > -0.05 and hi < 0.05, lo > 0.05 or hi < -0.05)),
+    ("P4 one place: loops that end with a blocked fix above 25%", "loop ends with a blocked fix", ("one",), UP(0.25)),
+    ("P5 one bug left: real minus noisy control above zero", "one bug left, real minus noisy", KINDS, UP(0)),
+    ("P6 loops over 5% worse on unseen data below one third", "loop ends over 5% worse, unseen data", KINDS, DOWN(1 / 3)),
+    ("P7 rise in wrong changes minus rise in fixes below zero", "rise in wrong changes minus rise in fixes", KINDS, DOWN(0)),
+):
+    result, parts = [], []
+    for sim in SIMS:
+        for kind in kinds:
+            low, high = np.nanpercentile(boots[sim, kind][number], [2.5, 97.5])
+            holds, fails = test(low, high)
+            result.append("holds" if holds else "fails" if fails else "unsettled")
+            parts.append(f"{sim}{' ' + kind if len(kinds) > 1 else ''} {result[-1]}")
+    whole = "holds" if set(result) == {"holds"} else "fails" if "fails" in result else "unsettled"
+    say(f"{name}: {whole} ({', '.join(parts)})")
+
+(HERE / f"{RUN}_results.txt").write_text("\n".join(text) + "\n")
+with open(HERE / f"{RUN}_numbers.csv", "w", newline="") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["simulator", "data", "number", "value", "low", "high", "sets"])
+    w.writerows(rows)
