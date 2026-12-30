@@ -1,0 +1,6 @@
+bug,reason
+R07-N2,cannot run: no finite result in 427 of 432 trial units
+R07-N3,cannot run: no finite result in 432 of 432 trial units
+R11-N2,cannot run: no finite result in 432 of 432 trial units
+R11-N3,cannot run: no finite result in 432 of 432 trial units
+P04-S1,does nothing: the output moves by less than 0.1% in every trial unit

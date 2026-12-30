@@ -7,3 +7,4 @@ __pycache__/
 !literature/searches.csv
 !bugs/*.csv
 !get_data/lists/*.csv
+!runs/*.csv

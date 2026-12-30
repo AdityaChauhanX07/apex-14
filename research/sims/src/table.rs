@@ -2,7 +2,7 @@
 //!
 //! Round 1 tunes each one alone. In the later rounds each starts again from the settings of its neighbours: the versions
 //! with one bug more or less on the same unit, and the same version on the other units. The best result counts.
-use crate::{cases::*, search::*, Bugs, X};
+use crate::{cases::*, search::*, Bugs, Model, Settings, X};
 use rayon::prelude::*;
 
 /// all mixes of the bugs, version v holds bug i if bit i of v is set
@@ -10,8 +10,8 @@ pub fn mixes(n: usize) -> Vec<Vec<usize>> {
     (0..1usize << n).map(|v| (0..n).filter(|i| v >> i & 1 == 1).collect()).collect()
 }
 
-/// Does the simulator with these bugs, once tuned, still explain half of the variance in the typical unit?
-pub fn counts(units: &Units, which: &[usize], bugs: &[&str], alone: &Effort, seed: u64) -> bool {
+/// The share of the variance that the simulator with these bugs leaves unexplained once tuned, in the typical unit.
+pub fn left_over(units: &Units, which: &[usize], bugs: &[&str], alone: &Effort, seed: u64) -> f64 {
     let mut left: Vec<f64> = which
         .par_iter()
         .map(|&u| {
@@ -21,14 +21,30 @@ pub fn counts(units: &Units, which: &[usize], bugs: &[&str], alone: &Effort, see
         .collect();
     left.sort_by(f64::total_cmp);
     let n = left.len();
-    0.5 * (left[(n - 1) / 2] + left[n / 2]) <= 0.5
+    0.5 * (left[(n - 1) / 2] + left[n / 2])
 }
 
-/// fits[unit][version] for all mixes of `bugs`. `series` holds what each unit is tuned to
-pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&str], alone: &Effort, again: &Effort, rounds: usize, seed: u64) -> Vec<Vec<Fit>> {
-    let versions: Vec<Bugs> = mixes(bugs.len()).iter().map(|m| Bugs::new(units.table(), &m.iter().map(|&i| bugs[i]).collect::<Vec<_>>())).collect();
-    let (nu, nv) = (which.len(), versions.len());
-    let s = units.settings();
+/// Does a bug set count (design, section 2)?
+pub fn counts(units: &Units, which: &[usize], bugs: &[&str], alone: &Effort, seed: u64) -> bool {
+    left_over(units, which, bugs, alone, seed) <= 0.5
+}
+
+/// Tunes versions 0..nv of a simulator on units 0..nu. The answer is fits[unit][version].
+///   model   the simulator for a unit and a version
+///   series  what each unit is tuned to
+///   near    for each version the versions with one bug more or less
+///   extra   more settings to start from in the later rounds
+pub fn tune_versions<'a>(
+    nv: usize,
+    s: &Settings,
+    model: impl Fn(usize, usize) -> Box<dyn Model + 'a> + Sync,
+    series: &[Vec<f64>],
+    near: &[Vec<usize>],
+    extra: impl Fn(usize, usize) -> Vec<X> + Sync,
+    (alone, again, rounds): (&Effort, &Effort, usize),
+    seed: u64,
+) -> Vec<Vec<Fit>> {
+    let nu = series.len();
     let mut fits: Vec<Fit> = vec![];
     for round in 0..rounds {
         let old = &fits;
@@ -36,7 +52,7 @@ pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&st
             .into_par_iter()
             .map(|c| {
                 let (u, v) = (c / nv, c % nv);
-                let ((_, _, m), y) = (units.unit(which[u], versions[v]), &series[u]);
+                let (m, y) = (model(u, v), &series[u]);
                 let seed = seed.wrapping_mul(1_000_003).wrapping_add((round * nu * nv + c) as u64);
                 if round == 0 {
                     return tune(&*m, s, y, &[], alone, seed);
@@ -44,8 +60,9 @@ pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&st
                 let mut starts: Vec<X> = vec![];
                 let mut add = |f: &Fit| if f.error.is_finite() { starts.push(f.x) };
                 add(&old[c]);
-                (0..bugs.len()).for_each(|i| add(&old[u * nv + (v ^ 1 << i)]));
+                near[v].iter().for_each(|w| add(&old[u * nv + w]));
                 (0..nu).filter(|o| *o != u).for_each(|o| add(&old[o * nv + v]));
+                starts.extend(extra(u, v));
                 let new = tune(&*m, s, y, &starts, again, seed);
                 let calls = old[c].calls + new.calls;
                 Fit { calls, ..if new.error < old[c].error { new } else { old[c] } }
@@ -53,4 +70,15 @@ pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&st
             .collect();
     }
     fits.chunks(nv).map(|c| c.to_vec()).collect()
+}
+
+/// versions with one bug more or less among all mixes of n bugs
+pub fn flips(n: usize) -> Vec<Vec<usize>> {
+    (0..1usize << n).map(|v| (0..n).map(|i| v ^ 1 << i).collect()).collect()
+}
+
+/// fits[unit][version] for all mixes of `bugs`. `series` holds what each unit is tuned to
+pub fn tune_all(units: &Units, which: &[usize], series: &[Vec<f64>], bugs: &[&str], alone: &Effort, again: &Effort, rounds: usize, seed: u64) -> Vec<Vec<Fit>> {
+    let versions: Vec<Bugs> = mixes(bugs.len()).iter().map(|m| Bugs::new(units.table(), &m.iter().map(|&i| bugs[i]).collect::<Vec<_>>())).collect();
+    tune_versions(versions.len(), units.settings(), |u, v| units.unit(which[u], versions[v]).2, series, &flips(bugs.len()), |_, _| vec![], (alone, again, rounds), seed)
 }

@@ -226,7 +226,8 @@ the main number comes from those. The pilot's quick search would not pass: on th
 longer one in 12% of racing, 15% of river and 2% of solar cases (the review's figures).
 
 If it fails, the search is made longer until it passes. The measured gap goes in the paper. The results are in
-[05-simulators.md](05-simulators.md); one case, rivers as drawn, still fails.
+[05-simulators.md](05-simulators.md). One case, rivers as drawn, still fails, and the author accepted that with a warning
+in the paper.
 
 If a run fails (section 2), those settings count as infinitely bad. A version with no working settings
 counts as worse than any version that has them.
