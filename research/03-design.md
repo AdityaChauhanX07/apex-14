@@ -93,7 +93,7 @@ that:
 half of the variance in the typical unit, on the one-place data and on the varied data. The bug-free simulator has to
 pass the same bar. The typical unit is the median of the 8. A set that fails is replaced by the next one in the random
 order. The number replaced is reported, and so is the main number for the first 100 sets as drawn, without this rule.
-The trial run uses the rule too.
+The trial run uses the rule too. "Once tuned" means the first round of the search here, each unit by itself (section 5).
 
 The question is about tuned simulators that people trust, and nobody trusts one that misses most of the data. The rule
 looks only at the version with all five bugs and never at a fix. It leans towards P1: on the pilot's tables it moves the
@@ -112,7 +112,8 @@ step would hide it. An ordinary `min` hides such numbers silently, so every step
 own guards, and these are not failures: corner speed is capped at 200 m/s and never drops below 0.1 m/s, no grip is left
 when the sideways force uses all of it, rivers cannot hold less than no water and a flow below zero scores as no flow,
 direct light is zero when the sun is less than 2 degrees above the horizon or behind the panel, and power is never below
-zero.
+zero. In rivers the input of the arccos that gives the sunset angle (W02) is held between -1 and 1, as the library pyet
+does.
 
 **Ties.** At the limit of a corner the sideways force and the grip are equal, up to rounding. The guard "no grip is left"
 then hangs on the last digit of the computer. The bug-free code does not care, but with 8 of the 78 racing bugs (R07 and
@@ -243,7 +244,7 @@ from that table.
 |---|---|---|
 | **How often** | all 80 single fixes, straight away and re-tuned, one place and varied | P1, P2, P3 |
 | **Loop** | the keep-if-better loop from all 5 bugs, worked out over all orders, one place and varied, with re-tuning | P4 |
-| **Clean control** | the same sets, with the measured series replaced by the bug-free tuned output | shows the method works |
+| **Clean control** | the same sets, with the measured series replaced by the bug-free tuned output | how often a fix looks worse when the other bugs are the only thing wrong |
 | **Noisy control** | the same, plus the unit's own real misfit moved to the wrong time | P5 |
 | **Harm** | where each loop ends, against the bug-free version, on the data set aside | P6 |
 | **Wrong changes** | the 2 outside bugs added to each of the 32 versions, straight away and re-tuned | P7 |
@@ -273,6 +274,10 @@ Other results, planned now and reported whatever they show:
 - without the bugs tuning can cancel, and without the fixes that can never look worse
 - without obvious bugs, those that alone more than double the tuned error in the typical unit
 - the controls by number of bugs left, next to the 2018 climate study
+- real minus clean control, re-tuned share, for all fixes and for fixes with two or more bugs left. In the clean control a
+  fix can only look worse because of the other bugs that are still in
+- the main number with every unit's error divided by its own bug-free tuned error, so that all 8 units count the same.
+  Errors are averaged as they are, so a big solar system or a wet river weighs more than a small one
 
 Anything else that turns up is labelled as found afterwards.
 
@@ -329,7 +334,12 @@ The main runs are done once. Each output file records the commit, seed, settings
 30 ms on one core with the pilot's search, and the design needs about half a million for each simulator. That is about 5
 hours on 4 cores for all three, and several times that if the search has to be longer.
 
-When the design is frozen it also gets a timestamp from an outside archive, because commit dates can be set by hand.
+When the design is frozen it also gets a timestamp from an outside archive, because commit dates can be set by hand. It
+covers [runs/frozen.txt](runs/frozen.txt), which names the frozen commit and the SHA-256 of the design, the bug lists and
+the three plans.
+
+The runs go in pieces of up to two hours. After each piece the finished sets are pushed, packed, to `runs/raw/parts/`. The
+main results are not opened before all three simulators have their 200 sets.
 
 ## 9. Trying to break the result (phase 8)
 
@@ -337,6 +347,27 @@ Fixed now so that they cannot be picked later: cutoffs of 0.1, 0.5, 2 and 5%; me
 flow in rivers; three tuned settings in racing, as in the pilot; a search ten times as long on 20 sets; leaving out one
 circuit, region, mistake type or bug at a time, because in racing two bugs are each in about a fifth of the sets; and the
 planted bugs against real ones from public changelogs.
+
+The reruns use the 200 sets that count in the main runs, the same units, the 32 versions without outside bugs, real data
+only, one place and varied. A set stays in even if it would not count under the changed score. Each rerun gives the share
+straight away and re-tuned, and the difference to the main runs set by set.
+
+- **Mean absolute error:** versions are tuned and judged by it. The search keeps whichever settings have the lower mean
+  absolute error, and has to pass the ten-times test of section 5 on 100 cases.
+- **Plain flow:** rivers without the square root, tuned and judged that way.
+- **Three settings in racing:** downforce, drag and engine force, as in the pilot. Brake force and grip stay at their
+  untuned values.
+- **Search ten times as long:** the first 20 sets that count for each simulator.
+- **Other cutoffs** change what counts as "looks worse". The loop keeps its 0.1%.
+- **Leaving out** a bug means leaving out the sets that contain it. Leaving out a mistake type means leaving out its fixes.
+  Leaving out a circuit or a region means leaving out its units from every average, and a set with no units left. A region
+  is the first two digits of the gauge number in rivers, which stand for the large river basin, and a square of 5 degrees of
+  latitude by 10 of longitude in solar, shown by a number only.
+- **Real bugs:** the 17 physics bug fixes in ESM-Bench, and every entry under "Bug fixes" in pvlib's "What's new" pages and
+  in airGR's NEWS on CRAN. An entry counts if a calculation gave a wrong number. Each one is sorted into wrong sign,
+  missing term, wrong number, unit mix-up or something else, twice, without seeing the first answers. The paper gives the
+  share that fits the four types and how often the two rounds agree. pvlib and airGR are the closest relatives of the solar
+  and the river simulator. No such log is known for lap simulators.
 
 ## What this design cannot show
 
@@ -399,3 +430,10 @@ planted bugs against real ones from public changelogs.
 | 30 Dec 2026 | the river list holds 5000 draws, solar 1200 | in the trial 12 of 107 river sets and 12 of 26 solar sets counted. A set has to pass on both kinds of data. Longer lists do not change the rows before |
 | 30 Dec 2026 | the main runs will take about 16 hours on 4 cores | measured in the trial. The 5 hours above were for the pilot's search |
 | 30 Dec 2026 | **frozen**: design, code and plan of the main runs in commit `8401cea1a0b0bee3b2c78b914168e6cebf40034b` | trial run done, conditions in [06-trial.md](06-trial.md). From here on nothing that affects the main numbers changes without a line in this table |
+| 30 Dec 2026 | the frozen version is replaced, before any main set was run | a review of phases 4 to 6 asked for the changes below. The bug list, the simulators, the search and the three plans stay as they were |
+| 30 Dec 2026 | the main tables are pushed after every piece of up to two hours, and the program can be told to stop after a number of minutes | they were only written to a folder that is never committed, on a machine that can be taken back |
+| 30 Dec 2026 | section 9 now says how each rerun of phase 8 is done | which sets, how many and how a version is tuned were open, and would have been chosen after seeing the main numbers. What a region is was open too |
+| 30 Dec 2026 | the difference between real data and the clean control is a planned number | in the trial the clean control gives about the same share as real data as long as two or more bugs are left. That could become a main finding, so it is fixed before the main runs |
+| 30 Dec 2026 | the tuned settings are stored with every digit, not six | with some bugs the error has steps, and the best settings can sit right at the edge of one. In the trial the stored settings missed the stored error by more than 0.1% in 179 of 20 992 racing versions and 187 of 24 064 river versions. The errors themselves are not affected |
+| 30 Dec 2026 | a side number in which all 8 units count the same | solar systems in the main data go from a few to 64 kW, and in 3% of the varied sets one has more than half of the total size. In the trial it moves the re-tuned share by 0.5 points at most |
+| 30 Dec 2026 | the guard on W02 and the meaning of "once tuned" in the rule on which sets count are written down | both were in the code but not in the text. Without the guard W02-U1 and W02-U2 could not run. The first round of the search decides which sets count. The review compared it with the full search on the trial, and no set would change sides |

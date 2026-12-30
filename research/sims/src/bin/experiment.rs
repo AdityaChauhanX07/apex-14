@@ -2,7 +2,8 @@
 //!
 //! Goes down ../runs/plan_*.csv until <sets> bug sets count. The first <drawn> sets are tuned even if they do not count.
 //! Adds two lines a set (one place, varied) to data/runs/<trial|main>_<simulator>.jsonl, and the tuned settings to a second
-//! file. Started again, it goes on where it stopped. What the lines hold, u being one of the 8 units:
+//! file. Started again, it goes on where it stopped. With MINUTES=110 in front it starts no new set after that time. What
+//! the lines hold, u being one of the 8 units:
 //!
 //!   explained         share of the variance that the version with all five bugs explains in the typical unit, both kinds
 //!   mean              [u] average of the measured series
@@ -56,8 +57,10 @@ fn json(v: &[f64]) -> String {
 fn rows(v: &[Vec<f64>]) -> String {
     format!("[{}]", v.iter().map(|r| json(r)).collect::<Vec<_>>().join(","))
 }
+/// every digit, so that the stored settings give the stored error back
 fn settings(fits: &[Vec<Fit>], k: usize) -> String {
-    format!("[{}]", fits.iter().map(|u| rows(&u.iter().map(|f| f.x[..k].to_vec()).collect::<Vec<_>>())).collect::<Vec<_>>().join(","))
+    let list = |v: Vec<String>| format!("[{}]", v.join(","));
+    list(fits.iter().map(|u| list(u.iter().map(|f| list(f.x[..k].iter().map(|x| format!("{x:e}")).collect())).collect())).collect())
 }
 fn errors(fits: &[Vec<Fit>]) -> Vec<Vec<f64>> {
     fits.iter().map(|u| u.iter().map(|f| f.error).collect()).collect()
@@ -112,7 +115,12 @@ fn main() {
     }
     let (one_fix, any_fix) = (single(), several());
 
+    let (began, minutes) = (Instant::now(), std::env::var("MINUTES").map_or(f64::INFINITY, |m| m.parse().unwrap()));
     for row in &plan {
+        if began.elapsed().as_secs_f64() > 60.0 * minutes {
+            println!("{sim}: stopped after {minutes} minutes, {counted} count so far");
+            return;
+        }
         let set: usize = row["set"].parse().unwrap();
         if counted >= sets && set >= drawn {
             break;

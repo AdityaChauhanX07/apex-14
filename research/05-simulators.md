@@ -58,6 +58,10 @@ and a jump of 1% already counts as "looks worse" in this study. The cause was a 
 are equal, and the last digit decided which one was larger. Forces equal to 12 digits now count as equal. After that none
 of the 78 racing bugs jumps, and none in solar.
 
+That was tested with one bug at a time and at typical settings. With some bugs (R04-M1, R07-M1, R07-N4 and R11-N4 in racing,
+W15-N7 in rivers) the error has steps, and tuning can end right at the edge of one. So the main runs store the tuned
+settings with every digit.
+
 One river bug still does, W18-S3, by 2.3% on one of the test units and not at all on a typical one. It makes a river store
 grow without end on some rivers, and the trial run decides if it stays.
 

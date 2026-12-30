@@ -52,9 +52,13 @@ no unit that failed a data rule, and in racing no test circuit that the bug set 
 ## Are the numbers right?
 
 [results.py](runs/results.py) turns the raw tables into every number with its range.
-[check_results.py](runs/check_results.py) works out nine main numbers for each simulator and kind of data again, with
+[check_results.py](runs/check_results.py) works out 13 main numbers for each simulator and kind of data again, with
 plain loops and no shared code. It plays the keep-if-better loop in random orders, where the first script calculates it.
-All 54 agree ([trial_check.txt](runs/trial_check.txt)).
+All 78 agree ([trial_check.txt](runs/trial_check.txt)).
+
+The stored settings of the trial have six digits. That was not enough to get the stored error back in 179 racing and 187
+river versions, out of 20 992 and 24 064. The main runs store every digit, and then all of them come back
+([settings.txt](sims/checks/settings.txt)). The errors, and so the results, were right all along.
 
 ## What the trial shows, for what it is worth
 
@@ -71,8 +75,13 @@ This looks like the pilot, which had 55 to 16% in racing, 69 to 14% for one rive
 fails. Most are still unsettled, as they should be with 12 sets. All of it is in
 [trial_results.txt](runs/trial_results.txt), the raw tables are in [runs/raw/](runs/raw/).
 
+One thing to watch: as long as two or more bugs are left, the clean control gives about the same share as real data (racing
+16 and 16% against 14 and 17%, rivers 19 and 17% against 17 and 12%, solar 15 and 13% against 17 and 14%). There the other
+bugs are the only thing wrong. So the difference between the two is now a planned number.
+
 ## Cost of the main runs
 
 A set that counts takes about 75 s in racing and solar and 126 s in rivers on 4 cores. For 200 sets each, plus the first
 100 as drawn, that is about 16 hours. The program saves after every set and goes on where it stopped, which was tried out
-on the last river set.
+on the last river set. [save.py](runs/save.py) packs the finished sets after each piece of the runs, and puts the tables
+together again on a new machine.

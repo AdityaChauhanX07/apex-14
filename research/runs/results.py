@@ -1,6 +1,7 @@
 """Turn the raw tables of the program `experiment` into the numbers of the paper: python results.py trial|main
 
-Reads raw/<run>_<simulator>.jsonl.xz, or data/runs/ while the runs are still going, and writes <run>_numbers.csv (every number with its range) and <run>_results.txt.
+Reads raw/<run>_<simulator>.jsonl.xz or the parts in raw/parts/, and stops if a simulator does not have all its sets yet.
+Writes <run>_numbers.csv (every number with its range) and <run>_results.txt.
 The rules are those of section 7 of ../03-design.md. Needs numpy.
 
 How a range is made. Each of 10 000 resamples draws the bug sets again. In racing, and in solar for one place, it draws the
@@ -135,6 +136,14 @@ def numbers(t, sim, weight=None, full=True):
         some = GONE == n
         put(f"looks worse, {n} fixed at once, straight away", rises(e[..., FROM_ANY[some]], straight[..., some], floor))
         put(f"looks worse, {n} fixed at once, re-tuned", rises(e[..., FROM_ANY[some]], e[..., TO_ANY[some]], floor))
+    put("looks worse, re-tuned, 2 or more left", rises(before, after, floor)[..., LEFT > 1])
+
+    # every unit's error as a multiple of its own bug-free tuned error, so that all 8 count the same
+    own = t.tuned[:, :, [0]]
+    level, same = 1e-4 * average(t.mean / own[..., 0], weight)[..., None], average(t.tuned[..., :32] / own, weight)
+    put("looks worse, straight away, all units count the same", rises(same[..., FROM], average(t.straight / own, weight)[..., ONE_AT_A_TIME], level))
+    put("looks worse, re-tuned, all units count the same", rises(same[..., FROM], same[..., TO], level))
+
     rough = average(t.untuned, weight)
     put("looks worse, never tuned", rises(rough[..., FROM], rough[..., TO], floor))
 
@@ -162,6 +171,7 @@ def numbers(t, sim, weight=None, full=True):
             worse = rises(c[..., FROM], b, floor)
             put(f"{control}: looks worse, {way}", worse)
             if control != "shared":
+                put(f"{control}: looks worse, {way}, 2 or more left", worse[..., LEFT > 1])
                 for n in range(1, 6):
                     put(f"{control}: looks worse, {way}, {n} left", worse[..., LEFT == n])
     return out
@@ -191,11 +201,15 @@ def resampled(t, sim, kind, draws, pool, places, full=True):
 
 def read(sim):
     lines = {}
-    raw, packed = HERE.parent / f"data/runs/{RUN}_{sim}.jsonl", HERE / f"raw/{RUN}_{sim}.jsonl.xz"
-    for l in lzma.open(packed, "rt") if packed.exists() else open(raw):
-        d = json.loads(l)
-        if "set" in d:
-            lines[d["set"], d.get("kind", "one")] = d
+    whole = HERE / f"raw/{RUN}_{sim}.jsonl.xz"
+    for p in [whole] if whole.exists() else sorted((HERE / "raw/parts").glob(f"{RUN}_{sim}.*.jsonl.xz")):
+        for l in lzma.open(p, "rt"):
+            d = json.loads(l)
+            if "set" in d:
+                lines[d["set"], d.get("kind", "one")] = d
+    done = sum(d["counts"] for (_, kind), d in lines.items() if kind == "one")
+    if done < SETS:
+        sys.exit(f"{sim} has {done} of {SETS} sets, the results stay closed until all three simulators are done")
     return lines
 
 
@@ -210,8 +224,9 @@ def note(sim, kind, name, value, boot, sets):
     return low, high
 
 
+tables = {sim: read(sim) for sim in SIMS}
 for sim in SIMS:
-    lines = read(sim)
+    lines = tables[sim]
     order = sorted({s for s, _ in lines})
     counting = [s for s in order if lines[s, "one"]["counts"]][:SETS]
     tried = order.index(counting[-1]) + 1
@@ -238,7 +253,8 @@ for sim in SIMS:
         for d in (P, B):
             d["re-tuned over straight away"] = d[re] / d[straight]
             d["one bug left, real minus noisy"] = d[f"{re}, 1 left"] - d[f"noisy: {re}, 1 left"]
-            d["one bug left, real minus clean"] = d[f"{re}, 1 left"] - d[f"clean: {re}, 1 left"]
+            for part, words in (("", "all fixes"), (", 1 left", "one bug left"), (", 2 or more left", "2 or more bugs left")):
+                d[f"{words}, real minus clean"] = d[re + part] - d[f"clean: {re}{part}"]
             wrong = d["wrong change looks better, re-tuned"] - d["wrong change looks better, straight away"]
             right = d["looks better, re-tuned"] - d["looks better, straight away"]
             d["rise in wrong changes minus rise in fixes"] = wrong - right

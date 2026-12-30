@@ -1,0 +1,11 @@
+Do the stored settings give the stored errors back? check_settings on the trial.
+
+Six digits, as stored in the trial:
+racing: 20992 versions, stored settings miss the stored error by over 0.1% in 179, by over 0.001% in 351
+rivers: 24064 versions, stored settings miss the stored error by over 0.1% in 187, by over 0.001% in 297
+solar: 21504 versions, stored settings miss the stored error by over 0.1% in 0, by over 0.001% in 2
+
+Every digit, first set of each simulator that counts (rivers and solar also the first set as drawn):
+racing: 1536 versions, stored settings miss the stored error by over 0.1% in 0, by over 0.001% in 0
+rivers: 2048 versions, stored settings miss the stored error by over 0.1% in 0, by over 0.001% in 0
+solar: 2048 versions, stored settings miss the stored error by over 0.1% in 0, by over 0.001% in 0

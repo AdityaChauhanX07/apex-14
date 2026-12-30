@@ -14,11 +14,13 @@ worst = 0
 for sim in ("racing", "rivers", "solar"):
     for kind in ("one", "varied"):
         sets = {}
-        packed = HERE / f"raw/{RUN}_{sim}.jsonl.xz"
-        for l in lzma.open(packed, "rt") if packed.exists() else open(HERE.parent / f"data/runs/{RUN}_{sim}.jsonl"):
-            d = json.loads(l)
-            if d.get("kind") == kind and d["counts"]:
-                sets[d["set"]] = d
+        whole = HERE / f"raw/{RUN}_{sim}.jsonl.xz"
+        for p in [whole] if whole.exists() else (HERE / "raw/parts").glob(f"{RUN}_{sim}.*.jsonl.xz"):
+            for l in lzma.open(p, "rt"):
+                d = json.loads(l)
+                if d.get("kind") == kind and d["counts"]:
+                    sets[d["set"]] = d
+        assert len(sets) >= SETS
         got, rnd = {}, random.Random(5)
         add = lambda name, value: got.setdefault(name, []).append(value)
         for k in sorted(sets)[:SETS]:
@@ -31,8 +33,12 @@ for sim in ("racing", "rivers", "solar"):
             clean, noisy = ([data(c, v) for v in range(32)] for c in ("clean", "noisy"))
             aside = [2, 3] if sim == "racing" else [0, 1]
             unseen = [mean([mean([bad(u[a][v]) for a in aside]) for u in d["unseen"]]) for v in range(32)]
+            own = [u[0] for u in d["tuned"]]
+            even = lambda name, i: mean([bad(u[i]) / o for u, o in zip(d[name], own)])
+            level = 1e-4 * mean([m / o for m, o in zip(d["mean"], own)])
+            steps = lambda a, b: b > a * 1.01 and b - a > level
             pairs = [(v, w) for v in range(32) for w in range(v) if (v | w) == v]
-            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2")}
+            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2", "clean all", "more", "clean more", "even1", "even2")}
             for v in range(32):
                 for i in range(5):
                     if v & 2**i:
@@ -43,7 +49,13 @@ for sim in ("racing", "rivers", "solar"):
                         hits["un"].append(up(unseen[v], unseen[w]))
                         hits["fix1"].append(down(tuned[v], first))
                         hits["fix2"].append(down(tuned[v], tuned[w]))
-                        if w == 0:
+                        hits["clean all"].append(up(clean[v], clean[w]))
+                        hits["even1"].append(steps(even("tuned", v), even("straight", pairs.index((v, w)))))
+                        hits["even2"].append(steps(even("tuned", v), even("tuned", w)))
+                        if w != 0:
+                            hits["more"].append(up(tuned[v], tuned[w]))
+                            hits["clean more"].append(up(clean[v], clean[w]))
+                        else:
                             hits["one"].append(up(tuned[v], tuned[w]))
                             hits["noisy"].append(up(noisy[v], noisy[w]))
                             hits["clean"].append(up(clean[v], clean[w]))
@@ -56,6 +68,10 @@ for sim in ("racing", "rivers", "solar"):
             add("looks worse, re-tuned, unseen data", h["un"])
             add("one bug left, real minus noisy", h["one"] - h["noisy"])
             add("one bug left, real minus clean", h["one"] - h["clean"])
+            add("all fixes, real minus clean", h["re"] - h["clean all"])
+            add("2 or more bugs left, real minus clean", h["more"] - h["clean more"])
+            add("looks worse, straight away, all units count the same", h["even1"])
+            add("looks worse, re-tuned, all units count the same", h["even2"])
             add("rise in wrong changes minus rise in fixes", h["wrong2"] - h["wrong1"] - (h["fix2"] - h["fix1"]))
             for _ in range(4000 if RUN == "trial" else 400):
                 v = 31
@@ -72,6 +88,6 @@ for sim in ("racing", "rivers", "solar"):
         for name, v in got.items():
             gap, played = abs(mean(v) - want[sim, kind, name]), name.startswith("loop")
             allowed = (0.05 if name.endswith("left") else 0.015) if played else 1e-5
-            print(f"{sim} {kind:6s} {name:45s} {want[sim, kind, name]:8.4f} {mean(v):8.4f} {'ok' if gap < allowed else 'DIFFERENT'}")
+            print(f"{sim} {kind:6s} {name:53s} {want[sim, kind, name]:8.4f} {mean(v):8.4f} {'ok' if gap < allowed else 'DIFFERENT'}")
             worst += gap >= allowed
 print("all agree" if not worst else f"{worst} numbers differ")
