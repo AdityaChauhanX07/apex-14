@@ -20,7 +20,8 @@ from draw_sets import SEED, draw
 
 read = lambda p: list(csv.DictReader(open(ROOT / p)))
 trial = sys.argv[1] == "trial"
-SETS = {"racing": 1000, "rivers": 1600, "solar": 1000}
+# about three times as many as should be needed, and more never changes the ones before
+SETS = {"racing": 100, "rivers": 400, "solar": 100} if trial else {"racing": 1000, "rivers": 5000, "solar": 1200}
 BUG_SEED = {s: v + 100 if trial else v for s, v in SEED.items()}
 DATA_SEED = {"racing": 2401, "rivers": 2402, "solar": 2403}
 bad = {(r["simulator"], r["unit"].replace(" ", "_")) for r in read("get_data/lists/bad_fit.csv")}
@@ -82,10 +83,9 @@ def solar(rnd):
 
 
 for sim, units in (("racing", racing), ("rivers", rivers), ("solar", solar)):
-    sets = 100 if trial else SETS[sim]
     data = units(random.Random(DATA_SEED[sim] + (100 if trial else 0)))
     with open(HERE / f"plan_{sys.argv[1]}_{sim}.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["set", "bugs", "outside", "one", "one_aside", "varied", "varied_aside"])
-        for (k, bugs, outside), (one, varied) in zip(draw(sim, sets, BUG_SEED[sim]), data):
+        for (k, bugs, outside), (one, varied) in zip(draw(sim, SETS[sim], BUG_SEED[sim]), data):
             w.writerow([k, " ".join(bugs), " ".join(outside)] + [" ".join(x[i] for x in d) for d in (one, varied) for i in (0, 1)])

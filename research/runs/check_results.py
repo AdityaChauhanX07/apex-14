@@ -2,7 +2,7 @@
 
 Shares no code with results.py. The keep-if-better loop is played out in random orders here, results.py works it out exactly.
 """
-import csv, json, math, random, sys
+import csv, json, lzma, math, random, sys
 from pathlib import Path
 
 HERE, RUN = Path(__file__).resolve().parent, sys.argv[1]
@@ -14,7 +14,8 @@ worst = 0
 for sim in ("racing", "rivers", "solar"):
     for kind in ("one", "varied"):
         sets = {}
-        for l in open(HERE.parent / f"data/runs/{RUN}_{sim}.jsonl"):
+        packed = HERE / f"raw/{RUN}_{sim}.jsonl.xz"
+        for l in lzma.open(packed, "rt") if packed.exists() else open(HERE.parent / f"data/runs/{RUN}_{sim}.jsonl"):
             d = json.loads(l)
             if d.get("kind") == kind and d["counts"]:
                 sets[d["set"]] = d

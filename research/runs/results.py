@@ -1,13 +1,13 @@
 """Turn the raw tables of the program `experiment` into the numbers of the paper: python results.py trial|main
 
-Reads data/runs/<run>_<simulator>.jsonl, writes <run>_numbers.csv (every number with its range) and <run>_results.txt.
+Reads raw/<run>_<simulator>.jsonl.xz, or data/runs/ while the runs are still going, and writes <run>_numbers.csv (every number with its range) and <run>_results.txt.
 The rules are those of section 7 of ../03-design.md. Needs numpy.
 
 How a range is made. Each of 10 000 resamples draws the bug sets again. In racing, and in solar for one place, it draws the
 places again too, and a unit counts as often as its place came up: it gets that weight in the error of its data set, and
 the bug set gets the summed weight of its units.
 """
-import csv, json, sys
+import csv, json, lzma, sys
 from pathlib import Path
 
 import numpy as np
@@ -191,7 +191,8 @@ def resampled(t, sim, kind, draws, pool, places, full=True):
 
 def read(sim):
     lines = {}
-    for l in open(HERE.parent / f"data/runs/{RUN}_{sim}.jsonl"):
+    raw, packed = HERE.parent / f"data/runs/{RUN}_{sim}.jsonl", HERE / f"raw/{RUN}_{sim}.jsonl.xz"
+    for l in lzma.open(packed, "rt") if packed.exists() else open(raw):
         d = json.loads(l)
         if "set" in d:
             lines[d["set"], d.get("kind", "one")] = d

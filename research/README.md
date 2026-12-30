@@ -13,8 +13,8 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 | 3 | study design and the list of planted bugs, saved before the main runs | [03-design.md](03-design.md), [bugs/list.md](bugs/list.md) |
 | 4 | data: sources, licences, what dropped out | [04-data.md](04-data.md), [get_data/](get_data/) |
 | 5 | simulators, the bug switches, the tuning, and how each was tested | [05-simulators.md](05-simulators.md), [sims/](sims/) |
-| 6 | trial run | next |
-| 7-8 | main experiments, attempts to break the result | |
+| 6 | trial run, what it changed, the frozen plan of the main runs | [06-trial.md](06-trial.md), [runs/](runs/) |
+| 7-8 | main experiments, attempts to break the result | next |
 | 9-12 | figures, paper, review, release | |
 
 [pilot/](pilot/) holds the first small test: code, result tables and one script that rebuilds them.
