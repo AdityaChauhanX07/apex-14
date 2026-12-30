@@ -6,3 +6,4 @@ __pycache__/
 !pilot/results/*.csv
 !literature/searches.csv
 !bugs/*.csv
+!get_data/lists/*.csv

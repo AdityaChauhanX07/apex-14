@@ -1,0 +1,11 @@
+rivers: 235, missing weather values 0
+  our mean flow / CAMELS mean flow: median 1.000, 5 to 95%: 1.000 to 1.000
+  our mean rain at the gauge / CAMELS mean rain over the catchment: median 0.976, 5 to 95%: 0.843 to 1.037
+solar: 194 system years
+  day-to-day link between energy and the same day's sunlight: median 0.883, 5 to 95%: 0.699 to 0.961
+  best with the day before: 0, the same day: 194, the day after: 0
+racing: 131 cars and sessions
+  speed stream behind the position stream, s: median 0.060, 5 to 95%: 0.030 to 0.090
+  made-up positions with a lag of 0.00, found: median 0.000, 5 to 95%: 0.000 to 0.000
+  made-up positions with a lag of 0.06, found: median 0.060, 5 to 95%: 0.060 to 0.060
+  made-up positions with a lag of 0.11, found: median 0.110, 5 to 95%: 0.110 to 0.110

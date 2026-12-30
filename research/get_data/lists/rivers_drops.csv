@@ -1,0 +1,12 @@
+rule,rivers
+on the CAMELS list,671
+more than 10% of rain falls as snow,-331
+smaller than 50 or larger than 2500 km2,-42
+flow under 10 or over 95% of rain,-35
+aridity 1.5 or more,-13
+used in the pilot,-15
+fewer than ten years with flow on 95% of days,0
+rivers left,235
+river years left,5848
+drawn for: trial,24
+drawn for: main,211
