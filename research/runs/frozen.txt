@@ -1,0 +1,11 @@
+Frozen version of the study, before any main run.
+
+commit 8bb7f85f874f0ac42ccb7895ffdb76b32fc3e44d
+
+SHA-256 of the main files in that commit:
+562554c2e8e631b908979514898d3e50707505d8c6725beef17b428d950b8f46  research/03-design.md
+89617e97308c67d8fae5ccfc89b8e6df1842e35aca733186d816423d2c950b9d  research/bugs/bugs.csv
+3efb2118747bfe2da177aca3672d4966f33a5fde4dd11d118f7b5d5747cdaf39  research/bugs/dropped.csv
+607a927c1e86851b13f59b37144d4a3196f6e8e50f760fa0055a8980940a625f  research/runs/plan_main_racing.csv
+87ef637508589e4ef818205584b90e073b5dd34d18362ff2646b298a1e35a56d  research/runs/plan_main_rivers.csv
+2a87b1cdea9522ee99c771dea0d3aaa97825a3af314b866d2cba59eececb4985  research/runs/plan_main_solar.csv
