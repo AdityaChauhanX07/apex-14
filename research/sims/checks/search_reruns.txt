@@ -37,3 +37,14 @@ rivers: 12 sets from 37 draws, only sets that count
     17.12% 02137727 1994 ["W18-N2", "W05-M1", "W16-N1", "W02-S1"] 1.9274 at [186.820, -8.163, 44.425, 1.521], long search 1.5975 at [18.987, -20.000, 6.859, 1.499]
     0.57% 08070200 1996 ["W21-U2", "W09-M2", "W02-S1", "W11-U1"] 0.7593 at [15.313, -20.000, 8.907, 19.583], long search 0.7550 at [13.797, -20.000, 7.692, 19.612]
 
+
+repeated on 36 other sets and 300 cases, right before the rerun: check_search rivers long flow more 36
+rivers: 36 sets from 150 draws, only sets that count
+  one fit takes 175 ms on one core and 597 calls
+  0 of 300 versions cannot run with any settings and are left out
+  the long search takes 5687 calls
+  it lowers the error by more than 0.5% in 3 of 300, by more than 0.1% in 6, by more than 1% in 2
+  among the 237 versions that explain half of the variance: by more than 0.5% in 1
+    7.11% 08066200 2008 ["W08-N1", "W20-U1", "W07-S1", "W21-S1"] 1.1008 at [121.964, -5.904, 1.000, 0.999], long search 1.0225 at [27.175, -20.000, 2.208, 2.510]
+    2.09% 08175000 2002 ["W16-N1", "W04-U2"] 0.7020 at [4998.967, -19.284, 6.791, 4.500], long search 0.6873 at [4999.929, -19.655, 6.353, 4.573]
+    1.00% 08175000 2008 ["W06-M2", "W16-N1", "W04-U2", "W15-M1"] 0.2518 at [418.530, -19.719, 4.778, 19.805], long search 0.2492 at [472.720, -19.962, 4.799, 19.630]

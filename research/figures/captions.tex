@@ -13,10 +13,10 @@ the planted bugs are the only flaws.}
 simulator, with 95\% ranges. On synthetic data with no other bug, it has to be 0.}
 \newcommand{\capwhy}{Why correct fixes look worse. Each bar holds all fixes that look worse on measured data when tuned again, and shows which
 reasons are enough for that. The text counts ``both reasons'' to each of the two. ``Neither alone'' means that it takes both together. Rounded parts
-can add up to 99 or 101. Table~\ref{tab:one} and Table~\ref{tab:varied} have the 95\% ranges.}
+can add up to 99 or 101. Tables~\ref{tab:one} and~\ref{tab:varied} have the 95\% ranges.}
 \newcommand{\caploop}{Fixing bugs one at a time, tuning again after each fix and keeping it only if the match improves. Left:
 how many of the 5 bugs are left when no fix is kept any more, over all orders of fixing and all 200 sets. Right: how often the loop
-stops while at least one correct fix makes the match look worse, with 95\% ranges.}
+ends with a blocked fix, which is a correct fix that raises the error by more than 0.1\%, with 95\% ranges.}
 \newcommand{\caponeset}{All 32 versions of one bug set in racing, each tuned to varied data, and the 80 correct single fixes
 between them. Orange fixes make the match look worse. Of the 200 sets, this is the first of \n{one set ties} whose share of such fixes is closest to
 the average (\n{one set worse} of 80).}
@@ -24,7 +24,7 @@ the average (\n{one set worse} of 80).}
 its row and one at the top of its column. Both had a bug, one of the two was fixed and the simulator was tuned again. The
 colour shows how often that made the match to synthetic data look worse, for one place and varied data together. There the
 bug that is still in is the only possible reason. On measured data the simulator's own flaws can be one too.}
-\newcommand{\captabsetup}{The three simulators and their data. Two numbers in the last row: data from one place, varied data.}
+\newcommand{\captabsetup}{The three simulators and their data. Two numbers in the last row: one place, varied data.}
 \newcommand{\captabmain}{Main results in percent, with 95\% ranges in brackets. Rows with $\dagger$ were added after the main results were opened. For varied data, wrong
 changes are in Table~\ref{tab:varied}.}
 \newcommand{\captabpredictions}{The seven predictions, written down before the main runs, and what came out, with 95\% ranges.

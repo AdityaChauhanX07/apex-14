@@ -66,7 +66,7 @@ table("setup", "llll", HEAD, [
     line("One of the 8 units", lambda s: UNIT[s]),
     line("Possible bugs (equations)", lambda s: f"{len(bugs[s])} ({len({b['place'] for b in bugs[s]})})"),
     line("Bug sets drawn, counted", lambda s: f"{sets[s][0]}, {SETS}"),
-    line("Explained with five bugs in", lambda s: "{:.0f}\\%, {:.0f}\\%".format(*(100 * v for v in sets[s][1]))),
+    line("Variance explained, 5 bugs in", lambda s: "{:.0f}\\%, {:.0f}\\%".format(*(100 * v for v in sets[s][1]))),
 ])
 
 LATER = "$^{\\dagger}$"  # added after the main results were opened

@@ -1,14 +1,14 @@
 \ifresults
 A change to a simulator is often kept only if it improves the match to measurements. But simulators are tuned, and tuning makes up
 for bugs, so a correct bug fix can make the match worse and be thrown away. We count how often this happens in three simulators: a
-racing lap, river flow and solar energy. A fixed rule makes \n{bugs} bugs, and each simulator gets 200 random sets of five. Every
+racing lap, river flow and solar energy. A fixed rule makes \n{bugs} usable bugs, and each simulator gets 200 random sets of five. Every
 version is tuned to measurements, and all 80 correct single fixes of each set are judged. With the old settings,
 \n{all/looks worse, straight away}\% of correct fixes make the match look worse. Tuned again, \n{all/looks worse, re-tuned}\%
 still do, and \n{cutoff 5}\% if only a rise of more than 5\% counts. Data from eight places instead of one lower the share by only
 \n{both/one minus varied, looks worse, re-tuned} points. The main reason is the other bugs: on synthetic data, where they are the
 only flaw, the share is \n{all/clean: looks worse, re-tuned}\%, and \n{all/noisy: looks worse, re-tuned}\% with realistic noise. A
 loop that keeps only what improves the match leaves, on average, \n{all/loop, bugs left} of the five bugs in, although every
-change on offer is correct. Only \n{all/loop ends over 5 percent worse, unseen data}\% of these loops end more than 5\% worse on
+change offered is correct. Only \n{all/loop ends over 5 percent worse, unseen data}\% of these loops end more than 5\% worse on
 unseen data than without bugs, so the bugs seldom show. Seven predictions, frozen in public before the main runs, all hold. The
 numbers belong to our bugs and simulators. Still, a worse match is no proof that a change is wrong.
 \else

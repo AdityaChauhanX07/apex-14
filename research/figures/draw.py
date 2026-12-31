@@ -63,7 +63,7 @@ def draft(fig):
 def dot(ax, x, y, low, high, color, hollow=False, size=4):
     """a number with its range, which stays in sight even if it is hardly wider than the dot"""
     ax.plot([x], [y], "o", ms=size, mfc="white" if hollow else color, mec=color, mew=1, zorder=4)
-    ax.plot([low, high], [y, y], color=color, lw=1.1, solid_capstyle="butt", zorder=5)
+    ax.plot([low, high], [y, y], color=color, lw=1.1, solid_capstyle="butt", zorder=3 if hollow else 5)
     ax.plot([low, high], [y, y], "|", color=color, ms=size + 1.5, mew=1.1, zorder=5)
 
 
@@ -250,8 +250,7 @@ def loop():
     right.grid(axis="x")
     fig.text(0.185, 0.985, "Bugs left when the loop stops", fontweight="semibold", va="top", fontsize=8)
     at = right.get_position().x0
-    fig.text(at, 0.985, "Stopped by a correct", fontweight="semibold", va="top", fontsize=8)
-    fig.text(at, 0.913, "fix that looks worse", fontweight="semibold", va="top", fontsize=8)
+    fig.text(at, 0.985, "Ends with a blocked fix", fontweight="semibold", va="top", fontsize=8)
     marks = [plt.Rectangle((0, 0), 1, 1, color=c) for c in S["steps"]]
     fig.legend(marks, [str(n) for n in range(6)], loc="upper left", ncols=6, bbox_to_anchor=(0.175, 0.915), handlelength=0.9, handleheight=0.9, columnspacing=1.1, handletextpad=0.4)
     draft(fig)

@@ -3,7 +3,7 @@
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{\figures/method}
+\includegraphics[width=\linewidth]{\figures/method}%
 \caption{\capmethod}
 \label{fig:method}
 \end{figure}
@@ -48,8 +48,8 @@ first 100 sets as drawn, without this condition.
 set gets two data sets of eight units: \emph{one place}, which means eight cars in one session, eight years of one river or
 eight years of one solar system, and \emph{varied data}, one unit from each of eight places. Two other years, or in racing the same
 cars' laps on two other circuits, are set aside and never tuned on. All rules for dropping data were fixed beforehand and look only at the
-measurements and the bug-free simulator (Appendix~\ref{app:data}). They leave \n{circuits} circuits, \n{rivers} rivers and
-\n{systems one} solar systems for one place, \n{systems varied} for varied data.
+measurements and the bug-free simulator (Appendix~\ref{app:data}). They leave \n{circuits} circuits, \n{rivers} rivers and,
+in solar, \n{systems one} systems for one place and \n{systems varied} for varied data.
 
 \paragraph{Tuning.} The error of a unit is the root mean square difference between simulated and measured speed, square root
 of flow, or daily energy. Each version of a simulator is tuned to each unit by itself, and the error of a data set is the mean
@@ -58,7 +58,7 @@ search: random points, a small population bred from the best of them, least squa
 versions, and a direct search at the end (Appendix~\ref{app:settings}). A search that stops too early could make a good fix look bad.
 We therefore compared it with one ten times as long, on sets that count. The long search lowered the error by more than 0.5\% in
 \n{long racing} of 300 cases in racing, \n{long rivers} in rivers and \n{long solar} in solar. On river sets as drawn it did so in
-\n{long rivers drawn} of \n{long rivers drawn of}, more than the 1\% allowed, so that river number is less certain.
+\n{long rivers drawn} of \n{long rivers drawn of}, more than the 1\% allowed, so the number for river sets as drawn is less certain.
 
 \paragraph{What is counted.} For each bug set we tune all 32 mixes of its five bugs. Between them lie 80 correct single fixes:
 one bug is repaired and the others stay. Let $e(S,x)$ be the error of the simulator with the bugs $S$ and the settings $x$, one group
@@ -66,7 +66,7 @@ for each unit, and $x_S$ its best settings. Fixing bug $b$ gives $S'$, which is 
 \begin{center}
 with the \emph{same settings} if $e(S',x_S) > 1.01\,e(S,x_S)$,\qquad \emph{tuned again} if $e(S',x_{S'}) > 1.01\,e(S,x_S)$.
 \end{center}
-The main number is the share of the 80 fixes that look worse, averaged over the 200 sets of a simulator. The three simulators are
+A fix looks better if the error falls by more than 1\%. The main number is the share of the 80 fixes that look worse, averaged over the 200 sets of a simulator. The three simulators are
 never averaged. On the data it is tuned to, tuning again can only lower the error. That the share drops is therefore no finding. How
 far it drops is.
 
@@ -86,12 +86,12 @@ worse on synthetic data. The simulator's own flaws are enough if fixing the same
 
 \paragraph{Predictions and ranges.} A small pilot on other laps and rivers led to seven predictions, P1 to P7 in
 Table~\ref{tab:predictions}, each with a number fixed in advance that decides it. A trial run with 12 other bug sets for each
-simulator, on other data, tested every step and showed which bugs to drop. None of its numbers are used here. Predictions, bug list, code and the random order of all
+simulator, on other data, tested every step and showed which bugs to drop. Apart from the example in Figure~\ref{fig:opening}, none of its numbers are used here. Predictions, bug list, code and the random order of all
 sets were then pushed to the public repository just before the main runs. An outside timestamp followed 23 minutes after the runs began,
 long before we opened any result (Appendix~\ref{app:again}). The log in the repository lists what changed between the freeze and the
 opening, such as the test for the two reasons and VIC in place of a bug list that was not public. We opened the main results once, after the last of the 600 sets was done. After that we
 added only counts that decide no prediction: how often wrong changes look worse, the sets without any fix that looks worse, the loops
-that fix all five bugs, the strongest pair in each simulator, the difference between the two reasons, and a weighting like real bugs.
+that fix all five bugs, the strongest pair in each simulator, the difference between the two reasons, a weighting like real bugs, and ratios of planned numbers.
 
 A 95\% range is a bootstrap confidence interval, the middle 95\% of 10\,000 resamples of the bug sets. Where there are few places, in racing
 and for one place in solar, each resample also draws the places again, independently of the sets

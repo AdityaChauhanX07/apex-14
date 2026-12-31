@@ -175,7 +175,7 @@ at 22:19 UTC on the same day.
 \ifresults
 They took \n{racing/hours} hours for racing, \n{rivers/hours} for rivers and \n{solar/hours} for solar, \n{hours} in all. The pilot took
 about half an hour, the trial run \n{trial hours} hours and the final tests of the search about one hour\ifcsname n@reruns\endcsname, and the
-reruns of Appendix~\ref{app:attempts} \n{rerun hours} hours on two machines of the same size, one for racing and one for rivers and solar\fi. Early tests while the programs were being written
+reruns of Appendix~\ref{app:attempts} \n{rerun hours} hours on two machines of the same size\fi. Early tests while the programs were being written
 were not timed.
 
 \section{Attempts to break the result}
@@ -192,6 +192,19 @@ degrees in solar.
 \small
 \input{\tables/attempts}
 \end{table}
+
+\ifcsname n@reruns\endcsname
+The last rows of each half come from reruns of the same 200 sets on measured data, in which every version was tuned again. With the mean
+absolute error and with plain flow, versions are both tuned and judged that way. With three settings, only downforce, drag and engine
+force are tuned, while brake force and grip keep their untuned values. The search ten times as long covers the first 20 sets, and the line
+below it gives the difference to the usual search on the same sets.
+\fi
+
+\ifcsname n@long rivers flow again\endcsname
+On trial data the search was tested again for each kind of rerun. A search ten times as long lowered the mean absolute error by more than
+0.5\% in \n{long racing absolute} of 100 cases in racing, \n{long rivers absolute} in rivers and \n{long solar absolute} in solar. With three settings
+it did so in \n{long racing three} of 100, and with plain flow in \n{long rivers flow} of 100 and in \n{long rivers flow again} of \n{long rivers flow again of} others.
+\fi
 
 \section{One bug set in full}
 \label{app:set}
@@ -213,7 +226,7 @@ strongest pairs.
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{\figures/pairs}
+\includegraphics[width=\linewidth]{\figures/pairs}%
 \caption{\cappairs}
 \label{fig:pairs}
 \end{figure}
@@ -228,7 +241,8 @@ strongest pairs.
 \section{All numbers}
 \label{app:all}
 
-Tables~\ref{tab:one} and~\ref{tab:varied} hold every number we worked out. Shares are about correct single fixes unless they say otherwise.
+Tables~\ref{tab:one} and~\ref{tab:varied} list the results of the main runs. Table~\ref{tab:attempts} has those under other choices and
+Table~\ref{tab:pairs} those for pairs. Shares are about correct single fixes unless they say otherwise.
 These names need an explanation:
 \begin{itemize}
 \setlength{\itemsep}{0pt}

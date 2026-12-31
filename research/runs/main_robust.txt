@@ -21,9 +21,18 @@
   one bug left out, 67 in turn                       re-tuned      from 13.1 (R08-U1) to 14.6 (R07-M1)
   one circuit left out, 11 in turn                   straight away from 51.7 (Budapest) to 53.8 (SaoPaulo)
   one circuit left out, 11 in turn                   re-tuned      from 13.4 (Austin) to 14.2 (SaoPaulo)
-  mean absolute error: 0 of 200 sets are there, left out
-  three tuned settings: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  mean absolute error                                straight away   58.2  [52.6, 63.7]  200 sets
+  mean absolute error, minus the main results        straight away    5.4  [3.6, 7.5]  200 sets
+  mean absolute error                                re-tuned        14.5  [12.2, 16.8]  200 sets
+  mean absolute error, minus the main results        re-tuned         0.7  [-0.3, 1.7]  200 sets
+  three tuned settings                               straight away   46.3  [40.8, 51.5]  200 sets
+  three tuned settings, minus the main results       straight away   -6.5  [-10.2, -2.9]  200 sets
+  three tuned settings                               re-tuned        17.8  [15.2, 20.6]  200 sets
+  three tuned settings, minus the main results       re-tuned         4.1  [1.5, 6.6]  200 sets
+  search ten times as long                           straight away   57.1  [43.3, 70.5]  20 sets
+  search ten times as long, minus the main results   straight away    1.2  [-0.6, 4.8]  20 sets
+  search ten times as long                           re-tuned        14.5  [6.1, 22.7]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [0.0, 0.0]  20 sets
 
 == racing, varied data: share of fixes that look worse, %
   as in the main results                             straight away   54.1  [49.8, 57.0]  200 sets
@@ -48,9 +57,18 @@
   one bug left out, 67 in turn                       re-tuned      from 12.1 (R08-U1) to 13.7 (R06-N2)
   one circuit left out, 11 in turn                   straight away from 53.3 (Montreal) to 54.7 (Suzuka)
   one circuit left out, 11 in turn                   re-tuned      from 12.5 (Suzuka) to 13.1 (SaoPaulo)
-  mean absolute error: 0 of 200 sets are there, left out
-  three tuned settings: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  mean absolute error                                straight away   60.0  [55.8, 62.4]  200 sets
+  mean absolute error, minus the main results        straight away    5.9  [4.1, 7.2]  200 sets
+  mean absolute error                                re-tuned        13.0  [11.8, 15.0]  200 sets
+  mean absolute error, minus the main results        re-tuned         0.2  [-0.4, 0.9]  200 sets
+  three tuned settings                               straight away   47.0  [43.2, 50.2]  200 sets
+  three tuned settings, minus the main results       straight away   -7.1  [-9.7, -4.1]  200 sets
+  three tuned settings                               re-tuned        16.3  [14.7, 19.5]  200 sets
+  three tuned settings, minus the main results       re-tuned         3.4  [1.7, 6.0]  200 sets
+  search ten times as long                           straight away   56.4  [46.3, 65.0]  20 sets
+  search ten times as long, minus the main results   straight away    0.4  [-1.0, 1.7]  20 sets
+  search ten times as long                           re-tuned        13.1  [8.0, 18.4]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [-0.2, 0.4]  20 sets
 
 == rivers, one place: share of fixes that look worse, %
   as in the main results                             straight away   63.4  [61.2, 65.6]  200 sets
@@ -129,8 +147,14 @@
   one bug left out, 121 in turn                      re-tuned      from 15.5 (P10-S1) to 18.1 (P16-N2)
   one region left out, 15 in turn                    straight away from 62.8 (4) to 65.9 (5)
   one region left out, 15 in turn                    re-tuned      from 15.7 (2) to 17.5 (5)
-  mean absolute error: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  mean absolute error                                straight away   69.2  [65.3, 73.2]  200 sets
+  mean absolute error, minus the main results        straight away    4.6  [2.6, 7.1]  200 sets
+  mean absolute error                                re-tuned        18.0  [14.6, 21.7]  200 sets
+  mean absolute error, minus the main results        re-tuned         1.6  [0.6, 2.7]  200 sets
+  search ten times as long                           straight away   62.7  [48.3, 73.0]  20 sets
+  search ten times as long, minus the main results   straight away    0.0  [0.0, 0.0]  20 sets
+  search ten times as long                           re-tuned        19.9  [10.2, 27.9]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [0.0, 0.0]  20 sets
 
 == solar, varied data: share of fixes that look worse, %
   as in the main results                             straight away   69.8  [67.5, 72.0]  200 sets
@@ -155,5 +179,11 @@
   one bug left out, 121 in turn                      re-tuned      from 14.5 (P10-M1) to 17.7 (P16-N2)
   one region left out, 23 in turn                    straight away from 69.2 (2) to 70.8 (10)
   one region left out, 23 in turn                    re-tuned      from 15.3 (5) to 17.2 (10)
-  mean absolute error: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  mean absolute error                                straight away   73.8  [71.7, 75.8]  200 sets
+  mean absolute error, minus the main results        straight away    4.0  [3.1, 5.0]  200 sets
+  mean absolute error                                re-tuned        17.2  [15.4, 18.9]  200 sets
+  mean absolute error, minus the main results        re-tuned         1.3  [0.6, 2.1]  200 sets
+  search ten times as long                           straight away   66.8  [61.6, 72.2]  20 sets
+  search ten times as long, minus the main results   straight away    0.3  [0.0, 1.0]  20 sets
+  search ten times as long                           re-tuned        12.7  [8.8, 16.7]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [0.0, 0.0]  20 sets

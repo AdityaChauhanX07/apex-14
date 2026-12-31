@@ -173,6 +173,18 @@ racing,one,without circuit Spielberg,straight away,0.521707,0.465758,0.576377,18
 racing,one,without circuit Spielberg,re-tuned,0.13629,0.112562,0.159976,186
 racing,one,without circuit Suzuka,straight away,0.531751,0.474351,0.58717,187
 racing,one,without circuit Suzuka,re-tuned,0.137901,0.114107,0.162075,187
+racing,one,mean absolute error,straight away,0.581562,0.525892,0.637087,200
+racing,one,"mean absolute error, minus the main results",straight away,0.0541875,0.0364158,0.0747153,200
+racing,one,mean absolute error,re-tuned,0.144875,0.121939,0.168112,200
+racing,one,"mean absolute error, minus the main results",re-tuned,0.0070625,-0.00255261,0.017075,200
+racing,one,three tuned settings,straight away,0.46275,0.40822,0.515471,200
+racing,one,"three tuned settings, minus the main results",straight away,-0.064625,-0.102308,-0.0285696,200
+racing,one,three tuned settings,re-tuned,0.178437,0.151711,0.205562,200
+racing,one,"three tuned settings, minus the main results",re-tuned,0.040625,0.0146928,0.0656117,200
+racing,one,search ten times as long,straight away,0.57125,0.433327,0.704545,20
+racing,one,"search ten times as long, minus the main results",straight away,0.011875,-0.00583456,0.0476597,20
+racing,one,search ten times as long,re-tuned,0.145,0.0607109,0.22693,20
+racing,one,"search ten times as long, minus the main results",re-tuned,0,0,0,20
 racing,varied,as in the main results,straight away,0.540875,0.498369,0.570063,200
 racing,varied,as in the main results,re-tuned,0.128875,0.11439,0.148257,200
 racing,varied,cutoff 0.1%,straight away,0.663625,0.625745,0.682783,200
@@ -347,6 +359,18 @@ racing,varied,without circuit Spielberg,straight away,0.541937,0.499176,0.57102,
 racing,varied,without circuit Spielberg,re-tuned,0.127875,0.114629,0.150094,200
 racing,varied,without circuit Suzuka,straight away,0.547188,0.503533,0.573547,200
 racing,varied,without circuit Suzuka,re-tuned,0.125,0.112695,0.145264,200
+racing,varied,mean absolute error,straight away,0.6,0.557867,0.624034,200
+racing,varied,"mean absolute error, minus the main results",straight away,0.059125,0.0410362,0.0716368,200
+racing,varied,mean absolute error,re-tuned,0.130437,0.117548,0.149762,200
+racing,varied,"mean absolute error, minus the main results",re-tuned,0.0015625,-0.00433837,0.00875862,200
+racing,varied,three tuned settings,straight away,0.47025,0.431518,0.501675,200
+racing,varied,"three tuned settings, minus the main results",straight away,-0.070625,-0.0968239,-0.0412474,200
+racing,varied,three tuned settings,re-tuned,0.163125,0.147083,0.195204,200
+racing,varied,"three tuned settings, minus the main results",re-tuned,0.03425,0.0173424,0.0598362,200
+racing,varied,search ten times as long,straight away,0.56375,0.463291,0.64963,20
+racing,varied,"search ten times as long, minus the main results",straight away,0.004375,-0.00954753,0.0166667,20
+racing,varied,search ten times as long,re-tuned,0.13125,0.0796243,0.184274,20
+racing,varied,"search ten times as long, minus the main results",re-tuned,0,-0.00248169,0.00431655,20
 rivers,one,as in the main results,straight away,0.633938,0.611625,0.65625,200
 rivers,one,as in the main results,re-tuned,0.169813,0.155,0.1845,200
 rivers,one,cutoff 0.1%,straight away,0.736437,0.715812,0.757,200
@@ -1215,6 +1239,14 @@ solar,one,without region 8,straight away,0.649615,0.600658,0.697423,195
 solar,one,without region 8,re-tuned,0.165513,0.131104,0.202932,195
 solar,one,without region 9,straight away,0.642839,0.592437,0.692078,192
 solar,one,without region 9,re-tuned,0.161068,0.127252,0.198026,192
+solar,one,mean absolute error,straight away,0.692375,0.653052,0.732073,200
+solar,one,"mean absolute error, minus the main results",straight away,0.0463125,0.0260025,0.0714948,200
+solar,one,mean absolute error,re-tuned,0.180063,0.145675,0.21679,200
+solar,one,"mean absolute error, minus the main results",re-tuned,0.0156875,0.00572414,0.0269608,200
+solar,one,search ten times as long,straight away,0.626875,0.482805,0.729865,20
+solar,one,"search ten times as long, minus the main results",straight away,0,0,0,20
+solar,one,search ten times as long,re-tuned,0.19875,0.101664,0.279,20
+solar,one,"search ten times as long, minus the main results",re-tuned,0,0,0,20
 solar,varied,as in the main results,straight away,0.697688,0.674687,0.719875,200
 solar,varied,as in the main results,re-tuned,0.158438,0.141498,0.17525,200
 solar,varied,cutoff 0.1%,straight away,0.813375,0.794875,0.831189,200
@@ -1521,3 +1553,11 @@ solar,varied,without region 8,straight away,0.700188,0.677498,0.722437,200
 solar,varied,without region 8,re-tuned,0.156625,0.140063,0.173437,200
 solar,varied,without region 9,straight away,0.697688,0.674625,0.719875,200
 solar,varied,without region 9,re-tuned,0.158438,0.1415,0.17525,200
+solar,varied,mean absolute error,straight away,0.7375,0.717123,0.757875,200
+solar,varied,"mean absolute error, minus the main results",straight away,0.0398125,0.0306875,0.0496875,200
+solar,varied,mean absolute error,re-tuned,0.171563,0.154498,0.188877,200
+solar,varied,"mean absolute error, minus the main results",re-tuned,0.013125,0.0061875,0.020625,200
+solar,varied,search ten times as long,straight away,0.668125,0.616,0.722222,20
+solar,varied,"search ten times as long, minus the main results",straight away,0.003125,0,0.0104167,20
+solar,varied,search ten times as long,re-tuned,0.1275,0.088332,0.167394,20
+solar,varied,"search ten times as long, minus the main results",re-tuned,0,0,0,20

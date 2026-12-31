@@ -58,6 +58,13 @@ def facts():
         if m:
             found[" ".join(["long", test[0], *test[2:]])] = m[1]
             found[" ".join(["long", test[0], *test[2:], "of"])] = m[2]
+    # the same test for the reruns, in the order of the file
+    tests = ("racing absolute", "solar absolute", "rivers absolute", "racing three", "rivers flow", "rivers flow again")
+    blocks = re.findall(r"^(\w+): \d+ sets from.*?by more than 0.5% in (\d+) of (\d+)", (ROOT / "sims/checks/search_reruns.txt").read_text(), re.M | re.S)
+    for name, (sim, some, of) in zip(tests, blocks):
+        assert name.startswith(sim), (name, sim)
+        found[f"long {name}"], found[f"long {name} of"] = some, of
+
     found["exact limit"] = f"{100 * (1 - 0.025 ** (1 / 200)):.1f}"
 
     # the real bug fixes

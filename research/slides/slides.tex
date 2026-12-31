@@ -42,6 +42,7 @@
 {\fontsize{24}{30}\selectfont\bfseries When a correct bug fix makes\\ a tuned simulator look worse\par}
 \vspace{6mm}
 Aditya Chauhan\par
+\soft{\small Rhodes College}\par
 \vspace{1mm}
 \soft{\small github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research}
 \vfill
@@ -184,7 +185,7 @@ other bugs do by themselves.
 P1 & Tuned again, more than 5\% of correct fixes still look worse. \\
 P2 & Tuning again cuts the share by half or more. \\
 P3 & One place and varied data differ by less than 5 points. \\
-P4 & More than a quarter of keep-if-better loops end with a correct fix they refuse. \\
+P4 & More than a quarter of keep-if-better loops end with a blocked fix, one that raises the error. \\
 P5 & With no other bug in, fixes look worse more often than on noisy synthetic data. \\
 P6 & Less than a third of these loops end more than 5\% worse on unseen data. \\
 P7 & Tuning again lets through more correct fixes than wrong changes. \\
@@ -195,7 +196,7 @@ P7 & Tuning again lets through more correct fixes than wrong changes. \\
 \ifresults
 \begin{frame}{Tuned again, \n{all/looks worse, re-tuned}\% still look worse}
 \centering
-\includegraphics[width=0.75\linewidth]{\made/figures/main_result}\par
+\includegraphics[width=0.87\linewidth]{\made/figures/main_result}\par
 \raggedright
 \vspace{1mm}
 Tuning again makes it about \n{times rarer} times rarer. Varied data hardly change it.
@@ -214,7 +215,7 @@ Without the planted bugs the simulator would match synthetic data perfectly. Eve
 
 \begin{frame}{The more bugs are left, the more often it happens}
 \centering
-\includegraphics[width=0.75\linewidth]{\made/figures/by_bugs_left}\par
+\includegraphics[width=0.84\linewidth]{\made/figures/by_bugs_left}\par
 \raggedright
 \vspace{1mm}
 \soft{On measured data, from \n{all/looks worse, re-tuned, 1 left}\% with no other bug to

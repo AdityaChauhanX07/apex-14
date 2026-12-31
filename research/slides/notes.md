@@ -23,7 +23,7 @@ Not a script. The words should be the speaker's own. About 4 minutes for the fir
     key point. A perfect model would have the same problem as long as other bugs are in.
 12. **Bugs left.** The grey line starts at zero because nothing else is wrong there. The orange one does not, that is the
     simulator's own flaws.
-13. **Loop.** Left: bugs still in when the loop stops. Right: how often it stops at a correct fix that it refuses. The harm on
+13. **Loop.** Left: bugs still in when the loop stops. Right: how often at least one of the fixes left raises the error. The harm on
     unseen data is small in most cases, which is also why nobody would notice.
 14. **What a worse match means.** With the old settings most correct fixes and most wrong changes fail alike.
 15. **Attempts.** All of them were fixed before the main runs. The share depends on where the line is drawn, but it never gets

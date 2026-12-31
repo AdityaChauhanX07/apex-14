@@ -6,7 +6,7 @@
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{\figures/main_result}
+\includegraphics[width=\linewidth]{\figures/main_result}%
 \caption{\capmainresult}
 \label{fig:main}
 \end{figure}
@@ -27,10 +27,10 @@ Many fixes hardly move the error. Of those that move it by more than 1\% when tu
 \n{all/looks worse, never tuned}\% of correct fixes look worse, because errors can also cancel by chance. Tuning once and keeping
 those settings makes it \n{times never tuned} times as common.
 
-The share is \n{all/by mistake}\% for single types of mistake, with every range above 5\%, and it hardly changes without the bugs that tuning can cancel
-completely (\n{all/looks worse, re-tuned, without cancelled bugs}\%), without the fixes that can never look worse
-(\n{all/looks worse, re-tuned, without never-worse fixes}\%) or without obvious bugs
-(\n{all/looks worse, re-tuned, without obvious bugs}\%). On data the tuning never saw, it is about the same,
+The share is \n{all/by mistake}\% for single types of mistake, with every range above 5\%. Leaving out the bugs that tuning can cancel
+completely (\n{all/looks worse, re-tuned, without cancelled bugs}\%), the fixes that can never look worse
+(\n{all/looks worse, re-tuned, without never-worse fixes}\%) or obvious bugs
+(\n{all/looks worse, re-tuned, without obvious bugs}\%) does not lower it. On data the tuning never saw, it is about the same,
 \n{all/looks worse, re-tuned, unseen data}\%. Appendix~\ref{app:all} has all of these numbers. Bug sets differ a lot (Appendix~\ref{app:set} shows one): in
 \n{all/sets without a fix that looks worse} of the 200 sets not one fix looks worse when tuned again. Among the first 100 sets as drawn,
 which include visibly broken simulators, the share is \n{all/looks worse, re-tuned, first 100 as drawn}\%.
@@ -54,14 +54,14 @@ racing~\n{racing/both/varied minus one, looks worse, straight away/range}.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{\figures/by_bugs_left}
+\includegraphics[width=\linewidth]{\figures/by_bugs_left}%
 \caption{\capbybugsleft}
 \label{fig:left}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{\figures/why}
+\includegraphics[width=\linewidth]{\figures/why}%
 \caption{\capwhy}
 \label{fig:why}
 \end{figure}
@@ -87,7 +87,7 @@ drawn in only \n{strongest pairs drawn} sets, it is probably overstated (Appendi
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{\figures/loop}
+\includegraphics[width=\linewidth]{\figures/loop}%
 \caption{\caploop}
 \label{fig:loop}
 \end{figure}
