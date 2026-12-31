@@ -11,11 +11,15 @@ ranges. Each simulator has 200 bug sets. Blue: same settings. Orange: tuned agai
 the planted bugs are the only flaws.}
 \newcommand{\capbybugsleft}{How often a correct fix looks worse when tuned again, by the number of other bugs still in the
 simulator, with 95\% ranges. On synthetic data without any other bug the share is 0 by construction.}
+\newcommand{\capwhy}{Why correct fixes look worse. Each bar holds all fixes that look worse on measured data when tuned again. The other
+bugs are enough if the same fix also looks worse on synthetic data, where they are the only flaws. The simulator's own flaws are
+enough if fixing the bug also looks worse on measured data when no other bug is in. The shares with their 95\% ranges are in
+the appendix.}
 \newcommand{\caploop}{Fixing bugs one at a time, tuning again after each fix and keeping it only if the match improves. Left:
 how many of the 5 bugs are left when no fix is kept any more, as a share of all orders of fixing. Right: how often the loop
 stops while at least one correct fix makes the match look worse, with 95\% ranges.}
 \newcommand{\caponeset}{All 32 versions of one bug set in racing, each tuned to varied data, and the 80 correct single fixes
-between them. Orange fixes make the match look worse.}
+between them. Orange fixes make the match look worse. This is the first bug set that counted, not a picked one.}
 \newcommand{\cappairs}{Which places in the equations hide each other. Each square stands for two places, one named at the end of
 its row and one at the top of its column. Both had a bug, one of the two was fixed and the simulator was tuned again. The
 colour shows how often that made the match to synthetic data look worse, for one place and varied data together. There the
@@ -24,8 +28,12 @@ bug that is still in is the only possible reason. On measured data the simulator
 \newcommand{\captabmain}{Main results in percent, with 95\% ranges in brackets. If no bug set shows an effect, the upper limit
 is the exact 95\% limit for the number of sets.}
 \newcommand{\captabpredictions}{The seven predictions, written down before the main runs, and what came out, with 95\% ranges.
-A prediction holds if it holds in every column. $^{?}$: the range does not settle it. $^{\times}$: the range speaks against it.}
+Shares are in percent. P2 is a ratio. P3, P5 and P7 are differences in percentage points: one place minus varied data, measured minus
+synthetic data, and the rise in fixes that look better minus the rise in wrong changes that look better. A prediction holds if it holds in every column. $^{?}$: the range does not settle it. $^{\times}$: the range speaks against it.}
 \newcommand{\captabpairs}{The five pairs of places that hide each other most in each simulator, among pairs drawn in at least 5
 of the 200 bug sets. ``Looks worse'' is the share of fixes of one of the two bugs, tuned again. The pairs are picked on synthetic
 data, where the bug that is still in is the only possible reason. The share on measured data is given for comparison.}
-\newcommand{\captaball}{All numbers in percent, with 95\% ranges in brackets, except the ratio and the number of bugs left.}
+\newcommand{\captaballone}{All numbers for data from one place, in percent, with 95\% ranges in brackets. The ratio and the number of bugs
+left are not in percent. Differences are in percentage points.}
+\newcommand{\captaballvaried}{All numbers for varied data, in percent, with 95\% ranges in brackets. The ratio and the number of bugs
+left are not in percent. Differences are in percentage points.}

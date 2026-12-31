@@ -18,13 +18,16 @@ SETS = wanted(RUN)
 
 rows = list(csv.DictReader(open(HERE.parent / f"runs/{RUN}_numbers.csv")))
 numbers = {(r["simulator"], r["data"], r["number"]): [float(r[c]) for c in ("value", "low", "high")] for r in rows}
+# P7 says "more fixes than wrong changes", so the tables show it that way round
+BACK, P7 = "rise in wrong changes minus rise in fixes", "rise in fixes minus rise in wrong changes"
+numbers |= {(s, k, P7): [-value, -high, -low] for (s, k, n), (value, low, high) in numbers.items() if n == BACK}
 CERTAIN = "clean: looks worse, re-tuned, 1 left"  # 0 by construction, so it has no range
 
 # from 05-simulators.md
 SETUP = {
     "racing": ("point-mass lap", "car speed every 10\\,m", 5),
-    "rivers": ("GR4J, daily", "root of daily flow", 4),
-    "solar": ("PVWatts chain, half-hourly", "daily energy", 4),
+    "rivers": ("GR4J, daily", "square root of daily flow", 4),
+    "solar": ("PVWatts, half-hourly", "daily energy", 4),
 }
 UNIT = {"racing": "one car's lap", "rivers": "one river year", "solar": "one system year"}
 HEAD = " & Racing & Rivers & Solar \\\\"
@@ -90,7 +93,7 @@ MEANS = {
     "P4": ("Over 25\\% of loops end with a blocked fix, one place", "loop ends with a blocked fix", 100),
     "P5": ("No other bug in: worse more often on measured than on noisy synthetic data", "one bug left, real minus noisy", 100),
     "P6": ("Under a third of loops end over 5\\% worse on unseen data", "loop ends over 5% worse, unseen data", 100),
-    "P7": ("Tuning again lets through more fixes than wrong changes", "rise in wrong changes minus rise in fixes", 100),
+    "P7": ("Tuning again lets through more fixes than wrong changes", P7, 100),
 }
 MARK = {"holds": "", "fails": "$^{\\times}$", "unsettled": "$^{?}$"}
 said = {}
@@ -137,10 +140,11 @@ def words(name):
     return name[0].upper() + name[1:]
 
 
-names = list(dict.fromkeys(r["number"] for r in rows if r["data"] != "both"))
-for kind in ("one", "varied"):
-    text = [f"% written by tables.py from the {RUN} run", "\\begin{longtable}{@{}>{\\raggedright}p{0.39\\textwidth}lll@{}}", "\\toprule", HEAD,
-            "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot"]
+names = [P7 if n == BACK else n for n in dict.fromkeys(r["number"] for r in rows if r["data"] != "both") if "1 fixed at once" not in n]
+for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
+    top = ["\\toprule", f"\\emph{{{title}}}" + HEAD, "\\midrule"]
+    text = [f"% written by tables.py from the {RUN} run", "\\setlength{\\LTcapwidth}{\\linewidth}", "\\begin{longtable}{@{}>{\\raggedright}p{0.39\\textwidth}lll@{}}",
+            f"\\caption{{\\captaball{kind}}} \\\\", *top, "\\endfirsthead", *top, "\\endhead", "\\bottomrule", "\\endfoot"]
     for n in names:
         plain = n in ("loop, bugs left", "re-tuned over straight away")
         cells = [cell(s, kind, n, 1 if plain else 100, 2 if plain else 1) if (s, kind, n) in numbers else "--" for s in SIMS]

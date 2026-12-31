@@ -1,0 +1,13 @@
+Each entry is one line of the bug-fix log of a simulation library. Give exactly one of these seven answers for each entry.
+
+does not count: No calculated number was wrong, or the text does not say so. Crashes, error messages, plots, documentation, installation and wrong labels go here.
+wrong sign: A plus where a minus should be, or the other way round.
+missing term: A part of an equation was left out: something added, subtracted or multiplied, or a limit such as "not below zero".
+wrong number: A fixed number in an equation had the wrong value, powers and physical constants included.
+unit mix-up: A value was used in the wrong unit: degrees for radians, km/h for m/s, hours for seconds.
+another kind of mistake: A calculated number was wrong for another reason, and the text says what it was. Wrong variable, shifted time steps, a value never set, a wrong condition.
+the text does not say: A calculated number was wrong, but the text does not say what the mistake was.
+
+Several mistakes in one entry: the first one that made a calculated number wrong decides.
+Not sure if it counts: it counts only if the text says or clearly implies that a calculated number was wrong.
+Judge by the text alone, without looking anything up.

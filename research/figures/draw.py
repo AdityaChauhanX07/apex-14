@@ -82,7 +82,7 @@ def opening():
         ax.set_xticks([15, 107, 197, 288], ["Oct", "Jan", "Apr", "Jul"])
     axes[0].text(330, 1.2, "simulated", ha="right", fontsize=6.5)
     axes[0].text(140, 0.12, "measured", ha="center", fontsize=6.5)
-    axes[0].text(-0.03, 1.0, "mm", transform=axes[0].transAxes, fontsize=7, color=S["soft"], ha="right", va="center")
+    axes[0].text(0, 0.925, "mm per day", transform=axes[0].transAxes, fontsize=6.5, color=S["soft"], va="center")
     save(fig, "opening")
 
 
@@ -106,12 +106,12 @@ def method():
         (x0, y0), (x1, y1) = points[-2:]
         ax.annotate("", (x1 + 0.02, y1), (x1 - 0.05, y1), arrowprops={"arrowstyle": "-|>,head_width=0.13,head_length=0.25", "color": S["quiet"], "lw": 1, "shrinkA": 0, "shrinkB": 0})
 
-    h, mid = 0.62, 0.98
+    h, mid = 0.72, 0.98
     box(0.05, mid - h / 2, 0.98, h, "Simulator", "correct equations")
     arrow((1.03, mid), (1.19, mid))
     box(1.21, mid - h / 2, 0.98, h, "Plant 5 bugs", "single slips", "in the code")
     arrow((2.19, mid), (2.35, mid))
-    box(2.37, mid - h / 2, 1.02, h, "Tune", "settings fitted", "to 8 laps or years")
+    box(2.37, mid - h / 2, 1.02, h, "Tune", "settings fitted to", "each of 8 laps", "or years")
     arrow((3.39, mid), (3.46, mid), (3.46, 1.4), (3.59, 1.4))
     arrow((3.39, mid), (3.46, mid), (3.46, 0.56), (3.59, 0.56))
     box(3.61, 1.4 - 0.23, 0.84, 0.46, "Fix one bug", "same settings", color=S["first"])
@@ -179,6 +179,37 @@ def by_bugs_left():
     fig.text(0.085, 0.985, "Share of correct fixes that look worse, tuned again", fontsize=8, fontweight="semibold", va="top")
     draft(fig)
     save(fig, "by_bugs_left")
+
+
+def why():
+    """of the correct fixes that look worse when tuned again: are the other bugs enough, or the simulator's own flaws?"""
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.0))
+    fig.subplots_adjust(left=0.185, right=0.965, top=0.79, bottom=0.15)
+    parts = [("only the other bugs", S["steps"][4]), ("both", S["steps"][2]), ("only the simulator's own flaws", S["again"]), ("neither alone", S["none"])]
+    y, ticks = 0, []
+    for sim in SIMS:
+        for kind in KINDS:
+            others, own, both, neither = (get(sim, kind, f"of those that look worse, re-tuned, {n}")[0]
+                                          for n in ("the other bugs are enough", "own flaws are enough", "both reasons", "neither reason"))
+            shares, left = (others - both, both, own - both, neither), 0
+            assert abs(sum(shares) - 100) < 0.01, "the four parts do not add up"
+            for n, (share, (_, color)) in enumerate(zip(shares, parts)):
+                ax.barh(y, share, left=left, height=0.62, color=color, edgecolor="white", linewidth=1.2)
+                if share >= 4:
+                    ax.text(left + share / 2, y, f"{share:.0f}", ha="center", va="center", fontsize=6.5, color="white" if n < 2 else S["ink"])
+                left += share
+            ticks.append((y, f"{sim}, {KINDS[kind]}"))
+            y += 1
+        y += 0.35
+    ax.set_yticks(*zip(*ticks))
+    ax.set_ylim(y - 0.8, -0.55)
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0", "25%", "50%", "75%", "100%"])
+    fig.text(0.185, 0.985, "What is enough to make a correct fix look worse, tuned again", fontweight="semibold", va="top", fontsize=8)
+    fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for _, c in parts], [n for n, _ in parts], loc="upper left", ncols=4,
+               bbox_to_anchor=(0.175, 0.915), handlelength=0.9, handleheight=0.9, columnspacing=1.3, handletextpad=0.4)
+    draft(fig)
+    save(fig, "why")
 
 
 def loop_ends(d):
@@ -290,6 +321,6 @@ def one_set(sim="racing", kind="varied", which=0):
 
 if __name__ == "__main__":
     data = {sim: tables(RUN, sim) for sim in SIMS}
-    for f in (opening, method, main_result, by_bugs_left, loop, pairs, one_set):
+    for f in (opening, method, main_result, by_bugs_left, why, loop, pairs, one_set):
         f()
     print("figures in", OUT)
