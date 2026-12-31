@@ -67,7 +67,8 @@ One river bug makes a store of water grow without end, and its result depends on
 stores at the start does not matter. The other two simulators have no memory from one unit to the next.
 
 \paragraph{Checks of the bug-free versions.} The racing simulator was compared with apex-14, the river flow with hydrogr 1.2.2 \citep{hydrogr},
-the evaporation with pyet 1.5.0 \citep{vremec2024} and the solar simulator with pvlib 0.16.2 \citep{anderson2023}.
+the evaporation with pyet 1.5.0 \citep{vremec2024} and the solar simulator with pvlib 0.16.2 \citep{anderson2023}. Evaporation differs from
+pyet by up to 0.044\,mm on a typical 1.9\,mm, because pyet lets the latent heat change with temperature and we use the usual fixed value.
 
 \section{Data}
 \label{app:data}
