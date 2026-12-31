@@ -15,16 +15,18 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 | 5 | simulators, the bug switches, the tuning, and how each was tested | [05-simulators.md](05-simulators.md), [sims/](sims/) |
 | 6 | trial run, what it changed, the frozen plan of the main runs | [06-trial.md](06-trial.md), [runs/](runs/) |
 | 7 | main experiments | 200 bug sets in each simulator: [runs/main_results.txt](runs/main_results.txt), checked by a second program. raw tables: [runs/raw/parts/](runs/raw/) |
-| 8 | attempts to break the result | the reruns are next. Bug fixes of real simulators: [real_bugs/](real_bugs/) |
+| 8 | attempts to break the result | [runs/main_robust.txt](runs/main_robust.txt): other cutoffs, leaving things out, and the reruns as far as they are done. Bug fixes of real simulators: [real_bugs/](real_bugs/) |
 | 9 | figures and tables | code: [figures/](figures/), output: [paper/made/](paper/made/) |
-| 10 | paper | full draft: [paper/](paper/). slides: [slides/](slides/). the reruns of phase 8 are still to be added. `sh rebuild.sh` builds every number, table and figure again from the stored tables, then both |
-| 11-12 | review, release | |
+| 10 | paper | full draft: [paper/](paper/). slides: [slides/](slides/). `sh rebuild.sh` builds every number, table and figure again from the stored tables, then both |
+| 11 | review of the full draft | what it changed: the log in [03-design.md](03-design.md) |
+| 12 | release | |
 
 [pilot/](pilot/) holds the first small test: code, result tables and one script that rebuilds them.
 
 **Use of AI.** AI language models wrote most of the code and of the text here, searched the literature, ran the checks,
-reviewed the design and the trial run in a separate chat, and sorted the real bug fixes. The author set the question, approved the design and the bug list,
-decided on every change the reviews asked for, and sorted 50 of the real bug fixes. The log in [03-design.md](03-design.md) says
+reviewed the design, the trial run and the paper in a separate chat, and sorted the real bug fixes. The author chose the question,
+which came out of discussions with AI language models, approved the design, the bug list and the changes the reviews asked for, and
+sorted 50 of the real bug fixes. The log in [03-design.md](03-design.md) says
 where it mattered.
 
 Raw race telemetry, circuit maps, river and solar records are downloaded by the scripts and never committed. The one
