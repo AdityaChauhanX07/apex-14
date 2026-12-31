@@ -369,12 +369,14 @@ straight away and re-tuned, and the difference to the main runs set by set.
   latitude by 10 of longitude in solar, shown by a number only.
 - **Real bugs:** every entry under "Bug fixes" in pvlib's "What's new" pages, in airGR's NEWS on CRAN and in VIC's release
   notes. An entry listed twice in the same words counts once. An entry counts if a calculation gave a wrong number. Each one
-  is sorted into wrong sign, missing term, wrong number, unit mix-up or something else, twice, without seeing the first
-  answers. The paper gives the share that fits the four types and how often the two rounds agree, for pvlib, airGR and VIC
-  separately. The author sorts 50 random entries as well, without seeing the other answers, and the paper says how often
-  the two agree that an entry counts or not, and how often on the kind of mistake where both count it. pvlib and airGR are
-  the closest relatives of the solar and the river simulator. VIC is a river and land model and our own choice, made
-  because the records of ESM-Bench are not public. No such log is known for lap simulators.
+  is sorted into wrong sign, missing term, wrong number, unit mix-up, another kind of mistake, or "the text does not say".
+  That is done twice, each time from scratch by an automated reader that gets only the rules and the texts, in another
+  random order. The paper gives the share of the four types among the entries that name the mistake, next to their share
+  among all that count, from both rounds, for pvlib, airGR and VIC separately. It also says how often the two rounds agree.
+  The author sorts 50 random entries as well, without seeing the other answers, and the paper says how often both agree
+  that an entry counts or not, and how often on the kind of mistake where both count it. pvlib and airGR are the closest
+  relatives of the solar and the river simulator. VIC is a river and land model and our own choice, made because the
+  records of ESM-Bench are not public. No such log is known for lap simulators.
 
 ## What this design cannot show
 
@@ -462,3 +464,7 @@ straight away and re-tuned, and the difference to the main runs set by set.
 | 31 Dec 2026 | which pairs of places hide each other is counted on the clean control, not on real data | on real data the simulator's own flaws can be the reason as well. The rule for the pairs the paper names stays, with the share on the clean control: the highest among pairs drawn in at least 5 of the 200 sets, one place and varied data together. The share on real data is given next to it |
 | 31 Dec 2026 | the agreement on the 50 entries is reported in two parts, in place of one number over six answers: counts or not, over all 50, and the kind of mistake, over the entries both sides count | if most entries do not count, one number would mostly show that. Both parts come with Cohen's kappa and the number of entries. The two rounds of the main sorting are compared the same way. Logged before the author's sheet is opened and before any entry is sorted |
 | 31 Dec 2026 | 8 main sets came out the same from fresh downloads: racing 3, 4 and 397, solar 0, 150 and 468, rivers 10 and 12 | re-run by a reviewer, who compared only "same or not", so the results stay closed. All errors and settings are identical |
+| 31 Dec 2026 | the author's 50 answers are fixed by their fingerprint `0d726a192c087a24efb7957c2a3d82e533a6da13bd189eb0cc66858cb93fab13` | sha256 of 50 lines "row,answer", rows 1 to 50 of [real_bugs/author_50.csv](real_bugs/author_50.csv), each ending with a newline. The sheet stays closed until both rounds of the main sorting are finished and their fingerprint is pushed |
+| 31 Dec 2026 | each round of the main sorting is done from scratch by its own automated reader, with only the rules and the texts, in its own random order | whoever has seen the first answers cannot do a blind second round. A first round had been finished before this line was written. It is thrown away: its answers are used nowhere and the two readers do not know of it. Where the rounds differ nobody decides, every share is given for both |
+| 31 Dec 2026 | "something else" is split into "another kind of mistake" and "the text does not say" | entries that nobody can judge would make the four types look rarer than they are. The share of the four types is given among the entries that name the mistake, next to the share among all that count. In the comparison with the author's sheet, which has six answers, the two parts are one |
+| 31 Dec 2026 | one more main set came out the same, river set 358, so 9 in all, and on which machine is written down | a separate cloud machine with 4 cores, Intel Xeon 2.10 GHz, Ubuntu 24.04, the program built there from the frozen commit with rustc 1.94.1. The main runs use the same kind of processor and the same versions, so this shows that another machine and new downloads change nothing. It is no test of another kind of processor |
