@@ -3,19 +3,19 @@
 
 \ifresults
 In our three simulators, a correct bug fix makes the match to real data worse in \n{all/looks worse, straight away}\% of cases if the
-old settings are kept. Tuning again makes this about \n{times rarer} times rarer, and \n{all/looks worse, re-tuned}\% remain. Data from many
-places in place of one hardly change it. The most common reason is the other bugs still in the code. It would remain if the model
-were otherwise perfect, and it is strongest when many bugs are in, which is when fixes are needed most.
+old settings are kept. Tuning again makes this about \n{times rarer} times rarer, but \n{all/looks worse, re-tuned}\% remain, and of the
+fixes that move the error visibly, \n{one in, visible} still moves it the wrong way. Data from eight places instead of one hardly change
+this. The most common reason is the other bugs still in the code. It would remain if the model were otherwise perfect, and it is
+strongest when many bugs are in, which is when fixes are needed most.
 
-So a match that gets worse is no proof that a change is wrong. If the old settings were kept it says little, because most correct
-fixes and most wrong changes look worse alike. After tuning again it is a good reason to look closer, for example by testing the
-changed equation on its own, against a known case or a second program. This matters most for automatic loops, because often
-nobody looks at what they turn down. Such a loop should at least keep a list of what it refuses. In our loops every refused change
-was a correct fix, because we offered nothing else. In a real one the list would also hold wrong changes, and we have not tested
-how well people could tell them apart.
+So a match that gets worse is no proof that a change is wrong. If the old settings were kept it says little, because most correct fixes
+and most wrong changes look worse alike. After tuning again it is a good reason to look closer. Two steps would show how far these numbers
+reach: simulators with many more settings, and the history of real bugs instead of planted ones.
 
-Two steps would show how far these numbers reach: simulators with many more settings, and the history of real bugs in place of
-planted ones.
+For now our advice is: tune again before judging a fix. If the match is still worse, test the changed equation on its own, against
+a known case or a second program. And let every automatic loop keep a list of what it refuses. In our loops every refused change was a
+correct fix, because we offered nothing else. In a real loop the list would also hold wrong changes, and we have not tested how well
+people could tell them apart.
 \else
 \emph{Written when the results are in.}
 \fi

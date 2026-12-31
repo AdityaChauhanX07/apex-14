@@ -4,8 +4,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{hyperref,url,booktabs,amsfonts,nicefrac,microtype,xcolor,graphicx,longtable,array,wrapfig,float}
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
-\bibliographystyle{plainnat}
+\hypersetup{pdftitle={When a correct bug fix makes a tuned simulator look worse},pdfauthor={Aditya Chauhan},colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\bibliographystyle{abbrvnat}
 
 % every number that comes out of a file: \n{key}, written by write_numbers.py
 \newcommand{\n}[1]{\ifcsname n@#1\endcsname\csname n@#1\endcsname\else\PackageWarning{paper}{no number for "#1"}\textcolor{red}{??}\fi}
@@ -17,8 +17,7 @@
 \InputIfFileExists{\made/results}{\resultstrue}{}
 \input{../figures/captions}
 
-% working title, the final one is chosen when the results are in
-\title{When a correct bug fix makes a tuned simulator look worse}
+\title{When a correct bug fix makes\\ a tuned simulator look worse}
 \author{Aditya Chauhan \\ Rhodes College \\ Memphis, TN, USA}
 
 \begin{document}
@@ -38,7 +37,9 @@
 
 {\small\bibliography{references,methods,data}}
 
+\newpage
 \appendix
+\begin{center}\Large\bfseries Appendix\end{center}
 \input{sections/appendix}
 \newpage
 \input{sections/checklist}

@@ -19,6 +19,7 @@ WORDS = "zero one two three four five six seven eight nine ten".split()
 found = {}
 rows = lambda path: list(csv.DictReader(open(ROOT / path)))
 
+RERUNS = {"absolute": ("mean absolute error", 6), "flow": ("plain flow", 2), "three": ("three tuned settings", 2), "long": ("search ten times as long", 6)}  # change: name, cases
 
 def write(folder, name):
     folder.mkdir(parents=True, exist_ok=True)
@@ -50,6 +51,9 @@ def facts():
     for l in (ROOT / "sims/checks/search.txt").read_text().splitlines():
         if l.startswith("check_search"):
             test = l.split()[1:-1]
+        m = re.search(r"known answer found to within 0.1% of the average value: (\d+) of (\d+)", l)
+        if m:
+            found[" ".join(["known", test[0], *test[2:]])], found["known of"] = m[1], m[2]
         m = re.search(r"lowers the error by more than 0.5% in (\d+) of (\d+)", l)
         if m:
             found[" ".join(["long", test[0], *test[2:]])] = m[1]
@@ -101,9 +105,9 @@ NUMBER = {"P1": ("looks worse, re-tuned", 100), "P2": ("re-tuned over straight a
 
 
 def show(v, scale=100, digits=None):
-    """whole numbers from 10 up, one digit below, two for a ratio"""
+    """whole numbers from 1 up, one digit below, two for a ratio"""
     v *= scale
-    digits = digits if digits is not None else 2 if scale == 1 else 0 if abs(v) >= 9.95 else 1
+    digits = digits if digits is not None else 2 if scale == 1 else 0 if abs(v) >= 0.95 else 1
     s = f"{v:.{digits}f}" if v else "0"
     return s.replace("-", "$-$") if float(s) else s.replace("-", "")
 
@@ -129,22 +133,43 @@ def sentence(p, whole, parts, low, high):
     return f"{first}, and {SENTENCES[p][i].format(where=where(parts, whole))}, so {p} {words}."
 
 
+def scaled(name):
+    """scale and digits for the text"""
+    if name == "loop, bugs left":
+        return 1, 1
+    if name == "re-tuned over straight away":
+        return 1, 2
+    return 100, 1 if "one minus varied" in name else None
+
+
+def to(values, scale=100, digits=None):
+    return f"{show(min(values), scale, digits)} to {show(max(values), scale, digits)}"
+
+
+def in_words(values, form="one in {}"):
+    """the smallest and the largest as words"""
+    low, high = min(values), max(values)
+    return " to ".join(form.format(WORDS[n]) for n in ([low] if low == high else [low, high]))
+
+
 def results(run, folder):
     table = {(r["simulator"], r["data"], r["number"]): [float(r[c]) for c in ("value", "low", "high")] for r in rows(f"runs/{run}_numbers.csv")}
     for (sim, kind, name), (value, low, high) in table.items():
-        scale = 1 if name in ("loop, bugs left", "re-tuned over straight away") else 100
+        scale, digits = scaled(name)
         key = f"{sim}/{kind}/{name}".replace("%", " percent")
-        digits = 1 if name == "loop, bugs left" else None
         found[key] = show(value, scale, digits)
         found[key + "/range"] = f"[{show(low, scale, digits)}, {show(high, scale, digits)}]"
+        found[key + "/low"] = show(low, scale, digits)
+        if name.startswith("one minus varied"):  # the other way round as well, so that the text needs no minus signs
+            key = key.replace("one minus varied", "varied minus one")
+            found[key], found[key + "/range"] = show(-value, scale, digits), f"[{show(-high, scale, digits)}, {show(-low, scale, digits)}]"
     # the smallest and the largest of the three simulators, never their mean
     for name in dict.fromkeys(n for _, _, n in table):
-        scale = 1 if name in ("loop, bugs left", "re-tuned over straight away") else 100
-        digits = 1 if name == "loop, bugs left" else None
+        scale, digits = scaled(name)
         for label, kinds in (("one", ["one"]), ("varied", ["varied"]), ("all", ["one", "varied"]), ("both", ["both"])):
             some = [table[s, k, name][0] for s in SIMS for k in kinds if (s, k, name) in table]
             if len(some) == len(SIMS) * len(kinds):
-                found[f"{label}/{name}".replace("%", " percent")] = f"{show(min(some), scale, digits)} to {show(max(some), scale, digits)}"
+                found[f"{label}/{name}".replace("%", " percent")] = to(some, scale, digits)
 
     text = (ROOT / f"runs/{run}_results.txt").read_text()
     outcomes = {}
@@ -153,7 +178,8 @@ def results(run, folder):
         name, scale = NUMBER[p]
         kinds = ["both"] if p == "P3" else ["one"] if p == "P4" else ["one", "varied"]
         some = [table[s, k, name][0] * (1 if scale > 0 else -1) for s in SIMS for k in kinds]
-        found[p] = sentence(p, whole, parts, show(min(some), abs(scale)), show(max(some), abs(scale)))
+        digits = scaled(name)[1]
+        found[p] = sentence(p, whole, parts, show(min(some), abs(scale), digits), show(max(some), abs(scale), digits))
         outcomes[p] = whole
     assert set(outcomes) == set(SENTENCES), outcomes
     for whole, (words, _) in OUTCOMES.items():
@@ -180,31 +206,78 @@ def results(run, folder):
         found[f"{sim}/hours"] = f"{sum(seconds.values()) / 3600:.0f}"
         found["hours"] = found.get("hours", 0) + sum(seconds.values()) / 3600
     found["hours"] = f"{found['hours']:.0f}"
+    used = lambda paths: sum(json.loads(l).get("seconds", 0) for p in paths for l in lzma.open(p, "rt")) / 3600
+    raw = ROOT / "runs/raw"
+    found["trial hours"] = f"{used(p for p in sorted(raw.glob('trial_*.jsonl.xz')) if 'settings' not in p.name):.0f}"
+    found["rerun hours"] = f"{used(p for change in RERUNS for p in sorted((raw / 'parts').glob(f'{run}_{change}_*.jsonl.xz')) if 'settings' not in p.name):.0f}"
 
-    # worked out from the raw tables: loops that fix all five bugs, sets in which no fix looks worse, pairs of places
+    # worked out from the raw tables: loops that fix all five bugs, sets in which no fix looks worse, pairs of equations
     sys.path.insert(0, str(ROOT / "figures"))
     import common
-    fixed, none, strongest = [], [], []
+    fixed, none, pairs = [], [], []
     for sim in SIMS:
         data = common.tables(run, sim)
         for kind in KINDS:
             fixed.append(sum(common.loop_ends(d)[0] for d in data[kind]) / sets)
             none.append(sum(common.share_worse(d) == 0 for d in data[kind]))
-        strongest.append(max(hide / of for hide, _, of, n in common.pairs(data).values() if n >= common.fewest(run)))
-    found["all/loop fixes all five"] = f"{show(min(fixed))} to {show(max(fixed))}"
+        some = [(hide / of, n) for hide, _, of, n in common.pairs(data).values() if n >= common.fewest(run)]
+        pairs.append((*max(some), len(some), sum(x for x, _ in some) / len(some)))
+        if sim == common.SHOWN[0]:
+            found["one set worse"], found["one set ties"] = (lambda d, n: (round(80 * common.share_worse(d)), WORDS[n]))(*common.typical(data[common.SHOWN[1]]))
+    found["all/loop fixes all five"] = to(fixed)
     found["all/sets without a fix that looks worse"] = f"{min(none)} to {max(none)}"
-    found["strongest pairs"] = f"{show(min(strongest))} to {show(max(strongest))}"
+    strongest, drawn, many, average = zip(*pairs)
+    found["strongest pairs"], found["average pairs"] = to(strongest), to(average)
+    found["strongest pairs drawn"] = in_words(drawn, "{}").replace(" to ", " or " if max(drawn) - min(drawn) == 1 else " to ")
+    found["pairs compared"] = f"{min(many)} to {max(many)}"
     # the river bug whose result hangs on the last digits
     river = {d["set"]: d for d in common.lines(run, "rivers") if "W18-S3" in d.get("bugs", "").split()}
     found["W18-S3 counting"], found["W18-S3 early"] = (WORDS[n] if (n := sum(map(f, river.values()))) else "none" for f in (lambda d: d["counts"], lambda d: d["set"] < (sets if run == "trial" else 100)))
-    some = {round(1 / table[s, k, "re-tuned over straight away"][0]) for s in SIMS for k in KINDS}
-    found["times rarer"] = " to ".join(WORDS[x] for x in sorted(some))
 
-    robust = ROOT / f"runs/{run}_robust.csv"
-    if robust.exists():
-        for r in csv.DictReader(open(robust)):
-            key = f"robust/{r['simulator']}/{r['data']}/{r['change']}/{r['judged']}".replace("%", " percent")
-            found[key], found[key + "/range"] = show(float(r["value"])), f"[{show(float(r['low']))}, {show(float(r['high']))}]"
+    six = [(s, k) for s in SIMS for k in KINDS]
+    for s in SIMS:
+        if (s, "varied", "shared: looks worse, re-tuned") in table:  # rivers cannot share settings
+            found[f"{s}/both/shared: one minus varied, looks worse, re-tuned"] = show(table[s, "one", "shared: looks worse, re-tuned"][0] - table[s, "varied", "shared: looks worse, re-tuned"][0], 100, 1)
+    of = lambda name: [table[s, k, name][0] for s, k in six]
+    over = lambda a, b: [x / y for x, y in zip(of(a), of(b))]
+    found["times rarer"] = in_words([round(x) for x in over("looks worse, straight away", "looks worse, re-tuned")], "{}")
+    found["times never tuned"] = in_words([round(x) for x in over("looks worse, straight away", "looks worse, never tuned")], "{}")
+    found["one in"] = " to ".join(f"one in {WORDS[round(1 / x)]}" for x in (min(of("looks worse, re-tuned")), max(of("looks worse, re-tuned"))))
+    visible = of("looks worse among visible fixes, re-tuned")
+    found["one in, visible"] = " to ".join(f"one in {WORDS[round(1 / x)]}" for x in (min(visible), max(visible)))
+    found["noisy over measured"] = to(over("noisy: looks worse, re-tuned", "looks worse, re-tuned"))
+    kinds = ("wrong sign", "missing term", "wrong number", "unit mix-up")
+    by_kind = [table[s, k, f"looks worse, re-tuned, {t}"] for s, k in six for t in kinds]
+    found["all/by mistake"] = to([v[0] for v in by_kind])
+    if run == "main":  # what the text says in words
+        assert min(v[1] for v in by_kind) > 0.05 and min(of("of those that look worse, re-tuned, the other bugs minus own flaws")) > 0
+        assert min(of("looks worse, straight away")) > 0.5
+    # the four mistakes weighted as often as they are among the real bugs, both rounds together
+    real = Counter(r[c] for r in rows("real_bugs/answers.csv") for c in ("round 1", "round 2"))
+    weighted = [sum(real[t] * table[s, k, f"looks worse, re-tuned, {t}"][0] for t in kinds) / sum(real[t] for t in kinds) for s, k in six]
+    found["all/weighted like the real bugs"] = to(weighted)
+    found["weighted like the real bugs, most"] = show(max(abs(a - b) for a, b in zip(weighted, of("looks worse, re-tuned"))))
+
+    # the attempts to break the result
+    robust = {}
+    for r in rows(f"runs/{run}_robust.csv"):
+        robust.setdefault((r["change"], r["judged"]), {})[r["simulator"], r["data"]] = [float(r[c]) for c in ("value", "low", "high")]
+    again = {change: v for (change, judged), v in robust.items() if judged == "re-tuned"}
+    for cut in ("0.1", "5"):
+        found[f"cutoff {cut}"] = to([v[0] for v in again[f"cutoff {cut}%"].values()])
+    found["left out"] = to([v[0] for change, some in again.items() if change.startswith("without ") for v in some.values()])
+    if all(len(again.get(change, ())) == n for change, n in RERUNS.values()):
+        found["reruns"] = "yes"
+        for key, (change, n) in RERUNS.items():
+            some = [v[0] for v in again[change].values()]
+            found[f"rerun {key}"] = to(some) if n == 6 else " and ".join(show(v) for v in some)
+        found["rerun long, most"] = show(max(abs(v[0]) for v in again["search ten times as long, minus the main results"].values()), 100, 1)
+    # everything but the 20 sets of the long search, whose ranges are wide because there are so few
+    whole = [(v[1], change, *case) for change, some in again.items() if "minus" not in change and "ten times" not in change for case, v in some.items()]
+    found["lowest limit of all attempts"] = show(min(whole)[0], 100, 1)
+    print("lowest lower limit of all attempts:", min(whole))
+    if run == "main":
+        assert min(whole)[0] > 0.05, "the text says that every range lies above 5%"
     write(folder, "results")
 
 

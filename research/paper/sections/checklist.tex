@@ -7,7 +7,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:introduction} says what the paper counts and that the count belongs to our list of bugs. The numbers in the abstract are those of Section~\ref{sec:results}, with their ranges.
+    \item[] Justification: Section~\ref{sec:introduction} says what the paper counts and that the count belongs to our list of bugs. The numbers in the abstract are those of Section~\ref{sec:results}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -69,7 +69,7 @@
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Code, bug lists, the order of all sets, the result tables and one command that rebuilds every number and figure are in the public repository named on the first page (Appendix~\ref{app:again}). The measurements belong to others, so scripts download them from their owners.
+    \item[] Justification: Code, bug lists, the order of all sets, the result tables and one command that rebuilds every number and figure are in the public repository linked in Section~\ref{sec:introduction} (Appendix~\ref{app:again}). The measurements belong to others, so scripts download them from their owners.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that paper does not include experiments requiring code.
@@ -97,7 +97,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: All shares come with 95\% ranges. Section~\ref{sec:methods} says how they are made and what is resampled.
+    \item[] Justification: All main numbers come with 95\% ranges. Section~\ref{sec:methods} says how they are made and what is resampled.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -114,7 +114,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:again} gives the machine and the computing time for each simulator.
+    \item[] Justification: Appendix~\ref{app:again} gives the machine, the computing time of the main runs for each simulator, and the time of the pilot, the trial run, the tests of the search and the reruns.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -164,7 +164,7 @@
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:data} lists every data source with its version, owner and licence. OpenF1 data are for non-commercial use and are not passed on.
+    \item[] Justification: Appendix~\ref{app:data} lists every data source with its version, owner and licence, and the licences of the software. OpenF1 data are for non-commercial use and are not passed on.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not use existing assets.

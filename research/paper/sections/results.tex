@@ -18,26 +18,39 @@
 \input{\tables/main_numbers}
 \end{table}
 
+Here ``$a$ to $b$\%'' gives the lowest and the highest of six cases: three simulators, two kinds of data.
+
 \paragraph{How often.} With the same settings, \n{all/looks worse, straight away}\% of correct fixes make the match look worse
-(Figure~\ref{fig:main}, Table~\ref{tab:main}), and only \n{all/looks better, straight away}\% make it look better. \n{P2} \n{P1}
-Many fixes hardly move the error. Among those that move it by more than 1\% either way,
-\n{all/looks worse among visible fixes, re-tuned}\% look worse when tuned again. On data the tuning never saw the share is about the
-same, \n{all/looks worse, re-tuned, unseen data}\%. Bug sets differ a lot: in
+(Figure~\ref{fig:main}, Table~\ref{tab:main}), and only \n{all/looks better, straight away}\% make it look better. \n{P1}
+Many fixes hardly move the error. Of those that move it by more than 1\% when tuned again,
+\n{all/looks worse among visible fixes, re-tuned}\% move it the wrong way, which is \n{one in, visible}. \n{P2} Without any tuning,
+\n{all/looks worse, never tuned}\% of correct fixes look worse, because errors can also cancel by chance. Tuning once and keeping
+those settings makes it \n{times never tuned} times as common.
+
+The share is \n{all/by mistake}\% for single types of mistake, with every range above 5\%, and it hardly changes without the bugs that tuning can cancel
+completely (\n{all/looks worse, re-tuned, without cancelled bugs}\%), without the fixes that can never look worse
+(\n{all/looks worse, re-tuned, without never-worse fixes}\%) or without obvious bugs
+(\n{all/looks worse, re-tuned, without obvious bugs}\%). On data the tuning never saw, it is about the same,
+\n{all/looks worse, re-tuned, unseen data}\%. Appendix~\ref{app:all} has all of these numbers. Bug sets differ a lot: in
 \n{all/sets without a fix that looks worse} of the 200 sets not one fix looks worse when tuned again. Among the first 100 sets as drawn,
 which include visibly broken simulators, the share is \n{all/looks worse, re-tuned, first 100 as drawn}\%.
 
-The river numbers describe the least broken bug sets. Only \n{rivers/counting}\% of the river sets drawn count, against
+The river numbers mostly describe mild bug sets. Only \n{rivers/counting}\% of the river sets drawn count, against
 \n{racing/counting}\% in racing and \n{solar/counting}\% in solar. With all five bugs in, the tuned river simulator typically explains
 \n{rivers/one/explained}\% of the variance on data from one place, against \n{racing/one/explained}\% in racing and
 \n{solar/one/explained}\% in solar.
 
-\paragraph{One place or many.} \n{P3} Varied data thus hardly help. With the same settings they do not help at all: the share for
-one place minus the share for varied data is \n{rivers/both/one minus varied, looks worse, straight away} points in
-rivers~\n{rivers/both/one minus varied, looks worse, straight away/range},
-\n{solar/both/one minus varied, looks worse, straight away} in
-solar~\n{solar/both/one minus varied, looks worse, straight away/range} and
-\n{racing/both/one minus varied, looks worse, straight away} in
-racing~\n{racing/both/one minus varied, looks worse, straight away/range}.
+\paragraph{One place or many.} \n{P3} Varied data thus hardly help. This is not only because each unit is tuned by itself: if one
+group of settings has to fit all eight units, \n{one/shared: looks worse, re-tuned}\% of fixes look worse on data from one place, and the
+difference is \n{racing/both/shared: one minus varied, looks worse, re-tuned} points in racing and
+\n{solar/both/shared: one minus varied, looks worse, re-tuned} in solar. (Different rivers cannot share settings.) With the same settings
+varied data do not help at all. Correct fixes then look worse a little more often than with one place, by
+\n{rivers/both/varied minus one, looks worse, straight away} points in
+rivers~\n{rivers/both/varied minus one, looks worse, straight away/range},
+\n{solar/both/varied minus one, looks worse, straight away} in
+solar~\n{solar/both/varied minus one, looks worse, straight away/range} and
+\n{racing/both/varied minus one, looks worse, straight away} in
+racing~\n{racing/both/varied minus one, looks worse, straight away/range}.
 
 \begin{figure}[t]
 \centering
@@ -55,13 +68,22 @@ racing~\n{racing/both/one minus varied, looks worse, straight away/range}.
 
 \paragraph{Why.} On synthetic data the simulator would match perfectly without the planted bugs. Even there,
 \n{all/clean: looks worse, re-tuned}\% of correct fixes look worse when tuned again. The only possible reason is the other bugs:
-tuning can make up for some bugs together better than for those that are left when one is fixed. The share grows with the number
-of other bugs still in (Figure~\ref{fig:left}). On measured data it goes from \n{all/looks worse, re-tuned, 1 left}\% with no other bug
-to \n{all/looks worse, re-tuned, 5 left}\% with four. Of the fixes that look worse on measured data, the other bugs are enough for
+tuning can hide some bugs together better than those left when one is fixed. With noise of the real size added,
+\n{all/noisy: looks worse, re-tuned}\% still look worse, against \n{all/looks worse, re-tuned}\% on measured data. So
+\n{noisy over measured}\% of the share is there without the simulator's own flaws. The share grows with the number
+of other bugs still in (Figure~\ref{fig:left}). On measured data it is \n{all/looks worse, re-tuned, 1 left}\% with no other bug
+and \n{all/looks worse, re-tuned, 5 left}\% with four.
+
+Of the fixes that look worse on measured data, the other bugs are enough for
 \n{all/of those that look worse, re-tuned, the other bugs are enough}\% and the simulator's own flaws for
-\n{all/of those that look worse, re-tuned, own flaws are enough}\% (Figure~\ref{fig:why}). \n{P5} Some pairs of equations hide each
-other far more often than the average: for the strongest pair in each simulator the share is \n{strongest pairs}\% on synthetic
-data (Appendix~\ref{app:pairs}).
+\n{all/of those that look worse, re-tuned, own flaws are enough}\% (Figure~\ref{fig:why}). The other bugs are ahead in all six cases, by
+\n{all/of those that look worse, re-tuned, the other bugs minus own flaws} points, but for one place the range of that
+difference reaches down to \n{racing/one/of those that look worse, re-tuned, the other bugs minus own flaws/low} in racing and
+\n{solar/one/of those that look worse, re-tuned, the other bugs minus own flaws/low} in solar. \n{P5}
+
+Some pairs of equations hide each other far more often than others. The strongest pair in each simulator reaches
+\n{strongest pairs}\% on synthetic data, against \n{average pairs}\% for the average pair. As the highest of \n{pairs compared} pairs,
+drawn in only \n{strongest pairs drawn} sets, it is probably overstated (Appendix~\ref{app:pairs}).
 
 \begin{figure}[t]
 \centering
@@ -77,7 +99,8 @@ bugs are left on data from one place and \n{varied/loop, bugs left} on varied da
 the bugs that stay thus do little harm on unseen data of the same kind, and such data would seldom give them away. Fixing two bugs at
 once before tuning again is no safer than fixing one: \n{all/looks worse, 2 fixed at once, re-tuned}\% of these double fixes look
 worse. With all five fixed at once it is \n{all/looks worse, 5 fixed at once, re-tuned}\%, but in practice nobody knows when the
-last bug is out.
+last bug is out. \citet{dommenget2018} also put five things right at once. About a quarter of their versions still fitted no better
+(our reading of their Figure~12b), but they cut the tuning short on purpose.
 
 \begin{table}[t]
 \caption{\captabpredictions}
@@ -86,12 +109,21 @@ last bug is out.
 \input{\tables/predictions}
 \end{table}
 
-\paragraph{Wrong changes.} \n{P7} What does it mean, then, if a change makes the match worse? We added this comparison after seeing the
-other results. With the same settings, \n{all/looks worse, straight away}\% of correct fixes look worse and
+\paragraph{Wrong changes.} \n{P7} So what does it mean if a change makes the match worse? With the same settings it says little:
+\n{all/looks worse, straight away}\% of correct fixes look worse and
 \n{all/wrong change looks worse, straight away}\% of wrong changes, so the test turns down most of both. Tuned again it is
 \n{all/looks worse, re-tuned}\% against \n{all/wrong change looks worse, re-tuned}\%, which tells them apart much better but not
 cleanly. It also has a price: \n{all/wrong change looks better, re-tuned}\% of wrong changes then look better, against
-\n{all/wrong change looks better, straight away}\% with the same settings.
+\n{all/wrong change looks better, straight away}\% with the same settings. (We counted the wrong changes that look worse only after seeing
+the other results.)
+
+\paragraph{Attempts to break the result.} None of the other choices makes the effect go away (Appendix~\ref{app:attempts}). If a rise of
+0.1\% already counts as worse, \n{cutoff 0.1}\% of correct fixes look worse when tuned again. If it takes 5\%, it is \n{cutoff 5}\%, and every
+range still lies above 5\%. Leaving out one circuit or region, one type of mistake or one single bug gives \n{left out}\%.
+\ifcsname n@reruns\endcsname With mean absolute error it is \n{rerun absolute}\%, with plain flow in rivers \n{rerun flow}\%, with three
+tuned settings in racing \n{rerun three}\%, and a search ten times as long changes it by at most \n{rerun long, most} points on 20 sets.
+\else\textcolor{red}{(The reruns are still going.)} \fi
+The four planted mistakes make up \n{real low} to \n{real high}\% of the real bugs in three public change logs (Appendix~\ref{app:real}).
 
 \else
 \emph{Written when the results are in.}
