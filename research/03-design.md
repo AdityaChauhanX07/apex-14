@@ -363,11 +363,13 @@ straight away and re-tuned, and the difference to the main runs set by set.
   Leaving out a circuit or a region means leaving out its units from every average, and a set with no units left. A region
   is the first two digits of the gauge number in rivers, which stand for the large river basin, and a square of 5 degrees of
   latitude by 10 of longitude in solar, shown by a number only.
-- **Real bugs:** the 17 physics bug fixes in ESM-Bench, and every entry under "Bug fixes" in pvlib's "What's new" pages and
-  in airGR's NEWS on CRAN. An entry counts if a calculation gave a wrong number. Each one is sorted into wrong sign,
-  missing term, wrong number, unit mix-up or something else, twice, without seeing the first answers. The paper gives the
-  share that fits the four types and how often the two rounds agree. pvlib and airGR are the closest relatives of the solar
-  and the river simulator. No such log is known for lap simulators.
+- **Real bugs:** every entry under "Bug fixes" in pvlib's "What's new" pages, in airGR's NEWS on CRAN and in VIC's release
+  notes. An entry listed twice in the same words counts once. An entry counts if a calculation gave a wrong number. Each one
+  is sorted into wrong sign, missing term, wrong number, unit mix-up or something else, twice, without seeing the first
+  answers. The paper gives the share that fits the four types and how often the two rounds agree, for pvlib, airGR and VIC
+  separately. The author sorts 50 random entries as well, without seeing the other answers, and the paper says how often
+  the two agree. pvlib and airGR are the closest relatives of the solar and the river simulator. VIC is a river and land
+  model and our own choice, made because the records of ESM-Bench are not public. No such log is known for lap simulators.
 
 ## What this design cannot show
 
@@ -442,3 +444,11 @@ straight away and re-tuned, and the difference to the main runs set by set.
 | 30 Dec 2026 | the search passes the ten-times test for the mean absolute error, with 1 miss in 100 cases in racing, 1 in rivers and 0 in solar. Plain flow in rivers has 2 | [sims/checks/search_reruns.txt](sims/checks/search_reruns.txt). The test for plain flow is not a condition of section 9 and will be repeated on more cases before that rerun |
 | 31 Dec 2026 | the list of 17 bug fixes in ESM-Bench cannot be used (section 9) | the paper says that its task records "are retained by the authors and are not distributed", and the older version on Zenodo has only counts. pvlib and airGR stay, their 284 entries are in [real_bugs/entries.csv](real_bugs/entries.csv). What takes the place of ESM-Bench is settled before the main results are opened |
 | 31 Dec 2026 | the timestamp of the freeze is complete | `runs/frozen.txt.ots` now leads to Bitcoin block 982365, mined on 30 Dec 2026 at 22:19 UTC (merkle root checked on a public block explorer). So the design existed by then. The main runs had started at 21:56, right after the freeze was pushed, so the first few racing sets are older than the block. The results are opened only at the end |
+| 31 Dec 2026 | VIC's release notes take the place of the ESM-Bench list (section 9) | our own choice, made after we found that the ESM-Bench records are not public, and before any entry was sorted or any main result opened. The notes on the web start with version 4.2. Older changes are in a long archived file without a list of bug fixes and are left out |
+| 31 Dec 2026 | an entry of a change log counts once | VIC 4.2 lists two of its 26 entries twice, and pvlib one, in v0.6.3 and v0.7.0. That leaves 223 in pvlib, 60 in airGR and 61 in VIC. "Twice" means the same first sentence. One more VIC 4.2 entry (number 10) may be about the same fix as number 4, in other words, and stays |
+| 31 Dec 2026 | pvlib, airGR and VIC are reported separately, without a joint share | pvlib has two thirds of the entries and would decide it |
+| 31 Dec 2026 | the author sorts 50 random entries, without seeing the other answers | a check from outside. They are drawn from all 344 with a fixed seed. Both rounds of the main sorting are finished first, and the fingerprint (sha256) of their answers is pushed before the author's sheet is opened. The answers themselves are pushed after that. We report how often both give the same answer out of six (does not count, or one of the five kinds), and Cohen's kappa |
+| 31 Dec 2026 | how an entry is sorted | from its text alone, so that everyone sees the same. It counts only if the text says or clearly implies that a calculated number was wrong. Crashes, error messages, plots, documentation and wrong labels do not count. If it counts and the text does not say what the mistake was, it is "something else". If it lists several mistakes, the first one that counts decides |
+| 31 Dec 2026 | a share of 0% gets an upper limit | drawing the bug sets again gives a range of 0 to 0 when no set shows the effect, which looks too certain. The upper limit is then the exact 95% limit for the number of sets, 1.8% for 200. A share of 100% gets the lower limit the same way, 98.2%. The predictions are judged by the same limits. In the clean control with no other bug left, 0 is certain by construction and has no range |
+| 31 Dec 2026 | which pairs of places the paper names | the pairs with the highest share of fixes that look worse once tuned again, among pairs that were drawn in at least 5 of the 200 sets, one place and varied data together |
+| 31 Dec 2026 | one name for each thing in the paper | "same settings" for what the design calls straight away, "tuned again" for re-tuned, "synthetic data" for the simulated data of the controls. The numbers in the result tables keep their names |
