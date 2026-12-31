@@ -1,3 +1,7 @@
+racing one    of those that look worse, re-tuned, the other bugs are enough   0.5714   0.5714 ok
+racing one    of those that look worse, re-tuned, own flaws are enough   0.4511   0.4511 ok
+racing one    of those that look worse, re-tuned, both reasons        0.1353   0.1353 ok
+racing one    of those that look worse, re-tuned, neither reason      0.1128   0.1128 ok
 racing one    looks worse, straight away                              0.5219   0.5219 ok
 racing one    looks worse, re-tuned                                   0.1385   0.1385 ok
 racing one    looks worse, re-tuned, unseen data                      0.1500   0.1500 ok
@@ -11,6 +15,10 @@ racing one    rise in wrong changes minus rise in fixes              -0.1820  -0
 racing one    loop ends with a blocked fix                            0.5556   0.5551 ok
 racing one    loop, bugs left                                         2.5583   2.5595 ok
 racing one    loop ends over 5% worse, unseen data                    0.0000   0.0000 ok
+racing varied of those that look worse, re-tuned, the other bugs are enough   0.4224   0.4224 ok
+racing varied of those that look worse, re-tuned, own flaws are enough   0.5963   0.5963 ok
+racing varied of those that look worse, re-tuned, both reasons        0.0994   0.0994 ok
+racing varied of those that look worse, re-tuned, neither reason      0.0807   0.0807 ok
 racing varied looks worse, straight away                              0.5604   0.5604 ok
 racing varied looks worse, re-tuned                                   0.1677   0.1677 ok
 racing varied looks worse, re-tuned, unseen data                      0.1417   0.1417 ok
@@ -24,6 +32,10 @@ racing varied rise in wrong changes minus rise in fixes              -0.2141  -0
 racing varied loop ends with a blocked fix                            0.6389   0.6360 ok
 racing varied loop, bugs left                                         2.4593   2.4556 ok
 racing varied loop ends over 5% worse, unseen data                    0.0000   0.0000 ok
+rivers one    of those that look worse, re-tuned, the other bugs are enough   0.7032   0.7032 ok
+rivers one    of those that look worse, re-tuned, own flaws are enough   0.2516   0.2516 ok
+rivers one    of those that look worse, re-tuned, both reasons        0.0258   0.0258 ok
+rivers one    of those that look worse, re-tuned, neither reason      0.0710   0.0710 ok
 rivers one    looks worse, straight away                              0.6354   0.6354 ok
 rivers one    looks worse, re-tuned                                   0.1615   0.1615 ok
 rivers one    looks worse, re-tuned, unseen data                      0.1781   0.1781 ok
@@ -37,6 +49,10 @@ rivers one    rise in wrong changes minus rise in fixes              -0.3289  -0
 rivers one    loop ends with a blocked fix                            0.5384   0.5364 ok
 rivers one    loop, bugs left                                         1.8544   1.8499 ok
 rivers one    loop ends over 5% worse, unseen data                    0.2500   0.2500 ok
+rivers varied of those that look worse, re-tuned, the other bugs are enough   0.9266   0.9266 ok
+rivers varied of those that look worse, re-tuned, own flaws are enough   0.0642   0.0642 ok
+rivers varied of those that look worse, re-tuned, both reasons        0.0092   0.0092 ok
+rivers varied of those that look worse, re-tuned, neither reason      0.0183   0.0183 ok
 rivers varied looks worse, straight away                              0.6990   0.6990 ok
 rivers varied looks worse, re-tuned                                   0.1135   0.1135 ok
 rivers varied looks worse, re-tuned, unseen data                      0.1208   0.1208 ok
@@ -50,6 +66,10 @@ rivers varied rise in wrong changes minus rise in fixes              -0.4052  -0
 rivers varied loop ends with a blocked fix                            0.7843   0.7830 ok
 rivers varied loop, bugs left                                         1.7137   1.7099 ok
 rivers varied loop ends over 5% worse, unseen data                    0.1667   0.1667 ok
+solar one    of those that look worse, re-tuned, the other bugs are enough   0.4759   0.4759 ok
+solar one    of those that look worse, re-tuned, own flaws are enough   0.6446   0.6446 ok
+solar one    of those that look worse, re-tuned, both reasons        0.1747   0.1747 ok
+solar one    of those that look worse, re-tuned, neither reason      0.0542   0.0542 ok
 solar one    looks worse, straight away                              0.6281   0.6281 ok
 solar one    looks worse, re-tuned                                   0.1729   0.1729 ok
 solar one    looks worse, re-tuned, unseen data                      0.1635   0.1635 ok
@@ -63,6 +83,10 @@ solar one    rise in wrong changes minus rise in fixes              -0.2508  -0.
 solar one    loop ends with a blocked fix                            0.5833   0.5836 ok
 solar one    loop, bugs left                                         2.3993   2.4025 ok
 solar one    loop ends over 5% worse, unseen data                    0.0000   0.0000 ok
+solar varied of those that look worse, re-tuned, the other bugs are enough   0.6667   0.6667 ok
+solar varied of those that look worse, re-tuned, own flaws are enough   0.4318   0.4318 ok
+solar varied of those that look worse, re-tuned, both reasons        0.2045   0.2045 ok
+solar varied of those that look worse, re-tuned, neither reason      0.1061   0.1061 ok
 solar varied looks worse, straight away                              0.6740   0.6740 ok
 solar varied looks worse, re-tuned                                   0.1375   0.1375 ok
 solar varied looks worse, re-tuned, unseen data                      0.1000   0.1000 ok

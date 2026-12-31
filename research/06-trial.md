@@ -52,9 +52,9 @@ no unit that failed a data rule, and in racing no test circuit that the bug set 
 ## Are the numbers right?
 
 [results.py](runs/results.py) turns the raw tables into every number with its range.
-[check_results.py](runs/check_results.py) works out 13 main numbers for each simulator and kind of data again, with
+[check_results.py](runs/check_results.py) works out 17 main numbers for each simulator and kind of data again, with
 plain loops and no shared code. It plays the keep-if-better loop in random orders, where the first script calculates it.
-All 78 agree ([trial_check.txt](runs/trial_check.txt)).
+All 102 agree ([trial_check.txt](runs/trial_check.txt)).
 
 The stored settings of the trial have six digits. That was not enough to get the stored error back in 179 racing and 187
 river versions, out of 20 992 and 24 064. The main runs store every digit, and then all of them come back
@@ -78,6 +78,22 @@ fails. Most are still unsettled, as they should be with 12 sets. All of it is in
 One thing to watch: as long as two or more bugs are left, the clean control gives about the same share as real data (racing
 16 and 16% against 14 and 17%, rivers 19 and 17% against 17 and 12%, solar 15 and 13% against 17 and 14%). There the other
 bugs are the only thing wrong. So the difference between the two is now a planned number.
+
+Equal shares do not show that the other bugs are the cause, though, because only some of the fixes are the same ones. So
+each fix that looks worse on real data after re-tuning is looked up twice more. Does it also look worse in the clean
+control? Then the other bugs alone are enough. Does fixing the same bug also look worse on real data when it is the only one
+in? Then the simulator's own flaws alone are enough. In percent of the fixes that look worse, for one place and for varied
+data, with fixes that have both reasons counted in the first two rows as well:
+
+| | Racing | Rivers | Solar |
+|---|---|---|---|
+| The other bugs alone are enough | 57.1 and 42.2 | 70.3 and 92.7 | 47.6 and 66.7 |
+| The simulator's own flaws alone are enough | 45.1 and 59.6 | 25.2 and 6.4 | 64.5 and 43.2 |
+| Both reasons | 13.5 and 9.9 | 2.6 and 0.9 | 17.5 and 20.5 |
+| Neither | 11.3 and 8.1 | 7.1 and 1.8 | 5.4 and 10.6 |
+
+In the trial the other bugs are the more common reason in rivers. In racing and solar the two are about equally common, and
+which one leads depends on the data. With 12 sets the ranges are wide. All four shares are planned numbers for the main runs.
 
 ## Cost of the main runs
 

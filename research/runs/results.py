@@ -142,6 +142,13 @@ def numbers(t, sim, weight=None, full=True):
         put(f"looks worse, {n} fixed at once, re-tuned", rises(e[..., FROM_ANY[some]], e[..., TO_ANY[some]], floor))
     put("looks worse, re-tuned, 2 or more left", rises(before, after, floor)[..., LEFT > 1])
 
+    # why a fix looks worse: does it also do so on the clean control, and does it with no other bug in?
+    clean = average(t.clean, weight)
+    worse, others = rises(before, after, floor), rises(clean[..., FROM], clean[..., TO], floor)
+    own = rises(e[..., [1 << i for i in range(5)]], e[..., [0]], floor)[..., WHICH]
+    for reason, hits in (("the other bugs are enough", others), ("own flaws are enough", own), ("both reasons", others & own), ("neither reason", ~others & ~own)):
+        put(f"of those that look worse, re-tuned, {reason}", worse & hits, worse)
+
     # every unit's error as a multiple of its own bug-free tuned error, so that all 8 count the same
     own = t.tuned[:, :, [0]]
     level, same = 1e-4 * average(t.mean / own[..., 0], weight)[..., None], average(t.tuned[..., :32] / own, weight)
@@ -282,17 +289,20 @@ for sim in SIMS:
             show = (lambda v: f"{v:.2f}") if plain else pct
             say(f"  {k:62s} {show(P[k]):>6s}  [{show(low)}, {show(high)}]")
 
-        # which pairs of places hide each other: two bugs in, fixing one of them looks worse after re-tuning
-        e, floor = average(t.tuned, None), 1e-4 * average(t.mean, None)
+        # which pairs of places hide each other: two bugs in, fixing one of them looks worse after re-tuning. On the clean
+        # control the second bug is the only possible reason
+        e, clean, floor = average(t.tuned, None), average(t.clean, None), 1e-4 * average(t.mean, None)
         pairs = {}
         for s, bugs in enumerate(t.bugs):
             for i in range(5):
                 for j in range(5):
                     if i != j:
                         key = " ".join(sorted((bugs[i][:3], bugs[j][:3])))
-                        pairs.setdefault(key, []).append(bool(rises(e[s, 1 << i | 1 << j], e[s, 1 << i], floor[s])))
-        top = sorted(pairs.items(), key=lambda x: (-sum(x[1]), x[0]))[:8]
-        say("  pairs of places, how often fixing one of two bugs looks worse: " + ", ".join(f"{k} {sum(v)} of {len(v)}" for k, v in top))
+                        pairs.setdefault(key, []).append([bool(rises(x[s, 1 << i | 1 << j], x[s, 1 << i], floor[s])) for x in (clean, e)])
+        pairs = {k: (*np.sum(v, 0), len(v)) for k, v in pairs.items()}
+        top = sorted(pairs.items(), key=lambda x: (-x[1][0], x[0]))[:8]
+        say("  pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): "
+            + ", ".join(f"{k} {c} ({r}) of {n}" for k, (c, r, n) in top))
     for k in ("looks worse, straight away", "looks worse, re-tuned"):
         d, b = points[sim, "one"][k] - points[sim, "varied"][k], boots[sim, "one"][k] - boots[sim, "varied"][k]
         points[sim, "one"][f"one minus varied, {k}"], boots[sim, "one"][f"one minus varied, {k}"] = d, b

@@ -114,16 +114,16 @@ table("predictions", "llllll", " &" + HEAD.replace("Solar", "Solar & Outcome"), 
 body = []
 for sim in SIMS:
     names = places(sim)
-    found = [(worse / of, of, n, pair) for pair, (worse, of, n) in pairs(tables(RUN, sim)).items() if n >= fewest(RUN)]
-    for i, (share, of, n, (a, b)) in enumerate(sorted(found, key=lambda x: (-x[0], -x[1], x[3]))[:5]):
-        body.append(f"{sim if i == 0 else ''} & {names[a]} & {names[b]} & {100 * share:.0f} & {n} \\\\")
+    found = [(hide / of, worse / of, of, n, pair) for pair, (hide, worse, of, n) in pairs(tables(RUN, sim)).items() if hide and n >= fewest(RUN)]
+    for i, (hide, worse, of, n, (a, b)) in enumerate(sorted(found, key=lambda x: (-x[0], -x[2], x[4]))[:5]):
+        body.append(f"{sim if i == 0 else ''} & {names[a]} & {names[b]} & {100 * hide:.0f} & {100 * worse:.0f} & {n} \\\\")
     body.append("\\addlinespace")
-table("pairs", "lllrr", " & Bug in & and in & Looks worse, \\% & Sets \\\\", body[:-1])
+table("pairs", "lllrrr", " & & & \\multicolumn{2}{r}{Looks worse, \\%} & \\\\ \\cmidrule(lr){4-5} & Bug in & and in & synthetic & measured & Sets \\\\", body[:-1])
 
 # every number, for the appendix, in the words of the paper
 SAY = (
     ("re-tuned over straight away", "tuned again over same settings, ratio"), ("one bug left, ", "no other bug in, "), ("2 or more bugs left", "other bugs in"),
-    ("real minus", "measured minus"), ("minus noisy", "minus noisy synthetic"), ("minus clean", "minus synthetic"),
+    ("own flaws", "the simulator's own flaws"), ("real minus", "measured minus"), ("minus noisy", "minus noisy synthetic"), ("minus clean", "minus synthetic"),
     (", 2 or more left", ", other bugs in"), (", 1 left", ", no other bug in"), (", 2 left", ", 1 other bug in"),
     (", 3 left", ", 2 other bugs in"), (", 4 left", ", 3 other bugs in"), (", 5 left", ", 4 other bugs in"),
     ("straight away", "same settings"), ("re-tuned", "tuned again"), ("clean: ", "synthetic: "), ("noisy: ", "noisy synthetic: "),

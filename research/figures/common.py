@@ -30,9 +30,9 @@ def tables(run, sim):
     return {k: [v[s] for s in sorted(v)[: wanted(run)]] for k, v in out.items()}
 
 
-def errors(d):
-    """tuned error of the 32 versions over all 8 units, and the smallest rise that can be seen"""
-    e = np.array(d["tuned"], dtype=float)[:, :32]
+def errors(d, on="tuned"):
+    """tuned error of the 32 versions over all 8 units, on real data or on="clean", and the smallest rise that can be seen"""
+    e = np.array(d[on], dtype=float)[:, :32]
     return np.where(np.isfinite(e), e, np.inf).mean(0), 1e-4 * np.mean(d["mean"])
 
 
@@ -48,16 +48,19 @@ def places(sim):
 
 
 def pairs(data):
-    """two bugs in, one is fixed, tuned again: for each pair of places how often that looks worse, of how many, in how many sets"""
+    """Two bugs in, one is fixed, tuned again. For each pair of places: how often that looks worse on synthetic data, where the
+    second bug is the only possible reason, how often on measured data, of how many, in how many sets."""
     out = {}
     for kind in KINDS:
         for d in data[kind]:
-            e, floor = errors(d)
+            (clean, floor), (real, _) = errors(d, "clean"), errors(d)
             at = [b.split("-")[0] for b in d["bugs"].split()]
             for i in range(5):
                 for j in range(5):
                     if i != j:
-                        worse, of, sets = out.setdefault(tuple(sorted((at[i], at[j]))), [0, 0, set()])
-                        sets.add(d["set"])
-                        out[tuple(sorted((at[i], at[j])))] = [worse + (verdict(e[1 << i | 1 << j], e[1 << i], floor) > 0), of + 1, sets]
-    return {k: (worse, of, len(sets)) for k, (worse, of, sets) in out.items()}
+                        found = out.setdefault(tuple(sorted((at[i], at[j]))), [0, 0, 0, set()])
+                        for n, e in enumerate((clean, real)):
+                            found[n] += verdict(e[1 << i | 1 << j], e[1 << i], floor) > 0
+                        found[2] += 1
+                        found[3].add(d["set"])
+    return {k: (hide, worse, of, len(sets)) for k, (hide, worse, of, sets) in out.items()}

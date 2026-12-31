@@ -38,7 +38,7 @@ for sim in ("racing", "rivers", "solar"):
             level = 1e-4 * mean([m / o for m, o in zip(d["mean"], own)])
             steps = lambda a, b: b > a * 1.01 and b - a > level
             pairs = [(v, w) for v in range(32) for w in range(v) if (v | w) == v]
-            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2", "clean all", "more", "clean more", "even1", "even2")}
+            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2", "clean all", "more", "clean more", "even1", "even2", "other", "own", "both", "neither")}
             for v in range(32):
                 for i in range(5):
                     if v & 2**i:
@@ -50,6 +50,10 @@ for sim in ("racing", "rivers", "solar"):
                         hits["fix1"].append(down(tuned[v], first))
                         hits["fix2"].append(down(tuned[v], tuned[w]))
                         hits["clean all"].append(up(clean[v], clean[w]))
+                        if up(tuned[v], tuned[w]):
+                            reasons = up(clean[v], clean[w]), up(tuned[2**i], tuned[0])
+                            for n, yes in zip(("other", "own", "both", "neither"), (*reasons, all(reasons), not any(reasons))):
+                                hits[n].append(yes)
                         hits["even1"].append(steps(even("tuned", v), even("straight", pairs.index((v, w)))))
                         hits["even2"].append(steps(even("tuned", v), even("tuned", w)))
                         if w != 0:
@@ -62,6 +66,8 @@ for sim in ("racing", "rivers", "solar"):
                 for o in (0, 1):
                     hits["wrong1"].append(down(tuned[v], data("wrong", 32 * o + v)))
                     hits["wrong2"].append(down(tuned[v], tuned[32 * (o + 1) + v]))
+            for n, words in (("other", "the other bugs are enough"), ("own", "own flaws are enough"), ("both", "both reasons"), ("neither", "neither reason")):
+                got.setdefault(f"of those that look worse, re-tuned, {words}", []).extend(hits.pop(n))
             h = {n: mean(x) for n, x in hits.items()}
             add("looks worse, straight away", h["straight"])
             add("looks worse, re-tuned", h["re"])

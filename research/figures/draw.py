@@ -231,7 +231,7 @@ def loop():
 
 
 def pairs():
-    """two bugs in, one is fixed: how often that looks worse when tuned again, for every pair of places"""
+    """two bugs in, one is fixed: how often that looks worse on synthetic data when tuned again, for every pair of places"""
     cell, gap, top = 0.128, 0.36, 0.5  # inches
     names = {sim: list(places(sim).items()) for sim in SIMS}
     height = top + sum(cell * len(n) for n in names.values()) + gap * (len(SIMS) - 1) + 0.05
@@ -246,13 +246,13 @@ def pairs():
         ax.axis("off")
         for a, (code, name) in enumerate(names[sim]):
             for b in range(a):
-                worse, of, sets = found.get((names[sim][b][0], code), (0, 0, 0))
-                ax.add_patch(plt.Rectangle((b - 0.45, a - 0.45), 0.9, 0.9, lw=0, color=shade(worse / of / 0.75) if sets >= fewest(RUN) else S["none"]))
+                hide, _, of, sets = found.get((names[sim][b][0], code), (0, 0, 0, 0))
+                ax.add_patch(plt.Rectangle((b - 0.45, a - 0.45), 0.9, 0.9, lw=0, color=shade(hide / of / 0.75) if sets >= fewest(RUN) else S["none"]))
             ax.text(a - 0.4, a, name, fontsize=6.5, va="center")
         ax.text(-0.45, -1.25, sim, fontsize=8, fontweight="semibold", va="center")
         y -= gap
     at = lambda inches: 1 - inches / height
-    fig.text(0.02, at(0.09), "Two bugs in, one of them fixed: how often that looks worse, tuned again", fontsize=8, fontweight="semibold", va="center")
+    fig.text(0.02, at(0.09), "Two bugs in, one of them fixed: how often that looks worse on synthetic data, tuned again", fontsize=8, fontweight="semibold", va="center")
     bar = fig.add_axes([0.62, at(1.05), 0.2, 0.08 / height])
     bar.imshow(np.linspace(0, 1, 256)[None], aspect="auto", cmap=shade, extent=(0, 75, 0, 1))
     bar.set_yticks([])
