@@ -76,9 +76,9 @@ def falls(a, b, floor, cut=0.01):
         return (b < a * (1 - cut)) & (a - b > floor)
 
 
-def loop(e, floor):
+def loop(e, floor, block=0.001):
     """The keep-if-better loop, worked out over all orders: the next fix kept is any of those that help, with equal chances.
-    Returns the chance to end in each of the 32 versions and whether a blocked fix is left there."""
+    Returns the chance to end in each of the 32 versions and whether a blocked fix is left there, one that raises the error by more than block."""
     here, end, blocked = np.zeros(e.shape), np.zeros(e.shape), np.zeros(e.shape, bool)
     here[..., 31] = 1
     for v in sorted(range(32), key=lambda v: -v.bit_count()):
@@ -90,7 +90,7 @@ def loop(e, floor):
         good = falls(now, then, floor, 0.001)
         n = good.sum(-1)
         end[..., v] = np.where(n == 0, here[..., v], 0)
-        blocked[..., v] = rises(now, then, floor, 0.001).any(-1)
+        blocked[..., v] = rises(now, then, floor, block).any(-1)
         for j, w in enumerate(to):
             here[..., w] += np.where(good[..., j], here[..., v] / np.maximum(n, 1), 0)
     return end, blocked
@@ -161,6 +161,7 @@ def numbers(t, sim, weight=None, full=True):
     end, blocked = loop(e, floor)
     size = np.array([v.bit_count() for v in range(32)])
     out["loop ends with a blocked fix"] = ((end * blocked).sum(-1), ones)
+    out["loop ends with a fix that looks worse"] = ((end * loop(e, floor, 0.01)[1]).sum(-1), ones)
     out["loop, bugs left"] = ((end * size).sum(-1), ones)
     aside = {"unseen data": slice(None)} if sim != "racing" else {"unseen data": slice(2, 4), "other laps": slice(0, 2)}
     for name, which in aside.items():

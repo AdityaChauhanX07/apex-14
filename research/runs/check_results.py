@@ -93,6 +93,7 @@ for sim in ("racing", "rivers", "solar"):
                         break
                     v = keep
                 add("loop ends with a blocked fix", any(up(tuned[v], tuned[w], 0.001) for w in offers))
+                add("loop ends with a fix that looks worse", any(up(tuned[v], tuned[w]) for w in offers))
                 add("loop, bugs left", bin(v).count("1"))
                 add("loop ends over 5% worse, unseen data", unseen[v] > 1.05 * unseen[0])
         of = "of those that look worse, re-tuned, "

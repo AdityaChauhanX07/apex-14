@@ -259,6 +259,7 @@ def results(run, folder):
     if run == "main":  # what the text says in words
         assert min(v[1] for v in by_kind) > 0.05 and min(of("of those that look worse, re-tuned, the other bugs minus own flaws")) > 0
         assert min(of("looks worse, straight away")) > 0.5
+        assert min(table[s, "one", "loop ends with a fix that looks worse"][1] for s in SIMS) > 0.25
     # the four mistakes weighted as often as they are among the real bugs, both rounds together
     real = Counter(r[c] for r in rows("real_bugs/answers.csv") for c in ("round 1", "round 2"))
     weighted = [sum(real[t] * table[s, k, f"looks worse, re-tuned, {t}"][0] for t in kinds) / sum(real[t] for t in kinds) for s, k in six]
@@ -272,6 +273,9 @@ def results(run, folder):
     again = {change: v for (change, judged), v in robust.items() if judged == "re-tuned"}
     for cut in ("0.1", "5"):
         found[f"cutoff {cut}"] = to([v[0] for v in again[f"cutoff {cut}%"].values()])
+    if len(again.get("three tuned settings", ())) == 2:  # racing with nothing, three and all five settings tuned
+        found["racing/never tuned"], found["racing/five"] = (to([table["racing", k, f"looks worse, {w}"][0] for k in KINDS]) for w in ("never tuned", "re-tuned"))
+        found["racing/three"] = to([v[0] for v in again["three tuned settings"].values()])
     found["left out"] = to([v[0] for change, some in again.items() if change.startswith("without ") for v in some.values()])
     if all(len(again.get(change, ())) == n for change, n in RERUNS.values()):
         found["reruns"] = "yes"

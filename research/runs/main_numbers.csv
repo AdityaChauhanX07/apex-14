@@ -50,6 +50,7 @@ racing,one,"looks worse, straight away, all units count the same",0.529937,0.476
 racing,one,"looks worse, re-tuned, all units count the same",0.13775,0.115593,0.160201,200
 racing,one,"looks worse, never tuned",0.236,0.205924,0.268716,200
 racing,one,loop ends with a blocked fix,0.565972,0.449118,0.684524,200
+racing,one,loop ends with a fix that looks worse,0.46809,0.364615,0.574565,200
 racing,one,"loop, bugs left",2.37769,2.08395,2.68932,200
 racing,one,"looks worse, re-tuned, unseen data",0.144187,0.115131,0.175672,200
 racing,one,"loop ends over 5% worse, unseen data",0.04,0.00079328,0.0988708,200
@@ -149,6 +150,7 @@ racing,varied,"looks worse, straight away, all units count the same",0.550063,0.
 racing,varied,"looks worse, re-tuned, all units count the same",0.126438,0.114106,0.147593,200
 racing,varied,"looks worse, never tuned",0.233437,0.212446,0.253505,200
 racing,varied,loop ends with a blocked fix,0.501111,0.437313,0.625585,200
+racing,varied,loop ends with a fix that looks worse,0.429306,0.354814,0.51816,200
 racing,varied,"loop, bugs left",2.32077,2.11461,2.62807,200
 racing,varied,"looks worse, re-tuned, unseen data",0.147563,0.128724,0.177241,200
 racing,varied,"loop ends over 5% worse, unseen data",0.0233333,0.0130612,0.0776942,200
@@ -250,6 +252,7 @@ rivers,one,"looks worse, straight away, all units count the same",0.637938,0.615
 rivers,one,"looks worse, re-tuned, all units count the same",0.175812,0.160623,0.190937,200
 rivers,one,"looks worse, never tuned",0.201812,0.183937,0.219502,200
 rivers,one,loop ends with a blocked fix,0.715382,0.661075,0.767606,200
+rivers,one,loop ends with a fix that looks worse,0.46533,0.401839,0.52705,200
 rivers,one,"loop, bugs left",1.62019,1.46863,1.77528,200
 rivers,one,"looks worse, re-tuned, unseen data",0.20175,0.185188,0.218,200
 rivers,one,"loop ends over 5% worse, unseen data",0.153854,0.107846,0.201599,200
@@ -347,6 +350,7 @@ rivers,varied,"looks worse, straight away, all units count the same",0.680687,0.
 rivers,varied,"looks worse, re-tuned, all units count the same",0.152312,0.138375,0.1665,200
 rivers,varied,"looks worse, never tuned",0.168312,0.151686,0.18525,200
 rivers,varied,loop ends with a blocked fix,0.625462,0.565774,0.682603,200
+rivers,varied,loop ends with a fix that looks worse,0.38315,0.320309,0.445313,200
 rivers,varied,"loop, bugs left",1.38837,1.229,1.55306,200
 rivers,varied,"looks worse, re-tuned, unseen data",0.155375,0.142313,0.1685,200
 rivers,varied,"loop ends over 5% worse, unseen data",0.147384,0.103101,0.192431,200
@@ -444,6 +448,7 @@ solar,one,"looks worse, straight away, all units count the same",0.649625,0.6016
 solar,one,"looks worse, re-tuned, all units count the same",0.164312,0.130594,0.201023,200
 solar,one,"looks worse, never tuned",0.270375,0.242942,0.29798,200
 solar,one,loop ends with a blocked fix,0.643194,0.504182,0.768479,200
+solar,one,loop ends with a fix that looks worse,0.412361,0.280439,0.548772,200
 solar,one,"loop, bugs left",2.49667,2.18518,2.80536,200
 solar,one,"looks worse, re-tuned, unseen data",0.160437,0.125151,0.198739,200
 solar,one,"loop ends over 5% worse, unseen data",0.0719444,0.0257156,0.135769,200
@@ -541,6 +546,7 @@ solar,varied,"looks worse, straight away, all units count the same",0.710437,0.6
 solar,varied,"looks worse, re-tuned, all units count the same",0.152563,0.137,0.168688,200
 solar,varied,"looks worse, never tuned",0.246125,0.229373,0.262937,200
 solar,varied,loop ends with a blocked fix,0.687546,0.626134,0.746553,200
+solar,varied,loop ends with a fix that looks worse,0.416701,0.351042,0.484133,200
 solar,varied,"loop, bugs left",2.21812,2.06635,2.36985,200
 solar,varied,"looks worse, re-tuned, unseen data",0.146625,0.13,0.163562,200
 solar,varied,"loop ends over 5% worse, unseen data",0.0775,0.0425,0.115,200

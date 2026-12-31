@@ -11,8 +11,9 @@ to five. A set counts only if the simulator still passes as a working one, so ou
 are visibly broken. They describe the bug sets that do the least damage, most of all in rivers, where most sets drawn do
 not count.
 
-\paragraph{The simulators.} We used three small simulators with four or five settings. Large ones can have hundreds, and we cannot say
-whether the share is then higher or lower. Our own racing simulator was checked only against the code it
+\paragraph{The simulators.} We used three small simulators with four or five settings. Large ones can have hundreds\ifcsname n@racing/three\endcsname. In racing the share
+fell from \n{racing/never tuned}\% without any tuning to \n{racing/three}\% with three tuned settings and \n{racing/five}\% with all five, but that says little
+about hundreds.\else, and we cannot say whether the share is then higher or lower.\fi{} Our own racing simulator was checked only against the code it
 came from, the other two against independent libraries.
 
 \paragraph{The measurements and the judging.} Measured data have errors of their own, and part of the misfit we call the simulator's own

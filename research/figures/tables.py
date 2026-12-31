@@ -178,7 +178,7 @@ for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
     for n in names:
         plain = n in ("loop, bugs left", "re-tuned over straight away")
         cells = [cell(s, kind, n, 1 if plain else 100, 2 if plain else 1) if (s, kind, n) in numbers else "--" for s in SIMS]
-        late = LATER if n.startswith("wrong change looks worse") or n.endswith("minus own flaws") else ""
+        late = LATER if n == "loop ends with a fix that looks worse" or n.startswith("wrong change looks worse") or n.endswith("minus own flaws") else ""
         text.append(f"{words(n)}{late} & " + " & ".join(cells) + " \\\\")
     (OUT / f"all_numbers_{kind}.tex").write_text("\n".join(text + ["\\end{longtable}"]) + "\n")
 print("tables written to", OUT)
