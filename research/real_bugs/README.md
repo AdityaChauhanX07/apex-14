@@ -15,13 +15,14 @@ Each side's answers were fixed by a fingerprint before the other side's were ope
 | Share of the four types where the mistake is named | 31 and 37% | 21 and 22% | 23 and 26% |
 | Share of the four types among all that count | 20 and 25% | 18 and 19% | 21 and 23% |
 
-Two numbers are the two rounds. So the planted types cover a fifth to a third of the real bugs that made a number wrong. Most of
+Two numbers are the two rounds. So the planted types cover 18 to 37% of the real bugs that made a number wrong, depending on the library and on what
+is counted. Most of
 the others are of another kind, such as a wrong variable, a wrong condition or a value that was never set. What the
 paper finds is about the four types and need not hold for the rest.
 
 **How often the readers agree.** The two rounds agree on 323 of 344 entries about whether an entry counts (94%, kappa 0.87), and
 on the kind for 109 of the 114 that both count (96%, kappa 0.93). The author agrees with each round on 42 of 50 about whether an
 entry counts (84%, kappa 0.59). Both count only 9 of the 50, and name the same kind for 8 of them (89%, kappa 0.62). The author
-counts fewer: 10 of the 50, against 16 and 16.
+counts fewer: 10 of the 50, against 16 in each round.
 
 All of it is in [report.txt](report.txt), made by [rounds.py](rounds.py).
