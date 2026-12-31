@@ -71,7 +71,7 @@ def facts():
     text = (ROOT / "real_bugs/report.txt").read_text()
     parts = dict(re.findall(r"== (\w+), (\d+) entries", text))
     found["real entries"] = sum(map(int, parts.values()))
-    named, counted = [], []
+    named, counted, of = [], [], {}
     for block in text.split("\n== ")[1:]:
         name = block.split(",")[0].lower()
         m = re.findall(r"four types: (\d+) of (\d+) that name the mistake \((\d+)%\), of (\d+) that count \((\d+)%\)", block)
@@ -82,7 +82,10 @@ def facts():
                 found[f"real {name} {key}"] = a if a == b else f"{a} and {b}"
             named += [int(x[2]) for x in m]
             counted += [int(x[4]) for x in m]
+            of |= {int(x[i]): f"{x[0]} of {x[n]} in {block.split(',')[0]}" for x in m for n, i in ((1, 2), (3, 4))}
     found["real low"], found["real high"] = min(named + counted), max(named + counted)
+    found["real low, of"], found["real high, of"] = of[found["real low"]], of[found["real high"]]
+    assert found["real low"] in counted and found["real high"] in named, "the slides say which of the two each one is"
     whole = text.split("how often they agree")[1]
     for key, line in (("rounds", "both rounds, counts or not"), ("rounds kind", "both rounds, kind of mistake where both count it"),
                       ("author", "author and round 1, counts or not"), ("author kind", "author and round 1, kind of mistake where both count it"),
@@ -284,7 +287,8 @@ def results(run, folder):
         for key, (change, n) in RERUNS.items():
             some = [v[0] for v in again[change].values()]
             found[f"rerun {key}"] = to(some) if n == 6 else " and ".join(show(v) for v in some)
-        found["rerun long, most"] = show(max(abs(v[0]) for v in again["search ten times as long, minus the main results"].values()), 100, 1)
+        most = max(abs(v[0]) for v in again["search ten times as long, minus the main results"].values())
+        found["rerun long, change"], found["rerun long, short"] = ("gives the same shares", "same shares") if most < 1e-6 else (f"changes them by at most {show(most, 100, 1)} points", f"at most {show(most, 100, 1)} points apart")
     # everything but the 20 sets of the long search, whose ranges are wide because there are so few
     whole = [(v[1], change, *case) for change, some in again.items() if "minus" not in change and "ten times" not in change for case, v in some.items()]
     found["lowest limit of all attempts"] = show(min(whole)[0], 100, 1)
