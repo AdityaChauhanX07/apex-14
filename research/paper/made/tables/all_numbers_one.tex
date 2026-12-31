@@ -1,7 +1,8 @@
 % written by tables.py from the main run
 \setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright}p{0.39\textwidth}lll@{}}
-\caption{\captaballone} \\
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{\extracolsep{\fill}}>{\raggedright}p{0.483\textwidth}lll@{}}
+\caption{\captaballone}\label{tab:one} \\
 \toprule
 \emph{Data from one place} & Racing & Rivers & Solar \\
 \midrule
@@ -68,8 +69,8 @@ Looks worse, tuned again, other laps & 14.2 {\scriptsize [11.4, 17.4]} & -- & --
 Loop ends over 5\% worse, other laps & 3.5 {\scriptsize [0.0, 9.0]} & -- & -- \\
 Wrong change looks better, same settings & 1.0 {\scriptsize [0.4, 1.8]} & 1.4 {\scriptsize [0.9, 2.0]} & 3.8 {\scriptsize [1.6, 7.1]} \\
 Wrong change looks better, tuned again & 9.7 {\scriptsize [6.9, 12.7]} & 9.3 {\scriptsize [7.6, 11.2]} & 11.2 {\scriptsize [7.6, 15.7]} \\
-Wrong change looks worse, same settings & 71.8 {\scriptsize [65.9, 77.6]} & 81.7 {\scriptsize [78.5, 84.8]} & 72.7 {\scriptsize [66.2, 79.1]} \\
-Wrong change looks worse, tuned again & 50.9 {\scriptsize [45.0, 57.2]} & 67.0 {\scriptsize [63.4, 70.6]} & 48.1 {\scriptsize [40.2, 55.7]} \\
+Wrong change looks worse, same settings$^{\dagger}$ & 71.8 {\scriptsize [65.9, 77.6]} & 81.7 {\scriptsize [78.5, 84.8]} & 72.7 {\scriptsize [66.2, 79.1]} \\
+Wrong change looks worse, tuned again$^{\dagger}$ & 50.9 {\scriptsize [45.0, 57.2]} & 67.0 {\scriptsize [63.4, 70.6]} & 48.1 {\scriptsize [40.2, 55.7]} \\
 Synthetic: looks worse, same settings & 61.8 {\scriptsize [56.9, 66.5]} & 71.5 {\scriptsize [69.5, 73.4]} & 69.3 {\scriptsize [65.7, 72.8]} \\
 Synthetic: looks worse, same settings, other bugs in & 60.6 {\scriptsize [55.6, 65.5]} & 70.7 {\scriptsize [68.7, 72.7]} & 68.9 {\scriptsize [65.3, 72.5]} \\
 Synthetic: looks worse, same settings, no other bug in & 79.1 {\scriptsize [74.7, 83.3]} & 83.1 {\scriptsize [80.6, 85.4]} & 75.4 {\scriptsize [71.3, 79.4]} \\
@@ -108,4 +109,5 @@ All fixes, measured minus synthetic & $-$0.9 {\scriptsize [$-$2.8, 0.9]} & $-$0.
 No other bug in, measured minus synthetic & 10.7 {\scriptsize [6.7, 15.8]} & 9.4 {\scriptsize [7.6, 11.2]} & 9.7 {\scriptsize [5.7, 13.9]} \\
 Other bugs in, measured minus synthetic & $-$1.7 {\scriptsize [$-$3.6, 0.1]} & $-$1.5 {\scriptsize [$-$2.8, $-$0.3]} & 1.0 {\scriptsize [$-$1.5, 3.6]} \\
 Rise in fixes minus rise in wrong changes & 20.0 {\scriptsize [15.1, 24.4]} & 32.1 {\scriptsize [29.8, 34.4]} & 20.1 {\scriptsize [15.9, 24.3]} \\
+Of those that look worse, tuned again, the other bugs minus the simulator's own flaws$^{\dagger}$ & 23.9 {\scriptsize [$-$0.5, 44.8]} & 42.7 {\scriptsize [33.4, 52.0]} & 23.1 {\scriptsize [1.0, 47.9]} \\
 \end{longtable}

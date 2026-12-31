@@ -1,39 +1,43 @@
 % captions of the figures and tables, used by the paper
-\newcommand{\capopening}{One correct fix that looks wrong. A river simulator has two bugs and is tuned to measured flow (grey).
-Fixing one of them makes the error larger with the same settings (blue). Tuned again (orange), it is smaller but still larger
-than with both bugs. Fixing both gives the best match of all. The errors shown are means over 8 years, each tuned by itself,
-and the curves show only one of these years, whose own errors are 0.12, 0.22, 0.20 and 0.11. The error is the root mean square difference of the
-square root of daily flow. This river was picked because it shows the problem clearly. How often it happens is what we count.}
-\newcommand{\capmethod}{What happens to each set of bugs. Blue and orange mean the same in all figures: one bug fixed with the
-same settings, and one bug fixed and tuned again.}
+\newcommand{\capopening}{One correct fix that looks wrong. A river simulator has two bugs, the tilt of the Earth counted twice and a missing
+part of the sunlight equation, and is tuned to measured flow (grey). Fixing the tilt makes the error larger with the same settings (blue), and still
+larger when tuned again (orange). Fixing both gives the best match. The errors are root mean square differences
+of the square root of daily flow, averaged over 8 years, one of which is drawn. This case is from the trial run, not
+from the 200 counted sets, and was picked because it shows the problem clearly. How often it happens is what we count.}
+\newcommand{\capmethod}{What happens to each set of bugs. In all figures, blue means that one bug is fixed with the same settings, and orange that
+one bug is fixed and the simulator is tuned again.}
 \newcommand{\capmainresult}{How often a correct fix looks worse, which means that the error rises by more than 1\%, with 95\%
 ranges. Each simulator has 200 bug sets. Blue: same settings. Orange: tuned again. Grey: the same count on synthetic data, where
 the planted bugs are the only flaws.}
 \newcommand{\capbybugsleft}{How often a correct fix looks worse when tuned again, by the number of other bugs still in the
-simulator, with 95\% ranges. On synthetic data without any other bug the share is 0 by construction.}
-\newcommand{\capwhy}{Why correct fixes look worse. Each bar holds all fixes that look worse on measured data when tuned again. The other
-bugs are enough if the same fix also looks worse on synthetic data, where they are the only flaws. The simulator's own flaws are
-enough if fixing the bug also looks worse on measured data when no other bug is in. The shares with their 95\% ranges are in
-the appendix.}
+simulator, with 95\% ranges. On synthetic data with no other bug, it has to be 0.}
+\newcommand{\capwhy}{Why correct fixes look worse. Each bar holds all fixes that look worse on measured data when tuned again, and shows which
+reasons are enough for that. The text counts ``both reasons'' to each of the two. ``Neither alone'' means that it takes both together. Rounded parts
+can add up to 99 or 101. Table~\ref{tab:one} and Table~\ref{tab:varied} have the 95\% ranges.}
 \newcommand{\caploop}{Fixing bugs one at a time, tuning again after each fix and keeping it only if the match improves. Left:
-how many of the 5 bugs are left when no fix is kept any more, as a share of all orders of fixing. Right: how often the loop
+how many of the 5 bugs are left when no fix is kept any more, over all orders of fixing and all 200 sets. Right: how often the loop
 stops while at least one correct fix makes the match look worse, with 95\% ranges.}
 \newcommand{\caponeset}{All 32 versions of one bug set in racing, each tuned to varied data, and the 80 correct single fixes
-between them. Orange fixes make the match look worse. Of the 200 sets, this is the one whose share of such fixes is closest to the average.}
-\newcommand{\cappairs}{Which places in the equations hide each other. Each square stands for two places, one named at the end of
+between them. Orange fixes make the match look worse. Of the 200 sets, this is the first of \n{one set ties} whose share of such fixes is closest to
+the average (\n{one set worse} of 80).}
+\newcommand{\cappairs}{Which equations hide each other. Each square stands for two equations, one named at the end of
 its row and one at the top of its column. Both had a bug, one of the two was fixed and the simulator was tuned again. The
 colour shows how often that made the match to synthetic data look worse, for one place and varied data together. There the
 bug that is still in is the only possible reason. On measured data the simulator's own flaws can be one too.}
 \newcommand{\captabsetup}{The three simulators and their data. Two numbers in the last row: data from one place, varied data.}
-\newcommand{\captabmain}{Main results in percent, with 95\% ranges in brackets. If no bug set shows an effect, the upper limit
-is the exact 95\% limit for the number of sets.}
+\newcommand{\captabmain}{Main results in percent, with 95\% ranges in brackets. Rows with $\dagger$ were added after the main results were opened. For varied data, wrong
+changes are in Table~\ref{tab:varied}.}
 \newcommand{\captabpredictions}{The seven predictions, written down before the main runs, and what came out, with 95\% ranges.
 Shares are in percent. P2 is a ratio. P3, P5 and P7 are differences in percentage points: one place minus varied data, measured minus
-synthetic data, and the rise in fixes that look better minus the rise in wrong changes that look better. A prediction holds if it holds in every column.}
-\newcommand{\captabpairs}{The five pairs of places that hide each other most in each simulator, among pairs drawn in at least 5
+synthetic data with noise, and the rise in fixes that look better minus the rise in wrong changes that look better. A prediction holds if it holds in
+every column.}
+\newcommand{\captabpairs}{The five pairs of equations that hide each other most in each simulator, among pairs drawn in at least 5
 of the 200 bug sets. ``Looks worse'' is the share of fixes of one of the two bugs, tuned again. The pairs are picked on synthetic
 data, where the bug that is still in is the only possible reason. The share on measured data is given for comparison.}
+\newcommand{\captabattempts}{The share of correct fixes that look worse when tuned again, in percent, under other choices, with 95\% ranges in
+brackets. Where one thing after the other is left out, the lowest and the highest share are given. A dash means that a rerun belongs to one simulator
+only.}
 \newcommand{\captaballone}{All numbers for data from one place, in percent, with 95\% ranges in brackets. The ratio and the number of bugs
-left are not in percent. Differences are in percentage points.}
-\newcommand{\captaballvaried}{All numbers for varied data, in percent, with 95\% ranges in brackets. The ratio and the number of bugs
-left are not in percent. Differences are in percentage points.}
+left are not in percent. Differences are in percentage points. If no bug set shows an effect, the upper limit is the exact 95\% limit for the
+number of sets. Rows with $\dagger$ were added after the main results were opened.}
+\newcommand{\captaballvaried}{All numbers for varied data, in percent, with 95\% ranges in brackets. Notes as in Table~\ref{tab:one}.}

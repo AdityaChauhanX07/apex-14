@@ -33,10 +33,10 @@ UNIT = {"racing": "one car's lap", "rivers": "one river year", "solar": "one sys
 HEAD = " & Racing & Rivers & Solar \\\\"
 
 
-def table(name, columns, head, body):
+def table(name, columns, head, body, gap=""):
     text = [f"% written by tables.py from the {RUN} run"] + ["% trial run, not a result"] * (RUN == "trial")
     first, rest = columns[0], columns[1:]
-    text += [f"\\begin{{tabular*}}{{\\linewidth}}{{@{{}}{first}@{{\\extracolsep{{\\fill}}}}{rest}@{{}}}}", "\\toprule", head, "\\midrule", *body, "\\bottomrule", "\\end{tabular*}"]
+    text += [f"\\begin{{tabular*}}{{\\linewidth}}{{@{{}}{first}{gap}@{{\\extracolsep{{\\fill}}}}{rest}@{{}}}}", "\\toprule", head, "\\midrule", *body, "\\bottomrule", "\\end{tabular*}"]
     (OUT / f"{name}.tex").write_text("\n".join(text) + "\n")
 
 
@@ -64,11 +64,12 @@ table("setup", "llll", HEAD, [
     line("Compared with data", lambda s: SETUP[s][1]),
     line("Tuned settings", lambda s: SETUP[s][2]),
     line("One of the 8 units", lambda s: UNIT[s]),
-    line("Possible bugs (equation places)", lambda s: f"{len(bugs[s])} ({len({b['place'] for b in bugs[s]})})"),
+    line("Possible bugs (equations)", lambda s: f"{len(bugs[s])} ({len({b['place'] for b in bugs[s]})})"),
     line("Bug sets drawn, counted", lambda s: f"{sets[s][0]}, {SETS}"),
-    line("Variance explained with five bugs", lambda s: "{:.0f}\\%, {:.0f}\\%".format(*(100 * v for v in sets[s][1]))),
+    line("Explained with five bugs in", lambda s: "{:.0f}\\%, {:.0f}\\%".format(*(100 * v for v in sets[s][1]))),
 ])
 
+LATER = "$^{\\dagger}$"  # added after the main results were opened
 WHAT = (
     ("Looks worse, same settings", "looks worse, straight away"),
     ("Looks worse, tuned again", "looks worse, re-tuned"),
@@ -78,13 +79,14 @@ WHAT = (
     ("Loop ends over 5\\% worse, unseen data", "loop ends over 5% worse, unseen data"),
     ("Wrong change looks better, same settings", "wrong change looks better, straight away"),
     ("Wrong change looks better, tuned again", "wrong change looks better, re-tuned"),
-    ("Wrong change looks worse, same settings", "wrong change looks worse, straight away"),
-    ("Wrong change looks worse, tuned again", "wrong change looks worse, re-tuned"),
+    ("Wrong change looks worse, same settings" + LATER, "wrong change looks worse, straight away"),
+    ("Wrong change looks worse, tuned again" + LATER, "wrong change looks worse, re-tuned"),
 )
 body = []
 for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
     body += ["\\addlinespace"] * bool(body) + [f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\"]
-    body += [line(label, lambda s: cell(s, kind, name)) for label, name in WHAT]
+    # the rows on wrong changes with varied data are in the appendix only, they say the same
+    body += [line(label, lambda s: cell(s, kind, name)) for label, name in WHAT if kind == "one" or "rong change" not in label]
 table("main_numbers", "llll", "Share, \\%" + HEAD, body)
 
 # the predictions: what each means, its number, its scale
@@ -106,14 +108,14 @@ for l in (HERE.parent / f"runs/{RUN}_results.txt").read_text().splitlines():
 body = []
 for p, (words, name, scale) in MEANS.items():
     whole, parts = said[p]
-    body += ["\\addlinespace"] * bool(body) + [f"{p} & \\multicolumn{{4}}{{l}}{{{words}}} & {whole} \\\\"]
+    body += ["\\addlinespace"] * bool(body) + [f"{p} & \\multicolumn{{4}}{{@{{}}l}}{{{words}}} & {whole} \\\\"]
     if "racing varied" in parts:
         where = [("one", "one place", " one"), ("varied", "varied", " varied")]
     else:
         where = [("both", "one minus varied", "")] if p == "P3" else [("one", "one place", "")]
     for kind, label, key in where:
         body.append(f" & {label} & " + " & ".join(cell(s, kind, name, scale, 2 if scale == 1 else 1) + MARK[parts[s + key]] for s in SIMS) + " & \\\\")
-table("predictions", "llllll", " &" + HEAD.replace("Solar", "Solar & Outcome"), body)
+table("predictions", "lllll", " &" + HEAD.replace("Solar", "Solar & Outcome"), body, "@{\\hspace{1em}}l")
 
 # the pairs of places that hide each other most, by the rule in the log of ../03-design.md
 body = []
@@ -121,9 +123,35 @@ for sim in SIMS:
     names = places(sim)
     found = [(hide / of, worse / of, of, n, pair) for pair, (hide, worse, of, n) in pairs(tables(RUN, sim)).items() if hide and n >= fewest(RUN)]
     for i, (hide, worse, of, n, (a, b)) in enumerate(sorted(found, key=lambda x: (-x[0], -x[2], x[4]))[:5]):
-        body.append(f"{sim if i == 0 else ''} & {names[a]} & {names[b]} & {100 * hide:.0f} & {100 * worse:.0f} & {n} \\\\")
+        body.append(f"{sim.capitalize() if i == 0 else ''} & {names[a]} & {names[b]} & {100 * hide:.0f} & {100 * worse:.0f} & {n} \\\\")
     body.append("\\addlinespace")
-table("pairs", "lllrrr", " & & & \\multicolumn{2}{r}{Looks worse, \\%} & \\\\ \\cmidrule(lr){4-5} & Bug in & and in & synthetic & measured & Sets \\\\", body[:-1])
+table("pairs", "lllrrr", " & & & \\multicolumn{2}{r}{Looks worse, \\%} & \\\\ \\cmidrule(lr){4-5} Simulator & Bug in & and in & synthetic & measured & Sets \\\\", body[:-1])
+
+# the attempts to break the result: the share that looks worse when tuned again, under other choices
+robust = {}
+for r in csv.DictReader(open(HERE.parent / f"runs/{RUN}_robust.csv")):
+    if r["judged"] == "re-tuned":
+        robust.setdefault((r["simulator"], r["data"]), {})[r["change"]] = [100 * float(r[c]) for c in ("value", "low", "high")]
+one = lambda v: f"{v:.1f}".replace("-", "$-$")
+def changed(sim, kind, name):
+    v = robust[sim, kind].get(name)
+    return f"{one(v[0])} {{\\scriptsize [{one(v[1])}, {one(v[2])}]}}" if v else "--"
+def turns(sim, kind, bug):
+    """the smallest and the largest share with one bug, or one circuit or region, left out"""
+    some = [v[0] for name, v in robust[sim, kind].items() if name.startswith("without ") and ("-" in name.split(" ", 1)[1] and name[8] in "RWP" and name[9:11].isdigit()) == bug
+            and (bug or name.startswith(("without circuit", "without region")))]
+    return f"{one(min(some))} to {one(max(some))}"
+OTHER = [("As in the main results (cutoff 1\\%)", "as in the main results")] + [(f"Cutoff {c}\\%", f"cutoff {c}%") for c in ("0.1", "0.5", "2", "5")]
+OTHER += [("Without wrong signs", "without wrong sign"), ("Without missing terms", "without missing term"), ("Without wrong numbers", "without wrong number"), ("Without unit mix-ups", "without unit mix-up")]
+AGAIN = [("Mean absolute error", "mean absolute error"), ("Plain flow", "plain flow"), ("Three tuned settings", "three tuned settings"),
+         ("Search ten times as long, 20 sets", "search ten times as long"), ("\\quad minus the usual search, same sets", "search ten times as long, minus the main results")]
+body = []
+for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
+    body += ["\\addlinespace"] * bool(body) + [f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\"]
+    body += [line(label, lambda s: changed(s, kind, name)) for label, name in OTHER]
+    body += [line("One circuit or region left out", lambda s: turns(s, kind, False)), line("One bug left out", lambda s: turns(s, kind, True))]
+    body += [line(label, lambda s: changed(s, kind, name)) for label, name in AGAIN if any(name in robust[s, kind] for s in SIMS)]
+table("attempts", "llll", "Looks worse, tuned again, \\%" + HEAD, body)
 
 # every number, for the appendix, in the words of the paper
 SAY = (
@@ -145,11 +173,12 @@ def words(name):
 names = [P7 if n == BACK else n for n in dict.fromkeys(r["number"] for r in rows if r["data"] != "both") if "1 fixed at once" not in n]
 for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
     top = ["\\toprule", f"\\emph{{{title}}}" + HEAD, "\\midrule"]
-    text = [f"% written by tables.py from the {RUN} run", "\\setlength{\\LTcapwidth}{\\linewidth}", "\\begin{longtable}{@{}>{\\raggedright}p{0.39\\textwidth}lll@{}}",
-            f"\\caption{{\\captaball{kind}}} \\\\", *top, "\\endfirsthead", *top, "\\endhead", "\\bottomrule", "\\endfoot"]
+    text = [f"% written by tables.py from the {RUN} run", "\\setlength{\\LTcapwidth}{\\linewidth}", "\\setlength{\\LTleft}{0pt}\\setlength{\\LTright}{0pt}", "\\begin{longtable}{@{\\extracolsep{\\fill}}>{\\raggedright}p{0.483\\textwidth}lll@{}}",
+            f"\\caption{{\\captaball{kind}}}\\label{{tab:{kind}}} \\\\", *top, "\\endfirsthead", *top, "\\endhead", "\\bottomrule", "\\endfoot"]
     for n in names:
         plain = n in ("loop, bugs left", "re-tuned over straight away")
         cells = [cell(s, kind, n, 1 if plain else 100, 2 if plain else 1) if (s, kind, n) in numbers else "--" for s in SIMS]
-        text.append(f"{words(n)} & " + " & ".join(cells) + " \\\\")
+        late = LATER if n.startswith("wrong change looks worse") or n.endswith("minus own flaws") else ""
+        text.append(f"{words(n)}{late} & " + " & ".join(cells) + " \\\\")
     (OUT / f"all_numbers_{kind}.tex").write_text("\n".join(text + ["\\end{longtable}"]) + "\n")
 print("tables written to", OUT)
