@@ -2,7 +2,7 @@
 % Numbers come from the same files as in the paper: \n{key}, written by ../paper/write_numbers.py
 \documentclass[aspectratio=169,10pt,t]{beamer}
 \usepackage[no-math]{fontspec}
-\usepackage{booktabs,colortbl,array}
+\usepackage{booktabs,colortbl,array,qrcode}
 \setmainfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic]
 \setsansfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic]
 \usefonttheme{professionalfonts}
@@ -29,6 +29,7 @@
 \newcommand{\source}[1]{\vfill{\fontsize{6.5}{8.5}\selectfont\color{soft}#1\par}\vspace{1mm}}
 \newcommand{\head}[1]{{\bfseries #1}\par\vspace{1.5mm}}
 \newcommand{\soft}[1]{\leavevmode{\color{soft}#1}}
+\newcommand{\drawn}[1]{\includegraphics[width=\linewidth]{\made/figures/slide_#1}}  % drawn by ../figures/slides.py
 \newcommand{\bignum}[1]{{\fontsize{26}{30}\selectfont\bfseries #1}}
 \newcommand{\share}[1]{{\fontsize{19}{23}\selectfont\bfseries #1}}
 \newcommand{\slip}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{marked}{\bfseries\strut#1}}}  % where the bug is
@@ -40,21 +41,35 @@
 \begin{frame}[plain]
 \vfill
 {\fontsize{24}{30}\selectfont\bfseries When a correct bug fix makes\\ a tuned simulator look worse\par}
-\vspace{6mm}
+\ifresults
+\vspace{7mm}
+\drawn{title}\par
+\vspace{4mm}
+{\fontsize{12.5}{18}\selectfont In three simulators, \textcolor{again}{\bfseries\n{all/looks worse, re-tuned}\%} of correct fixes\\ still look worse after tuning again.\par}
+\fi
+\vspace{10mm}
 Aditya Chauhan\par
-\soft{\small Rhodes College}\par
-\vspace{1mm}
-\soft{\small github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research}
+\soft{\small Rhodes College}
 \vfill
 \end{frame}
 
 \begin{frame}{One bug is fixed, and the match gets worse}
-\vspace{2mm}
-\includegraphics[width=\linewidth]{\made/figures/opening}
+\vspace{1mm}
+\drawn{opening}
+
+\vspace{1mm}
+The fix is correct. Whoever keeps a change only if the match improves throws it away.
+\source{Flow in mm a day, square-root scale. Errors over eight years. From the trial run, picked because it shows the problem clearly.}
+\end{frame}
+
+\begin{frame}{Why? One bug was hiding the other}
+\vspace{1mm}
+\drawn{hidden}
 
 \vspace{2mm}
-The fix is correct. Whoever keeps a change only if the match improves throws it away.
-\source{River simulator, eight years of one river. From the trial run, picked because it shows the problem clearly.}
+The doubled tilt made up for part of the missing sunlight. Take it out, and the other bug shows in full. Tuning again repairs only
+part of that.
+\source{The same river and the same two bugs, mean of the eight years. Too little evaporation leaves too much water in the river.}
 \end{frame}
 
 \begin{frame}{It happens in practice}
@@ -88,15 +103,26 @@ They try many changes and keep those that improve a score.
 \source{Mauritsen et al.\ 2019, Sima et al.\ 2020, Novikov et al.\ 2025}
 \end{frame}
 
-\begin{frame}{The question}
-\vspace{8mm}
-{\fontsize{17}{25}\selectfont How often does a correct bug fix make a tuned simulator match real data worse, and how much rarer do
-\textcolor{again}{\bfseries tuning again} and {\bfseries varied data} make it?\par}
-
-\vspace{9mm}
-\soft{Closest study: five true parameter values put back at once into a tuned climate model, judged against output of the same
-model. We found no study that counts single fixes in the code against real measurements.}
-\source{Dommenget and Rezny 2018}
+\begin{frame}{The question, and the short answer}
+\vspace{2mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.4\linewidth}
+{\fontsize{13.5}{18.5}\selectfont How often does a correct bug fix make a tuned simulator match real data worse?\par}
+\ifresults
+\vspace{5mm}
+Tuning again makes it about {\bfseries\n{times rarer} times} rarer. Varied data hardly change it.\par
+\fi
+\vspace{5mm}
+\soft{\small We found no other study that counts this against real measurements.}
+\end{column}
+\begin{column}{0.555\linewidth}
+\ifresults
+{\bfseries Of 100 correct fixes, this many look worse:}\par\vspace{2.5mm}
+\drawn{answer}
+\fi
+\end{column}
+\end{columns}
+\source{Pale: the range over three simulators, each with two kinds of data. Closest study: Dommenget and Rezny 2018.}
 \end{frame}
 
 \begin{frame}{Three small simulators from different fields}
@@ -145,36 +171,25 @@ Unit mix-up & E = R (\slip{T in °F} + 5) / 245 \\
 \end{frame}
 
 \begin{frame}{Every correct fix is judged twice}
-\vspace{2mm}
-\includegraphics[width=\linewidth]{\made/figures/method}
-
 \vspace{1mm}
+\drawn{method}
+
+\vspace{2.5mm}
 \begin{columns}[t,onlytextwidth]
-\begin{column}{0.47\linewidth}
+\begin{column}{0.3\linewidth}
 \head{Data from one place}
 \soft{Eight cars in one session, or eight years of one river or solar system}
 \end{column}
-\begin{column}{0.47\linewidth}
+\begin{column}{0.3\linewidth}
 \head{Varied data}
 \soft{The same amount of data, from eight different places}
 \end{column}
+\begin{column}{0.3\linewidth}
+\head{Synthetic data}
+\soft{Made by the bug-free simulator: only other bugs can be the reason}
+\end{column}
 \end{columns}
-\end{frame}
-
-\begin{frame}{Why does a correct fix look worse?}
-\vspace{5mm}
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{@{}L{0.4\linewidth}L{0.2\linewidth}L{0.3\linewidth}@{}}
-& \bfseries The other bugs & \bfseries Its own flaws \\
-\arrayrulecolor{line}\midrule
-{\bfseries Measured data} & possible reason & possible reason \\
-{\bfseries Synthetic data}\newline\soft{\small made by the simulator without bugs} & possible reason & none \\
-{\bfseries Measured data, no other bug in} & none & possible reason \\
-\end{tabular}
-
-\vspace{5mm}
-A simulator without bugs still leaves out real physics. These are its own flaws. The same fixes on synthetic data show what the
-other bugs do by themselves.
+\source{For each set of five bugs: all 32 mixes and all 80 single fixes between them.}
 \end{frame}
 
 \begin{frame}{Seven predictions, frozen before the main runs}
@@ -195,52 +210,46 @@ P7 & Tuning again lets through more correct fixes than wrong changes. \\
 
 \ifresults
 \begin{frame}{Tuned again, \n{all/looks worse, re-tuned}\% still look worse}
-\centering
-\includegraphics[width=0.87\linewidth]{\made/figures/main_result}\par
-\raggedright
-\vspace{1mm}
+\vspace{2mm}
+\drawn{main_result}
+
+\vspace{2.5mm}
 Tuning again makes it about \n{times rarer} times rarer. Varied data hardly change it.
-\source{200 bug sets for each simulator, 80 correct fixes in each. Lines are 95\% ranges.}
+\source{Share of correct fixes that look worse on measured data. 200 bug sets for each simulator, 80 fixes in each. Lines are 95\% ranges.}
 \end{frame}
 
 \begin{frame}{Most of the time, the other bugs are the reason}
-\vspace{3mm}
-\includegraphics[width=0.92\linewidth]{\made/figures/why}
+\vspace{1mm}
+\soft{What is enough to make a correct fix look worse, in \% of those that do}\par\vspace{2mm}
+\drawn{why}
 
 \vspace{2mm}
-Without the planted bugs the simulator would match synthetic data perfectly. Even there,
-{\bfseries\n{all/clean: looks worse, re-tuned}\%} of correct fixes look worse when tuned again.
-\source{All fixes that look worse on measured data when tuned again.}
+Even on synthetic data, with no flaws of its own, {\bfseries\n{all/clean: looks worse, re-tuned}\%} look worse.
+\source{Measured data, tuned again. Its own flaws: real physics that the simulator leaves out even without bugs.}
 \end{frame}
 
 \begin{frame}{The more bugs are left, the more often it happens}
-\centering
-\includegraphics[width=0.84\linewidth]{\made/figures/by_bugs_left}\par
-\raggedright
 \vspace{1mm}
-\soft{On measured data: \n{all/looks worse, re-tuned, 1 left}\% with no other bug,
-\n{all/looks worse, re-tuned, 5 left}\% with four.}
+\drawn{by_bugs_left}
+
+\vspace{1.5mm}
+On measured data {\bfseries\n{all/looks worse, re-tuned, 1 left}\%} look worse with no other bug in, and
+{\bfseries\n{all/looks worse, re-tuned, 5 left}\%} with four.
+\source{Share of correct fixes that look worse, tuned again. With no other bug, only the simulator's own flaws are left as a reason.}
 \end{frame}
 
 \begin{frame}{Keeping only what scores better leaves bugs in}
-\vspace{2mm}
-\includegraphics[width=0.86\linewidth]{\made/figures/loop}
+\drawn{loop}
 
-\vspace{1mm}
-\begin{columns}[t,onlytextwidth]
-\begin{column}{0.47\linewidth}
-Every change on offer is a correct fix. Only {\bfseries\n{all/loop fixes all five}\%} of loops fix all five bugs.
-\end{column}
-\begin{column}{0.47\linewidth}
-On unseen data only {\bfseries\n{all/loop ends over 5 percent worse, unseen data}\%} end more than 5\% worse than
-without bugs. So the bugs stay hidden.
-\end{column}
-\end{columns}
+\vspace{1.5mm}
+Every change on offer is a correct fix, but only {\bfseries\n{all/loop fixes all five}\%} of loops fix all five bugs. On unseen data
+only {\bfseries\n{all/loop ends over 5 percent worse, unseen data}\%} end more than 5\% worse, so the bugs stay hidden.
+\source{Each loop starts with five bugs, tunes after every change and keeps it only if the error falls. Lines are 95\% ranges.}
 \end{frame}
 
 \begin{frame}{What does a worse match say about a change?}
 \vspace{6mm}
-\renewcommand{\arraystretch}{1.9}
+\renewcommand{\arraystretch}{2.4}
 \begin{tabular}{@{}L{0.3\linewidth}L{0.3\linewidth}L{0.3\linewidth}@{}}
 Share that looks worse & \textcolor{first}{\bfseries Same settings} & \textcolor{again}{\bfseries Tuned again} \\
 \arrayrulecolor{line}\midrule
@@ -265,7 +274,7 @@ One circuit, region, type of mistake or bug left out & \n{left out}\% \\
 \ifcsname n@reruns\endcsname
 Mean absolute error & \n{rerun absolute}\% \\
 Plain flow in rivers, three tuned settings in racing & \n{rerun flow}\%, \n{rerun three}\% \\
-Search ten times as long, 20 sets & at most \n{rerun long, most} points apart \\
+Search ten times as long, 20 sets & \n{rerun long, short} \\
 \fi
 \end{tabular}
 
@@ -275,40 +284,56 @@ None of these choices makes the effect go away.
 \end{frame}
 
 \begin{frame}{How far this reaches}
-\vspace{5mm}
+\vspace{2.5mm}
+\head{The bugs are planted. Are real ones like them?}
 \begin{columns}[t,onlytextwidth]
-\begin{column}{0.29\linewidth}
-\head{The bugs are planted}
-\soft{Our four kinds of mistake make up \n{real low} to \n{real high}\% of the real bugs in the change logs of pvlib, airGR and VIC.}
+\begin{column}{0.47\linewidth}
+Two LLM runs classified \n{real entries} bug-fix entries of pvlib, airGR and VIC. As a human check, the author classified
+\n{real sorted by author} and agreed with each run on \n{real author}, a moderate agreement.
 \end{column}
-\begin{column}{0.29\linewidth}
+\begin{column}{0.47\linewidth}
+Our four kinds of mistake make up\par
+\vspace{1mm}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\hspace{2.5mm}}L{0.8\linewidth}@{}}
+{\bfseries\n{real low}\%} & \n{real low, of}, \soft{among all bugs that gave a wrong number} \\
+{\bfseries\n{real high}\%} & \n{real high, of}, \soft{among those whose text names the mistake} \\
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{4mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.47\linewidth}
 \head{The simulators are small}
-\soft{Four or five tuned settings. Large simulators can have hundreds. In racing, fewer settings gave a higher share.}
+\soft{Four or five tuned settings, where large ones can have hundreds. In racing, fewer settings gave a higher share.}
 \end{column}
-\begin{column}{0.29\linewidth}
-\head{Only working ones}
-\soft{With all five bugs in, a simulator still had to explain half of the variance. Among river sets only \n{rivers/counting}\% did.}
+\begin{column}{0.47\linewidth}
+\head{Only working ones count}
+\soft{With all five bugs in, half of the variance had to be explained. Of the river sets drawn, \n{rivers/counting}\% passed.}
 \end{column}
 \end{columns}
 
-\vspace{9mm}
+\vspace{3mm}
 All seven predictions, frozen before the main runs, hold in every simulator. \soft{The shares belong to these bugs. They do not say how
 many such bugs real simulators have.}
 \end{frame}
 
-\begin{frame}{A worse match is no proof that a change is wrong}
-\vspace{7mm}
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{@{}>{\bfseries}p{0.04\linewidth}L{0.88\linewidth}@{}}
-1 & Do not judge a fix with the old settings. Tune again first. \\
-2 & If it still looks worse, look closer: test the changed equation on its own. \\
-3 & Let automatic loops list what they refuse. It may hold correct fixes. \\
-\end{tabular}
-
+\begin{frame}[plain]
+\vspace{17mm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.62\linewidth}
+{\fontsize{27}{35}\selectfont\bfseries A worse match\\ is a question,\\ not a verdict.\par}
 \vspace{8mm}
-\soft{Paper, code, bug lists and all result tables:}\par
-\vspace{1mm}
-github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research
+{\fontsize{13}{19}\selectfont Tune again. If a fix you trust\\ still looks worse, look for \textcolor{again}{\bfseries the next bug}.\par}
+\end{column}
+\begin{column}{0.34\linewidth}
+\qrcode[height=30mm,level=M]{https://github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research}\par
+\vspace{3mm}
+{\bfseries Paper, code and results}\par
+\vspace{0.5mm}
+\soft{\fontsize{7}{10}\selectfont\mbox{github.com/AdityaChauhanX07/apex-14}\\ branch csai\_research}
+\end{column}
+\end{columns}
 \end{frame}
 \fi
 

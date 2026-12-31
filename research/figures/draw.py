@@ -3,7 +3,7 @@
 Needs matplotlib and numpy, and the numbers that results.py has written. Every share and range comes from
 ../runs/<run>_numbers.csv. Only where the loop ends, the pairs of places and the map of one bug set are worked out here,
 straight from the raw tables, and the first is checked against the same file.
-Writes a PDF for the paper and a PNG for the slides. "start" draws only the first two, which show no results.
+Writes a PDF and a PNG of each. "start" draws only the first two, which show no results. slides.py draws the pictures of the slides.
 """
 import csv, json, os, sys
 from pathlib import Path

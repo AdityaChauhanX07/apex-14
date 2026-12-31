@@ -20,10 +20,14 @@ if $python runs/results.py "$run" > /dev/null; then
     $python runs/check_robust.py "$run"
     grep "are there, left out" "runs/${run}_robust.txt" | sort | uniq -c || true
     $python figures/tables.py "$run" "$made/tables"
-    $python figures/draw.py "$run" "$made/figures"
+    $python figures/draw.py "$run" "$made/figures" &
+    drawn=$!
+    $python figures/slides.py "$run" "$made/figures"
+    wait $drawn
     $python paper/write_numbers.py "$run" "$made"
 else
     $python figures/draw.py start "$made/figures"
+    $python figures/slides.py start "$made/figures"
 fi
 out=$(dirname "$made")/build
 [ -n "$2" ] || out=build
