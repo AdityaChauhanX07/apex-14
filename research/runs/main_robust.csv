@@ -663,6 +663,14 @@ rivers,one,mean absolute error,straight away,0.641813,0.616375,0.6665,200
 rivers,one,"mean absolute error, minus the main results",straight away,0.007875,-0.00293906,0.0185,200
 rivers,one,mean absolute error,re-tuned,0.198625,0.182188,0.214937,200
 rivers,one,"mean absolute error, minus the main results",re-tuned,0.0288125,0.0195625,0.03875,200
+rivers,one,plain flow,straight away,0.667188,0.643686,0.690189,200
+rivers,one,"plain flow, minus the main results",straight away,0.03325,0.0185625,0.047875,200
+rivers,one,plain flow,re-tuned,0.182938,0.167875,0.197564,200
+rivers,one,"plain flow, minus the main results",re-tuned,0.013125,0.000875,0.0251875,200
+rivers,one,search ten times as long,straight away,0.598125,0.497495,0.697396,20
+rivers,one,"search ten times as long, minus the main results",straight away,0.000625,0,0.00208333,20
+rivers,one,search ten times as long,re-tuned,0.138125,0.0923611,0.186842,20
+rivers,one,"search ten times as long, minus the main results",re-tuned,0,0,0,20
 rivers,varied,as in the main results,straight away,0.67275,0.651563,0.693937,200
 rivers,varied,as in the main results,re-tuned,0.15175,0.137688,0.166063,200
 rivers,varied,cutoff 0.1%,straight away,0.769437,0.751312,0.787875,200
@@ -957,6 +965,14 @@ rivers,varied,mean absolute error,straight away,0.694625,0.67325,0.716063,200
 rivers,varied,"mean absolute error, minus the main results",straight away,0.021875,0.012625,0.0311266,200
 rivers,varied,mean absolute error,re-tuned,0.177312,0.161813,0.193,200
 rivers,varied,"mean absolute error, minus the main results",re-tuned,0.0255625,0.0178125,0.0335,200
+rivers,varied,plain flow,straight away,0.693125,0.671998,0.714,200
+rivers,varied,"plain flow, minus the main results",straight away,0.020375,0.00675,0.033875,200
+rivers,varied,plain flow,re-tuned,0.166563,0.150875,0.182439,200
+rivers,varied,"plain flow, minus the main results",re-tuned,0.0148125,0.00243594,0.0275,200
+rivers,varied,search ten times as long,straight away,0.638125,0.571875,0.703411,20
+rivers,varied,"search ten times as long, minus the main results",straight away,0,0,0,20
+rivers,varied,search ten times as long,re-tuned,0.13625,0.0875,0.18646,20
+rivers,varied,"search ten times as long, minus the main results",re-tuned,0,0,0,20
 solar,one,as in the main results,straight away,0.646062,0.596739,0.69407,200
 solar,one,as in the main results,re-tuned,0.164375,0.13053,0.20125,200
 solar,one,cutoff 0.1%,straight away,0.746375,0.707067,0.784541,200

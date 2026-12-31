@@ -97,8 +97,14 @@
   mean absolute error, minus the main results        straight away    0.8  [-0.3, 1.9]  200 sets
   mean absolute error                                re-tuned        19.9  [18.2, 21.5]  200 sets
   mean absolute error, minus the main results        re-tuned         2.9  [2.0, 3.9]  200 sets
-  plain flow: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  plain flow                                         straight away   66.7  [64.4, 69.0]  200 sets
+  plain flow, minus the main results                 straight away    3.3  [1.9, 4.8]  200 sets
+  plain flow                                         re-tuned        18.3  [16.8, 19.8]  200 sets
+  plain flow, minus the main results                 re-tuned         1.3  [0.1, 2.5]  200 sets
+  search ten times as long                           straight away   59.8  [49.7, 69.7]  20 sets
+  search ten times as long, minus the main results   straight away    0.1  [0.0, 0.2]  20 sets
+  search ten times as long                           re-tuned        13.8  [9.2, 18.7]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [0.0, 0.0]  20 sets
 
 == rivers, varied data: share of fixes that look worse, %
   as in the main results                             straight away   67.3  [65.2, 69.4]  200 sets
@@ -127,8 +133,14 @@
   mean absolute error, minus the main results        straight away    2.2  [1.3, 3.1]  200 sets
   mean absolute error                                re-tuned        17.7  [16.2, 19.3]  200 sets
   mean absolute error, minus the main results        re-tuned         2.6  [1.8, 3.4]  200 sets
-  plain flow: 0 of 200 sets are there, left out
-  search ten times as long: 0 of 20 sets are there, left out
+  plain flow                                         straight away   69.3  [67.2, 71.4]  200 sets
+  plain flow, minus the main results                 straight away    2.0  [0.7, 3.4]  200 sets
+  plain flow                                         re-tuned        16.7  [15.1, 18.2]  200 sets
+  plain flow, minus the main results                 re-tuned         1.5  [0.2, 2.8]  200 sets
+  search ten times as long                           straight away   63.8  [57.2, 70.3]  20 sets
+  search ten times as long, minus the main results   straight away    0.0  [0.0, 0.0]  20 sets
+  search ten times as long                           re-tuned        13.6  [8.8, 18.6]  20 sets
+  search ten times as long, minus the main results   re-tuned         0.0  [0.0, 0.0]  20 sets
 
 == solar, one place: share of fixes that look worse, %
   as in the main results                             straight away   64.6  [59.7, 69.4]  200 sets
