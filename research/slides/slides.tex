@@ -43,7 +43,7 @@
 \vspace{6mm}
 Aditya Chauhan\par
 \vspace{1mm}
-\soft{\small github.com/AdityaChauhanX07/apex-14}
+\soft{\small github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research}
 \vfill
 \end{frame}
 
@@ -53,7 +53,7 @@ Aditya Chauhan\par
 
 \vspace{2mm}
 The fix is correct. Whoever keeps a change only if the match improves throws it away.
-\source{River simulator, eight years of one river, picked because it shows the problem clearly.}
+\source{River simulator, eight years of one river. From the trial run, picked because it shows the problem clearly.}
 \end{frame}
 
 \begin{frame}{It happens in practice}
@@ -68,7 +68,7 @@ A coding error in the ocean part was fixed. The surface drifted colder, and the 
 \end{column}
 \begin{column}{0.29\linewidth}
 \head{A maize model}
-Simulated soil water was replaced with measured values.
+The same with better input: measured soil water in place of simulated.
 
 \vspace{4mm}
 {\fontsize{19}{23}\selectfont\bfseries 4.8 to 14.5\%\par}
@@ -81,7 +81,7 @@ Simulated soil water was replaced with measured values.
 They try many changes and keep those that improve a score.
 
 \vspace{3mm}
-\soft{Often nobody looks at what they turn down.}
+\soft{What they turn down is easily overlooked.}
 \end{column}
 \end{columns}
 \source{Mauritsen et al.\ 2019, Sima et al.\ 2020, Novikov et al.\ 2025}
@@ -107,7 +107,7 @@ model. We found no study that counts single fixes in the code against real measu
 \soft{Model} & one lap at the limit of grip & rain to river flow (GR4J) & sunlight to energy (PVWatts) \\
 \soft{Judged against} & car speed, 2025 season & daily flow, US rivers & daily energy, US systems \\
 \soft{Tuned settings} & 5 & 4 & 4 \\
-\soft{Possible bugs} & \n{bugs racing} & \n{bugs rivers} & \n{bugs solar} \\
+\soft{Bugs to plant} & \n{bugs racing} & \n{bugs rivers} & \n{bugs solar} \\
 \soft{Places in data} & \n{circuits} circuits & \n{rivers} rivers & \n{systems one}\,+\,\n{systems varied} systems \\
 \end{tabular}
 \source{Solar: \n{systems one} systems with ten good years for data from one place, \n{systems varied} for varied data.}
@@ -252,12 +252,33 @@ With the old settings the test turns down most of both. After tuning again it te
 \source{A wrong change adds one more planted bug. This comparison was added after seeing the other results.}
 \end{frame}
 
+\begin{frame}{Six attempts to break the result}
+\vspace{4mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}L{0.62\linewidth}L{0.3\linewidth}@{}}
+Correct fixes that look worse, tuned again & \textcolor{again}{\bfseries \n{all/looks worse, re-tuned}\%} \\
+\arrayrulecolor{line}\midrule
+A rise of 0.1\% already counts as worse & \n{cutoff 0.1}\% \\
+Only a rise of more than 5\% counts & \n{cutoff 5}\% \\
+One circuit, region, type of mistake or bug left out & \n{left out}\% \\
+\ifcsname n@reruns\endcsname
+Mean absolute error & \n{rerun absolute}\% \\
+Plain flow in rivers, three tuned settings in racing & \n{rerun flow}\%, \n{rerun three}\% \\
+Search ten times as long, 20 sets & at most \n{rerun long, most} points apart \\
+\fi
+\end{tabular}
+
+\vspace{5mm}
+None of these choices makes the effect go away.
+\source{All fixed before the main runs. The lowest and the highest of the cases with one place and varied data.}
+\end{frame}
+
 \begin{frame}{How far this reaches}
 \vspace{5mm}
 \begin{columns}[t,onlytextwidth]
 \begin{column}{0.29\linewidth}
 \head{The bugs are planted}
-\soft{Our four kinds of mistake are \n{real low} to \n{real high}\% of the real bugs in the change logs of three libraries.}
+\soft{Our four kinds of mistake make up \n{real low} to \n{real high}\% of the real bugs in the change logs of pvlib, airGR and VIC.}
 \end{column}
 \begin{column}{0.29\linewidth}
 \head{The simulators are small}
@@ -286,7 +307,7 @@ many such bugs real simulators have.}
 \vspace{8mm}
 \soft{Paper, code, bug lists and all result tables:}\par
 \vspace{1mm}
-github.com/AdityaChauhanX07/apex-14
+github.com/AdityaChauhanX07/apex-14/tree/csai\_research/research
 \end{frame}
 \fi
 
