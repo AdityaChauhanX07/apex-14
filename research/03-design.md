@@ -270,12 +270,16 @@ Other results, planned now and reported whatever they show:
 - fixes judged at the untuned values, to separate errors that cancel by chance from errors that tuning made cancel
 - one shared group of settings for the whole data set, except across different rivers. The error is then the root of the
   mean squared error over the 8 units, which is what the shared settings are tuned to
-- results by mistake type, by number of bugs left, and by which pairs of places cancel
+- results by mistake type, by number of bugs left, and by which pairs of places hide each other, counted on the clean
+  control, where the second bug is the only possible reason
 - without the bugs tuning can cancel, and without the fixes that can never look worse
 - without obvious bugs, those that alone more than double the tuned error in the typical unit
 - the controls by number of bugs left, next to the 2018 climate study
 - real minus clean control, re-tuned share, for all fixes and for fixes with two or more bugs left. In the clean control a
   fix can only look worse because of the other bugs that are still in
+- why a fix looks worse: of all fixes that look worse on real data, re-tuned, the share that also looks worse on the clean
+  control (the other bugs alone are enough), the share whose bug, as the only one in, also looks worse to fix on real data
+  (the simulator's own flaws alone are enough), the share with both reasons and the share with neither
 - the main number with every unit's error divided by its own bug-free tuned error, so that all 8 units count the same.
   Errors are averaged as they are, so a big solar system or a wet river weighs more than a small one
 
@@ -368,8 +372,9 @@ straight away and re-tuned, and the difference to the main runs set by set.
   is sorted into wrong sign, missing term, wrong number, unit mix-up or something else, twice, without seeing the first
   answers. The paper gives the share that fits the four types and how often the two rounds agree, for pvlib, airGR and VIC
   separately. The author sorts 50 random entries as well, without seeing the other answers, and the paper says how often
-  the two agree. pvlib and airGR are the closest relatives of the solar and the river simulator. VIC is a river and land
-  model and our own choice, made because the records of ESM-Bench are not public. No such log is known for lap simulators.
+  the two agree that an entry counts or not, and how often on the kind of mistake where both count it. pvlib and airGR are
+  the closest relatives of the solar and the river simulator. VIC is a river and land model and our own choice, made
+  because the records of ESM-Bench are not public. No such log is known for lap simulators.
 
 ## What this design cannot show
 
@@ -453,3 +458,7 @@ straight away and re-tuned, and the difference to the main runs set by set.
 | 31 Dec 2026 | which pairs of places the paper names | the pairs with the highest share of fixes that look worse once tuned again, among pairs that were drawn in at least 5 of the 200 sets, one place and varied data together |
 | 31 Dec 2026 | one name for each thing in the paper | "same settings" for what the design calls straight away, "tuned again" for re-tuned, "synthetic data" for the simulated data of the controls. The numbers in the result tables keep their names |
 | 31 Dec 2026 | "twice" means the same words, or one entry being only the start of the other | the same first sentence, as written above, was the wrong test: it took four airGR entries for repeats that start alike and are about different bugs. The counts above are the right ones |
+| 31 Dec 2026 | why a fix looks worse becomes four planned numbers (section 6): the other bugs alone are enough, the simulator's own flaws alone are enough, both, neither | the same share on real data and in the clean control does not show that the other bugs are the cause, because only some of the fixes are the same ones. The second is looked up at the version with just that one bug in, so a fix of the last bug that looks worse always has it. All fixes that look worse are taken together, and the ranges are made like all others. Tried on the trial, before the main results are opened |
+| 31 Dec 2026 | which pairs of places hide each other is counted on the clean control, not on real data | on real data the simulator's own flaws can be the reason as well. The rule for the pairs the paper names stays, with the share on the clean control: the highest among pairs drawn in at least 5 of the 200 sets, one place and varied data together. The share on real data is given next to it |
+| 31 Dec 2026 | the agreement on the 50 entries is reported in two parts, in place of one number over six answers: counts or not, over all 50, and the kind of mistake, over the entries both sides count | if most entries do not count, one number would mostly show that. Both parts come with Cohen's kappa and the number of entries. The two rounds of the main sorting are compared the same way. Logged before the author's sheet is opened and before any entry is sorted |
+| 31 Dec 2026 | 8 main sets came out the same from fresh downloads: racing 3, 4 and 397, solar 0, 150 and 468, rivers 10 and 12 | re-run by a reviewer, who compared only "same or not", so the results stay closed. All errors and settings are identical |
