@@ -21,5 +21,10 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 
 [pilot/](pilot/) holds the first small test: code, result tables and one script that rebuilds them.
 
+**Use of AI.** AI language models wrote most of the code and of the text here, searched the literature, ran the checks,
+reviewed the design and the trial run in a separate chat, and sorted the real bug fixes. The author set the question, approved the design and the bug list,
+decided on every change the reviews asked for, and sorted 50 of the real bug fixes. The log in [03-design.md](03-design.md) says
+where it mattered.
+
 Raw race telemetry, circuit maps, river and solar records are downloaded by the scripts and never committed. The one
 exception is a year of measured flow of one river in [figures/example.json](figures/example.json), for the opening picture.

@@ -24,10 +24,14 @@ round 2: does not count 30, wrong sign 0, missing term 3, wrong number 2, unit m
 both rounds, counts or not: 57 of 61 (93%), kappa 0.87
 both rounds, kind of mistake where both count it: 29 of 30 (97%), kappa 0.94
 
-== All sources, how often the readers agree
+== All sources, how often they agree
 both rounds, counts or not: 323 of 344 (94%), kappa 0.87
 both rounds, kind of mistake where both count it: 109 of 114 (96%), kappa 0.93
 author and round 1, counts or not: 42 of 50 (84%), kappa 0.59
 author and round 1, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62
+  without the rows the author knew an AI answer to, counts or not: 41 of 46 (89%), kappa 0.71
+  without the rows the author knew an AI answer to, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62
 author and round 2, counts or not: 42 of 50 (84%), kappa 0.59
 author and round 2, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62
+  without the rows the author knew an AI answer to, counts or not: 41 of 46 (89%), kappa 0.71
+  without the rows the author knew an AI answer to, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62

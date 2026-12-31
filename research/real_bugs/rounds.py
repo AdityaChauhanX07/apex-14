@@ -1,10 +1,10 @@
-"""The two blind rounds of sorting the real bug fixes, and the comparison with the author's sheet.
+"""The two blind rounds of sorting the real bug fixes by an AI language model, and the comparison with the author's sheet.
 
 python rounds.py make <folder>     writes the rules and the entries for both rounds, each in its own random order
 python rounds.py join <folder>     puts the answers of both rounds together into answers.csv and prints their fingerprint
 python rounds.py report <sheet>    opens the author's sheet, checks its fingerprint, writes author_50_answers.csv and report.txt
 
-Each reader gets one folder with rules.txt and entries_1.txt to entries_4.txt, nothing else, and writes answers.csv with
+Each round is a chat of its own that gets one folder with rules.txt and entries_1.txt to entries_4.txt, nothing else, and writes answers.csv with
 "number,answer" on 344 lines. The order of the steps is in the log of ../03-design.md: the author's sheet is only opened
 once the fingerprint of answers.csv is pushed. "report" needs openpyxl.
 """
@@ -18,6 +18,7 @@ NOT, FOUR, OTHER, SILENT = "does not count", ("wrong sign", "missing term", "wro
 ANSWERS = (NOT, *FOUR, OTHER, SILENT)
 AUTHOR = "0d726a192c087a24efb7957c2a3d82e533a6da13bd189eb0cc66858cb93fab13"
 ROUNDS = {"a": 1, "b": 2}
+KNOWN = (2, 19, 32, 45)  # see the log of ../03-design.md
 order = {r: random.Random(f"sorting round {n}, 20261231").sample(range(len(rows)), len(rows)) for r, n in ROUNDS.items()}
 
 
@@ -45,7 +46,7 @@ def join(folder):
 
 
 def agreement(pairs):
-    """how often two readers give the same answer, and Cohen's kappa"""
+    """how often both sides give the same answer, and Cohen's kappa"""
     n = len(pairs)
     if not n:
         return "no entries"
@@ -82,11 +83,13 @@ def report(sheet):
             text.append(f"{r}: " + ", ".join(f"{k} {c[k]}" for k in ANSWERS))
             text.append(f"  the four types: {four} of {count - c[SILENT]} that name the mistake ({100 * four / max(count - c[SILENT], 1):.0f}%), of {count} that count ({100 * four / max(count, 1):.0f}%)")
         text += [f"both rounds, {l}" for l in compare([(a["round 1"], a["round 2"]) for a in part])] + [""]
-    text.append("== All sources, how often the readers agree")
+    text.append("== All sources, how often they agree")
     text += [f"both rounds, {l}" for l in compare([(a["round 1"], a["round 2"]) for a in found.values()])]
     one = lambda a: "something else" if a in (OTHER, SILENT) else a  # the author's sheet has six answers, not seven
     for r in ("round 1", "round 2"):
-        text += [f"author and {r}, {l}" for l in compare([(a, one(found[d["source"], d["version"], d["number"]][r])) for a, d in zip(mine, drawn)])]
+        pairs = [(a, one(found[d["source"], d["version"], d["number"]][r])) for a, d in zip(mine, drawn)]
+        text += [f"author and {r}, {l}" for l in compare(pairs)]
+        text += [f"  without the rows the author knew an AI answer to, {l}" for l in compare([p for n, p in enumerate(pairs, 1) if n not in KNOWN])]
     (HERE / "report.txt").write_text("\n".join(text) + "\n")
     print("\n".join(text))
 
