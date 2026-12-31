@@ -99,6 +99,7 @@
   one bug left, real minus clean                                   10.7  [6.7, 15.8]
   2 or more bugs left, real minus clean                            -1.7  [-3.6, 0.1]
   rise in wrong changes minus rise in fixes                       -20.0  [-24.4, -15.1]
+  of those that look worse, re-tuned, the other bugs minus own flaws   23.9  [-0.5, 44.8]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): R01 R10 19 (9) of 56, R04 R07 16 (16) of 58, R07 R10 16 (1) of 56, R05 R10 15 (14) of 66, R05 R06 14 (17) of 60, R06 R10 14 (7) of 50, R12 R13 14 (12) of 44, R01 R08 13 (12) of 74
 
 -- racing, varied data
@@ -200,6 +201,7 @@
   one bug left, real minus clean                                    9.5  [6.7, 12.8]
   2 or more bugs left, real minus clean                            -2.2  [-3.5, -0.5]
   rise in wrong changes minus rise in fixes                       -21.2  [-24.7, -16.0]
+  of those that look worse, re-tuned, the other bugs minus own flaws   31.0  [10.6, 45.6]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): R01 R08 18 (7) of 74, R01 R10 18 (11) of 56, R04 R07 18 (25) of 58, R07 R10 16 (0) of 56, R03 R12 15 (1) of 66, R05 R06 14 (14) of 60, R04 R08 13 (11) of 76, R05 R10 13 (15) of 66
   one place minus varied, looks worse, straight away                 -1.4  [-5.5, 4.1]
   one place minus varied, looks worse, re-tuned                       0.9  [-1.5, 2.8]
@@ -303,6 +305,7 @@
   one bug left, real minus clean                                    9.4  [7.6, 11.2]
   2 or more bugs left, real minus clean                            -1.5  [-2.8, -0.3]
   rise in wrong changes minus rise in fixes                       -32.1  [-34.4, -29.8]
+  of those that look worse, re-tuned, the other bugs minus own flaws   42.7  [33.4, 52.0]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): W03 W05 14 (8) of 42, W20 W21 12 (11) of 26, W01 W03 11 (7) of 30, W02 W03 11 (5) of 32, W04 W09 10 (10) of 16, W01 W11 9 (11) of 38, W02 W19 9 (6) of 26, W04 W06 9 (8) of 16
 
 -- rivers, varied data
@@ -400,6 +403,7 @@
   one bug left, real minus clean                                    6.8  [5.3, 8.4]
   2 or more bugs left, real minus clean                            -2.2  [-3.3, -1.2]
   rise in wrong changes minus rise in fixes                       -36.1  [-38.4, -33.9]
+  of those that look worse, re-tuned, the other bugs minus own flaws   52.1  [42.1, 61.4]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): W03 W05 16 (3) of 42, W01 W03 11 (7) of 30, W20 W21 11 (10) of 26, W02 W19 10 (2) of 26, W03 W04 10 (1) of 24, W04 W09 10 (11) of 16, W05 W07 10 (9) of 24, W05 W08 10 (7) of 30
   one place minus varied, looks worse, straight away                 -3.9  [-5.6, -2.1]
   one place minus varied, looks worse, re-tuned                       1.8  [0.5, 3.2]
@@ -503,6 +507,7 @@
   one bug left, real minus clean                                    9.7  [5.7, 13.9]
   2 or more bugs left, real minus clean                             1.0  [-1.5, 3.6]
   rise in wrong changes minus rise in fixes                       -20.1  [-24.3, -15.9]
+  of those that look worse, re-tuned, the other bugs minus own flaws   23.1  [1.0, 47.9]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): P06 P09 20 (20) of 42, P07 P11 18 (18) of 48, P09 P10 18 (19) of 42, P07 P10 16 (16) of 42, P06 P11 14 (12) of 50, P07 P09 14 (16) of 34, P04 P10 13 (12) of 30, P01 P11 11 (10) of 40
 
 -- solar, varied data
@@ -602,6 +607,7 @@
   one bug left, real minus clean                                    8.2  [6.5, 10.0]
   2 or more bugs left, real minus clean                             1.7  [0.6, 2.9]
   rise in wrong changes minus rise in fixes                       -21.0  [-23.6, -18.5]
+  of those that look worse, re-tuned, the other bugs minus own flaws   26.3  [14.0, 38.6]
   pairs of places, how often fixing one of two bugs looks worse on the clean control (on real data): P06 P09 19 (17) of 42, P09 P10 19 (18) of 42, P07 P10 18 (16) of 42, P07 P11 18 (19) of 48, P07 P09 16 (16) of 34, P04 P10 13 (14) of 30, P08 P09 13 (6) of 58, P06 P11 11 (13) of 50
   one place minus varied, looks worse, straight away                 -5.2  [-9.7, -0.6]
   one place minus varied, looks worse, re-tuned                       0.6  [-2.6, 4.0]

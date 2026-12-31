@@ -97,6 +97,7 @@ racing,one,"all fixes, real minus clean",-0.0094375,-0.0278848,0.00889044,200
 racing,one,"one bug left, real minus clean",0.107,0.067307,0.157737,200
 racing,one,"2 or more bugs left, real minus clean",-0.0172,-0.0358598,0.000874982,200
 racing,one,rise in wrong changes minus rise in fixes,-0.199781,-0.243916,-0.150936,200
+racing,one,"of those that look worse, re-tuned, the other bugs minus own flaws",0.239002,-0.00469146,0.447561,200
 racing,varied,"looks worse, straight away",0.540875,0.498369,0.570063,200
 racing,varied,"looks better, straight away",0.082875,0.0706093,0.105895,200
 racing,varied,"looks worse among visible fixes, straight away",0.867134,0.832383,0.885043,200
@@ -195,6 +196,7 @@ racing,varied,"all fixes, real minus clean",-0.01475,-0.0282191,0.0021785,200
 racing,varied,"one bug left, real minus clean",0.095,0.0667883,0.128025,200
 racing,varied,"2 or more bugs left, real minus clean",-0.0220667,-0.0354468,-0.00519392,200
 racing,varied,rise in wrong changes minus rise in fixes,-0.212094,-0.246622,-0.159658,200
+racing,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",0.310378,0.105975,0.456072,200
 racing,both,"one minus varied, looks worse, straight away",-0.0135,-0.0553693,0.0407074,200
 racing,both,"one minus varied, looks worse, re-tuned",0.0089375,-0.0154693,0.0281397,200
 rivers,one,"looks worse, straight away",0.633938,0.611625,0.65625,200
@@ -293,6 +295,7 @@ rivers,one,"all fixes, real minus clean",-0.008375,-0.0205,0.0035,200
 rivers,one,"one bug left, real minus clean",0.094,0.076,0.112,200
 rivers,one,"2 or more bugs left, real minus clean",-0.0152,-0.0276,-0.0032,200
 rivers,one,rise in wrong changes minus rise in fixes,-0.320797,-0.343657,-0.297859,200
+rivers,one,"of those that look worse, re-tuned, the other bugs minus own flaws",0.42731,0.334253,0.520209,200
 rivers,varied,"looks worse, straight away",0.67275,0.651563,0.693937,200
 rivers,varied,"looks better, straight away",0.0748125,0.0639984,0.0861875,200
 rivers,varied,"looks worse among visible fixes, straight away",0.899925,0.884909,0.914358,200
@@ -387,6 +390,7 @@ rivers,varied,"all fixes, real minus clean",-0.016625,-0.0270625,-0.0063125,200
 rivers,varied,"one bug left, real minus clean",0.068,0.053,0.084,200
 rivers,varied,"2 or more bugs left, real minus clean",-0.0222667,-0.0328667,-0.0119317,200
 rivers,varied,rise in wrong changes minus rise in fixes,-0.361437,-0.384298,-0.338562,200
+rivers,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",0.520593,0.421275,0.613553,200
 rivers,both,"one minus varied, looks worse, straight away",-0.0388125,-0.0565,-0.021,200
 rivers,both,"one minus varied, looks worse, re-tuned",0.0180625,0.0045625,0.0316875,200
 solar,one,"looks worse, straight away",0.646062,0.596739,0.69407,200
@@ -485,6 +489,7 @@ solar,one,"all fixes, real minus clean",0.01575,-0.00965371,0.0416856,200
 solar,one,"one bug left, real minus clean",0.097,0.0571429,0.139497,200
 solar,one,"2 or more bugs left, real minus clean",0.0103333,-0.0146576,0.0357896,200
 solar,one,rise in wrong changes minus rise in fixes,-0.201172,-0.242704,-0.159277,200
+solar,one,"of those that look worse, re-tuned, the other bugs minus own flaws",0.230798,0.0100335,0.47925,200
 solar,varied,"looks worse, straight away",0.697688,0.674687,0.719875,200
 solar,varied,"looks better, straight away",0.0444375,0.0355,0.0536875,200
 solar,varied,"looks worse among visible fixes, straight away",0.940121,0.927299,0.9521,200
@@ -581,5 +586,6 @@ solar,varied,"all fixes, real minus clean",0.0210625,0.00968437,0.033,200
 solar,varied,"one bug left, real minus clean",0.082,0.065,0.1,200
 solar,varied,"2 or more bugs left, real minus clean",0.017,0.0056,0.0289333,200
 solar,varied,rise in wrong changes minus rise in fixes,-0.210281,-0.235782,-0.184874,200
+solar,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",0.262722,0.140482,0.386336,200
 solar,both,"one minus varied, looks worse, straight away",-0.051625,-0.0969147,-0.00595776,200
 solar,both,"one minus varied, looks worse, re-tuned",0.0059375,-0.0262173,0.0397483,200

@@ -284,6 +284,9 @@ for sim in SIMS:
             wrong = d["wrong change looks better, re-tuned"] - d["wrong change looks better, straight away"]
             right = d["looks better, re-tuned"] - d["looks better, straight away"]
             d["rise in wrong changes minus rise in fixes"] = wrong - right
+            # added after the opening as well
+            of = "of those that look worse, re-tuned, "
+            d[of + "the other bugs minus own flaws"] = d[of + "the other bugs are enough"] - d[of + "own flaws are enough"]
         ranges = {k: note(sim, kind, k, P[k], B[k], n if "as drawn" in k else len(counting)) for k in P}
         say(f"\n-- {sim}, {'one place' if kind == 'one' else 'varied data'}")
         for k in P:

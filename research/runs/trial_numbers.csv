@@ -97,6 +97,7 @@ racing,one,"all fixes, real minus clean",-0.0125,-0.0625,0.075,12
 racing,one,"one bug left, real minus clean",0.116667,0,0.233333,12
 racing,one,"2 or more bugs left, real minus clean",-0.0211111,-0.0755556,0.0710333,12
 racing,one,rise in wrong changes minus rise in fixes,-0.182031,-0.288793,-0.0216042,12
+racing,one,"of those that look worse, re-tuned, the other bugs minus own flaws",0.120301,-0.253968,0.86253,12
 racing,varied,"looks worse, straight away",0.560417,0.433333,0.653125,12
 racing,varied,"looks better, straight away",0.0791667,0.0291667,0.138542,12
 racing,varied,"looks worse among visible fixes, straight away",0.876221,0.780095,0.952862,12
@@ -195,6 +196,7 @@ racing,varied,"all fixes, real minus clean",0.0135417,-0.0416927,0.0614583,12
 racing,varied,"one bug left, real minus clean",0.183333,0.0833333,0.25,12
 racing,varied,"2 or more bugs left, real minus clean",0.00222222,-0.0533333,0.0522222,12
 racing,varied,rise in wrong changes minus rise in fixes,-0.214062,-0.29375,-0.124473,12
+racing,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",-0.173913,-0.459677,0.162168,12
 racing,both,"one minus varied, looks worse, straight away",-0.0385417,-0.195135,0.126415,12
 racing,both,"one minus varied, looks worse, re-tuned",-0.0291667,-0.132201,0.0768289,12
 rivers,one,"looks worse, straight away",0.635417,0.527083,0.739583,12
@@ -293,6 +295,7 @@ rivers,one,"all fixes, real minus clean",-0.01875,-0.0604167,0.0208333,12
 rivers,one,"one bug left, real minus clean",0.0666667,0.0166667,0.116667,12
 rivers,one,"2 or more bugs left, real minus clean",-0.0244444,-0.0666667,0.0144444,12
 rivers,one,rise in wrong changes minus rise in fixes,-0.328906,-0.395312,-0.264323,12
+rivers,one,"of those that look worse, re-tuned, the other bugs minus own flaws",0.451613,0.0658547,0.8125,12
 rivers,varied,"looks worse, straight away",0.698958,0.586458,0.807292,12
 rivers,varied,"looks better, straight away",0.0583333,0.0197917,0.107292,12
 rivers,varied,"looks worse among visible fixes, straight away",0.922971,0.84844,0.976515,12
@@ -387,6 +390,7 @@ rivers,varied,"all fixes, real minus clean",-0.04375,-0.081276,-0.0104167,12
 rivers,varied,"one bug left, real minus clean",0.0166667,0,0.05,12
 rivers,varied,"2 or more bugs left, real minus clean",-0.0477778,-0.0877778,-0.0144444,12
 rivers,varied,rise in wrong changes minus rise in fixes,-0.405208,-0.479427,-0.322389,12
+rivers,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",0.862385,0.613861,1,12
 rivers,both,"one minus varied, looks worse, straight away",-0.0635417,-0.0958333,-0.0291667,12
 rivers,both,"one minus varied, looks worse, re-tuned",0.0479167,0.00729167,0.0875,12
 solar,one,"looks worse, straight away",0.628125,0.498304,0.751243,12
@@ -485,6 +489,7 @@ solar,one,"all fixes, real minus clean",0.03125,-0.0640625,0.119583,12
 solar,one,"one bug left, real minus clean",0.15,0,0.282353,12
 solar,one,"2 or more bugs left, real minus clean",0.0233333,-0.0715851,0.112,12
 solar,one,rise in wrong changes minus rise in fixes,-0.250781,-0.371921,-0.1375,12
+solar,one,"of those that look worse, re-tuned, the other bugs minus own flaws",-0.168675,-0.715673,1,12
 solar,varied,"looks worse, straight away",0.673958,0.583333,0.767708,12
 solar,varied,"looks better, straight away",0.0614583,0.0260417,0.103125,12
 solar,varied,"looks worse among visible fixes, straight away",0.916431,0.858381,0.964771,12
@@ -581,5 +586,6 @@ solar,varied,"all fixes, real minus clean",0.0135417,-0.0302344,0.0510417,12
 solar,varied,"one bug left, real minus clean",0.0833333,0.0333333,0.133333,12
 solar,varied,"2 or more bugs left, real minus clean",0.00888889,-0.0355556,0.0455556,12
 solar,varied,rise in wrong changes minus rise in fixes,-0.220313,-0.33125,-0.103125,12
+solar,varied,"of those that look worse, re-tuned, the other bugs minus own flaws",0.234848,-0.0166667,0.5625,12
 solar,both,"one minus varied, looks worse, straight away",-0.0458333,-0.139062,0.0794939,12
 solar,both,"one minus varied, looks worse, re-tuned",0.0354167,-0.0864955,0.136046,12

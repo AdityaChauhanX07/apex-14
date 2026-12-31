@@ -95,6 +95,8 @@ for sim in ("racing", "rivers", "solar"):
                 add("loop ends with a blocked fix", any(up(tuned[v], tuned[w], 0.001) for w in offers))
                 add("loop, bugs left", bin(v).count("1"))
                 add("loop ends over 5% worse, unseen data", unseen[v] > 1.05 * unseen[0])
+        of = "of those that look worse, re-tuned, "
+        got[of + "the other bugs minus own flaws"] = [mean(got[of + "the other bugs are enough"]) - mean(got[of + "own flaws are enough"])]
         for name, v in got.items():
             gap, played = abs(mean(v) - want[sim, kind, name]), name.startswith("loop")
             allowed = (0.05 if name.endswith("left") else 0.015) if played else 1e-5
