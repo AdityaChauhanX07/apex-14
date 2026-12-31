@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsfonts,nicefrac,microtype,xcolor,graphicx,longtable,array,wrapfig}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\bibliographystyle{plainnat}
+
+% every number that comes out of a file: \n{key}, written by write_numbers.py
+\newcommand{\n}[1]{\ifcsname n@#1\endcsname\csname n@#1\endcsname\else\PackageWarning{paper}{no number for "#1"}\textcolor{red}{??}\fi}
+\input{made/facts}
+\newif\ifresults
+\providecommand{\made}{made}  % folder with everything the scripts write
+\newcommand{\figures}{\made/figures}
+\newcommand{\tables}{\made/tables}
+\InputIfFileExists{\made/results}{\resultstrue}{}
+\input{../figures/captions}
+
+% working title, the final one is chosen when the results are in
+\title{When a correct bug fix makes a tuned simulator look worse}
+\author{Aditya Chauhan \\ \url{https://github.com/AdityaChauhanX07/apex-14}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\noindent\textbf{Keywords:} simulation, model calibration, software bugs, mutation testing, model validation
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/limitations}
+\input{sections/conclusions}
+\input{sections/ai}
+
+{\small\bibliography{references,methods,data}}
+
+\appendix
+\input{sections/appendix}
+\newpage
+\input{sections/checklist}
+\end{document}

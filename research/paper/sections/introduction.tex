@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/opening}
+\caption{\capopening}
+\label{fig:opening}
+\end{figure}
+
+When someone changes a simulator, the usual test is simple: does it match the measurements better than before? If yes, the change
+stays. If not, it goes. This test has a weak spot. Most simulators have settings that are tuned to measurements. If there are
+bugs in the code, tuning moves the settings until they make up for the bugs as well as they can. Once a bug is fixed, the
+settings no longer fit the code, and the match can get worse although the code got better (Figure~\ref{fig:opening}). Whoever
+trusts the test then throws away a correct fix.
+
+This happens in practice. A coding error in the ocean part of the climate model MPI-ESM1.2 was fixed. Sea temperatures improved in
+some regions, but the surface drifted colder and the model had to be tuned again. One version of the model never got the fix,
+because its main runs had already begun \citep{mauritsen2019}. In a tuned maize model, replacing the simulated soil water with
+measured values raised the error of the yield from 4.8 to 14.5\%, until soil and crop settings were tuned again
+\citep{sima2020}. The question becomes more pressing with coding agents that try many changes and keep those that improve a score
+\citep{novikov2025}. Such an agent applies the test at every step, and nobody looks at what it turns down.
+
+The closest study we know is by \citet{dommenget2018}. They put true values back into a tuned climate model and saw the fit get
+worse, and tuning again repaired most of it. They restored parameter values, five at a time, and judged them against output of the
+same model. We did not find a study that counts how often this happens to a single correct fix in the code, judged against
+real measurements.
+
+We ask: \emph{how often does a correct bug fix make a tuned simulator match real data worse, and how much rarer do tuning again and
+varied data make it?} We plant bugs by a fixed rule in three simulators: a racing lap, the flow of a river and the energy of
+a solar system. We then fix the bugs one at a time and check each fix against measurements, 48\,000 fixes on data from one place
+and the same fixes on data from many places. This paper adds:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item a count, with ranges, of how often correct fixes look worse, with the same settings and tuned again;
+\item a test on synthetic data that tells apart two reasons, the other bugs and the simulator's own flaws;
+\item a look at what this does to a loop that keeps a fix only if the match improves, and how much harm the bugs it leaves do on
+unseen data;
+\item seven predictions written down and frozen before the main runs, and all code, bug lists and result tables in public.
+\end{itemize}
+The count belongs to our list of bugs. It does not say how many such bugs real simulators have (Section~\ref{sec:limitations}).

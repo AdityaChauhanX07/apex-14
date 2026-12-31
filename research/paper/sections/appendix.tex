@@ -1,0 +1,165 @@
+\section{Settings and search}
+\label{app:settings}
+
+Table~\ref{tab:settings} lists the tuned settings. Everything else an outside user could look up is fixed, such as the mass of
+a car or the tilt of a panel. The untuned values come from outside this study: the preset of apex-14, the medians in
+\citet{perrin2003} and the defaults of PVWatts. The limits are wide on purpose, which helps tuning make up for bugs.
+
+\begin{table}[h]
+\caption{The tuned settings. Solar power is given as a multiple of the rated size of the system.}
+\label{tab:settings}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\toprule
+Simulator & Setting & Untuned value & Limits \\
+\midrule
+Racing & downforce coefficient & 2.8 & 0.05 to 25 \\
+& drag coefficient & 1.1 & 0.01 to 8 \\
+& engine force & 11\,000\,N & 550 to 66\,000\,N \\
+& brake force & 25\,000\,N & 2\,500 to 125\,000\,N \\
+& tyre grip & 1.55 & 0.5 to 5 \\
+\addlinespace
+Rivers & soil store & 350\,mm & 10 to 5\,000\,mm \\
+& exchange with groundwater & 0\,mm a day & $-$20 to 20\,mm a day \\
+& routing store & 90\,mm & 1 to 1\,000\,mm \\
+& time base & 1.7 days & 0.5 to 20 days \\
+\addlinespace
+Solar & panel power after losses & 0.86 & 0.1 to 10 \\
+& loss with heat & $-$0.47\% per °C & $-$2 to 0\% per °C \\
+& running temperature & 45\,°C & 20 to 100\,°C \\
+& inverter limit & 1/1.1 & 0.1 to 10 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Search.} Each version of a simulator is tuned to each unit in the same way: 128 random points, a small population bred
+from the best of them, least squares, and walks along the directions in which the error hardly changes. Two more rounds then start
+from the settings of related versions: those with one bug more or less, and the same version on the other seven units. A direct
+search finishes each round. At the end every version also tries the settings of all other versions of its unit. A version whose
+run fails counts as infinitely bad.
+
+\paragraph{Tests of the search.} On made-up data with known settings, the search has to bring the output back to within 0.1\% of
+the average value in at least 99\% of 200 cases. On measured data, a search ten times as long may lower the error by more
+than 0.5\% in at most 1\% of 300 cases. All three simulators pass both tests on bug sets that count. On sets as drawn, rivers
+fail the second test with \n{long rivers drawn} of \n{long rivers drawn of}, all in versions that explain less than half of the variance.
+A search almost three times as long did not help, because such broken versions have many separate best fits. The first 100
+sets as drawn are the only river numbers this affects.
+
+\paragraph{Water at the start.} Each river version runs through four extra years before the scored one, so that the water in the
+stores at the start does not matter. The other two simulators have no memory from one unit to the next.
+
+\section{Data}
+\label{app:data}
+
+\begin{table}[h]
+\caption{Where the data come from.}
+\label{tab:data}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\toprule
+Data & Version & Licence or terms & Source \\
+\midrule
+Race telemetry, OpenF1 & December 2026 & CC BY-NC-SA 4.0 & \citet{openf1} \\
+Circuit maps, TUM & commit e59595d & LGPL-3.0 & \citet{heilmeier2020} \\
+River list, CAMELS & 1.2 & CC BY 4.0 & \citet{addor2017} \\
+Daily river flow, USGS & December 2026 & US public domain & \citet{usgs_nwis} \\
+Daily weather, Daymet & V4 R1 & open, NASA data policy & \citet{daymet2022} \\
+Daily solar energy, PVDAQ & December 2026 & CC BY 4.0 & \citet{pvdaq2021} \\
+Sunlight, NSRDB & GOES v4.0.0 & CC BY 3.0 US & \citet{sengupta2018} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Rules.} These rules decide what data are used. They were fixed before the main runs, and none of them looks at a planted
+bug.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item Circuits: the map has the length of today's lap to within 0.6\%, a typical lap stays within 15\,m of its centre line, the
+session was dry, and at least eight cars have three clean laps.
+\item Laps: soft tyres, no gap in the telemetry over 1.35\,s, a clean start and end, and a time within 3\% of the car's best.
+\item Rivers: under 10\% of rain falls as snow, 50 to 2\,500\,km$^2$, flow between 10 and 95\% of rain, aridity under 1.5. A year
+needs flow on at least 95\% of days.
+\item Solar systems: fixed panels with one known tilt and direction, in the 48 states, one for each region of 60\,km. A year needs energy
+on at least 330 days, and few days with almost none or with impossible values.
+\item Every unit: the tuned bug-free simulator explains at least half of the variance.
+\end{itemize}
+The number of cases that each rule drops is in the repository. Units used in the pilot or looked at during the design are left out of
+the main runs. No raw data are passed on. Laps carry no driver names, and solar systems, many of them on private roofs, appear by
+number only.
+
+\section{Real bug fixes}
+\label{app:real}
+
+We collected every entry listed as a bug fix in the public change logs of pvlib and airGR, the closest relatives of our solar and
+river simulators, and of VIC, a river and land model. An entry counts if a calculation gave a wrong number. Each entry was sorted by its
+text alone into the four planted mistakes, another kind of mistake, or ``the text does not say''. An AI language model did this
+twice, in two chats that got only the rules and the texts, in different random orders. The two rounds agree on
+\n{real rounds} entries about whether an entry counts (\n{real rounds share}\%, kappa \n{real rounds kappa}) and name the same kind of
+mistake for \n{real rounds kind} (\n{real rounds kind share}\%, kappa \n{real rounds kind kappa}).
+
+\begin{table}[h]
+\caption{Real bug fixes and the four planted mistakes. Two numbers are the two rounds of sorting.}
+\label{tab:real}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\toprule
+& pvlib & airGR & VIC \\
+\midrule
+Entries & \n{real pvlib entries} & \n{real airgr entries} & \n{real vic entries} \\
+A calculated number was wrong & \n{real pvlib counted} & \n{real airgr counted} & \n{real vic counted} \\
+\quad and the text names the mistake & \n{real pvlib named} & \n{real airgr named} & \n{real vic named} \\
+\quad and it is one of the four planted ones & \n{real pvlib four} & \n{real airgr four} & \n{real vic four} \\
+Share of the four, where the mistake is named, \% & \n{real pvlib share named} & \n{real airgr share named} & \n{real vic share named} \\
+Share of the four among all that count, \% & \n{real pvlib share counted} & \n{real airgr share counted} & \n{real vic share counted} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The author's check.} The author sorted \n{real sorted by author} random entries by the same rules, without seeing the
+answers of the two rounds. The author and each round agree on \n{real author} about whether an entry counts
+(\n{real author share}\%, kappa \n{real author kappa}). Both count nine of the 50, and name the same kind of mistake for
+\n{real author kind} (\n{real author kind share}\%, kappa \n{real author kind kappa}).
+
+\paragraph{What the author knew.} Before the author sorted the entries, the author's AI review chat had filled in its own copy of the
+sheet. The author knew its totals and its answers to four of the 50 entries, all ``does not count'', and did not open its file. This
+copy is not used anywhere. Without the four entries, the author and each round agree on \n{real author less} about whether an entry counts
+(\n{real author less share}\%, kappa \n{real author less kappa}). All 50 entries stay the main number.
+
+\section{Running it again}
+\label{app:again}
+
+The repository holds the simulators, the bug lists, the random order of all bug sets, the raw result table of every set, and the
+design with a log of every change and its reason. One command rebuilds all numbers, tables and figures of this paper from the
+stored tables. Another set of scripts downloads the measurements again and repeats the runs. A public timestamp of 30 December 2026
+covers the frozen design, the bug lists and the order of the sets. Code, lists and tables may be used under the Apache 2.0 or
+the MIT licence.
+
+All runs used one machine with 4 cores (Intel Xeon, 2.10\,GHz) and 16\,GB of memory, and no graphics card.
+\ifresults
+The main runs took \n{racing/hours} hours for racing, \n{rivers/hours} for rivers and \n{solar/hours} for solar.
+
+\section{Pairs of places that hide each other}
+\label{app:pairs}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{\figures/pairs}
+\caption{\cappairs}
+\label{fig:pairs}
+\end{figure}
+
+\begin{table}[h]
+\caption{\captabpairs}
+\label{tab:pairs}
+\small
+\input{\tables/pairs}
+\end{table}
+
+\section{All numbers}
+\label{app:all}
+
+{\small
+\input{\tables/all_numbers_one}
+\input{\tables/all_numbers_varied}
+}
+\fi

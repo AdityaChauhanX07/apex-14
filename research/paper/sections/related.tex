@@ -1,0 +1,24 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Errors that cancel.} That tuning makes errors cancel each other is well known in climate and river modelling
+\citep{hourdin2017,palmer2011,beven2006}. A tuned model can fit for the wrong reasons \citep{goswami2010}, its settings can take up
+what the equations miss \citep{brynjarsdottir2014,white2014,coulon2026}, and a more realistic part can make the results worse
+\citep{sandu2013}. The study closest to ours is by \citet{dommenget2018}. They tuned 50 versions of a simplified climate model
+with wrong parameter values and then put five true values back at once. The fit got worse, and tuning again repaired most of it.
+Our study differs in four ways: what is wrong is the code and not a parameter value, fixes come one at a time, the judge is
+measured data and not the output of the same model, and the result is a share with its range, in three simulators.
+
+\paragraph{Bugs that hide each other.} Software testing plants bugs by rule \citep{jia2011}, and bugs made this way behave much
+like real ones \citep{andrews2005,just2014}. Several bugs in one program can hide each other \citep{debroy2009}, though in one set
+of small programs fewer than 1\% of pairs did \citep{li2017}. In these studies a test passes or fails and nothing is tuned.
+Scientific software often has no known right answer to test against \citep{kanewala2014}, so measured data take its place. Climate
+model developers say in interviews that when a fix is right but the results get worse, there ``may be a debate'' about
+switching it on \citep{proske2025}.
+
+\paragraph{Loops that keep what scores better.} Coding agents now improve programs by trying changes and keeping those that raise
+a score \citep{novikov2025}. Several studies ask whether such agents learn the score and not the task
+\citep{askarbekuly2026,he2026}, or write simulations that run but solve the wrong problem \citep{song2026}. Others found that
+models that differ can fit equally well \citep{frochte2026}, and that repairs of statistical programs are hard to judge once the
+program is refitted \citep{xu2026}. We ask a simpler question: if every change on offer is a correct fix, how many does the
+score turn down? We did not find a study that counts this.

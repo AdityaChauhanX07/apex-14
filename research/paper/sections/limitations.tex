@@ -1,0 +1,26 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{The bugs.} The shares belong to our list of bugs. They do not say how common such bugs are in real projects. The four
+planted mistakes are only \n{real low} to \n{real high}\% of the real bugs we looked at, depending on the library and on how one
+counts (Appendix~\ref{app:real}). Most of the others are of a kind we did not plant, such as a wrong variable or a wrong
+condition. We know of no public bug log for a lap simulator, so for racing there is no such comparison. Sorting real bugs is also a
+matter of judgement: the author and the AI language model agree only moderately on which entries count (kappa
+\n{real author kappa}).
+
+\paragraph{The bug sets.} There are always five bugs. Results by the number of bugs left show how much this matters, but only up
+to five. A set counts only if the simulator still passes as a working one, so our numbers say nothing about simulators that
+are visibly broken. They describe the bug sets that do the least damage, most of all in rivers, where most sets drawn do
+not count.
+
+\paragraph{The simulators.} We used three small simulators with four or five settings. Large ones can have hundreds, and we cannot say
+whether the share is then higher or lower. The racing simulator is our own. Its bug-free version was checked only against the
+code it came from, while the other two were checked against independent libraries.
+
+\paragraph{The measurements.} Measured data have errors of their own, and part of the misfit we call the simulator's own flaws
+belongs to them. The river weather is taken at the gauge and not over the whole catchment. The search is not perfect
+either: for river sets as drawn it missed a better fit more often than we had allowed (Section~\ref{sec:methods}).
+
+\paragraph{The fixes.} All our fixes are correct, and we know it. In practice nobody does. A rule that lets more correct fixes
+through also lets more wrong changes through, and which of the two matters more depends on how many of the changes on offer
+are wrong. Our count is also no excuse for a change that makes the match worse: most such changes may simply be wrong.

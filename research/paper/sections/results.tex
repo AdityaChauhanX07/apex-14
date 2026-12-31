@@ -1,0 +1,78 @@
+\section{Results}
+\label{sec:results}
+
+% This section was laid out before the results were opened. The numbers and the outcome of each prediction come from
+% write_numbers.py. Without its file the section stays empty.
+\ifresults
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/main_result}
+\caption{\capmainresult}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[t]
+\caption{\captabmain}
+\label{tab:main}
+\small
+\input{\tables/main_numbers}
+\end{table}
+
+\paragraph{How often.} With the same settings, \n{all/looks worse, straight away}\% of correct fixes make the match look worse, from
+the lowest to the highest of the three simulators and two kinds of data (Figure~\ref{fig:main}, Table~\ref{tab:main}).
+\n{P1} \n{P2} \n{P3} Table~\ref{tab:predictions} lists all seven predictions.
+Many fixes hardly move the error. Among those that move it by more than 1\% either way, \n{all/looks worse among visible fixes, re-tuned}\%
+look worse when tuned again. Judged on data the tuning never saw, the share is \n{all/looks worse, re-tuned, unseen data}\%.
+
+\begin{table}[t]
+\caption{\captabpredictions}
+\label{tab:predictions}
+\small
+\input{\tables/predictions}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/by_bugs_left}
+\caption{\capbybugsleft}
+\label{fig:left}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/why}
+\caption{\capwhy}
+\label{fig:why}
+\end{figure}
+
+\paragraph{Why.} Figure~\ref{fig:left} splits the share by the number of other bugs that are still in. On synthetic data, where
+the planted bugs are the only flaws, \n{all/clean: looks worse, re-tuned}\% of fixes look worse when tuned again. Of the fixes that
+look worse on measured data, the other bugs are enough for
+\n{all/of those that look worse, re-tuned, the other bugs are enough}\% and the simulator's own flaws for
+\n{all/of those that look worse, re-tuned, own flaws are enough}\%. Both are enough for
+\n{all/of those that look worse, re-tuned, both reasons}\%, and neither is for
+\n{all/of those that look worse, re-tuned, neither reason}\% (Figure~\ref{fig:why}). \n{P5}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/loop}
+\caption{\caploop}
+\label{fig:loop}
+\end{figure}
+
+\paragraph{One fix after another.} \n{P4} On average \n{one/loop, bugs left} of the five bugs are left on data from one place and
+\n{varied/loop, bugs left} on varied data (Figure~\ref{fig:loop}). \n{P6}
+
+\paragraph{Wrong changes.} \n{P7}
+
+\begin{figure}[t]
+\centering
+\includegraphics{\figures/one_set}
+\caption{\caponeset}
+\label{fig:set}
+\end{figure}
+
+\else
+\emph{Written when the results are in.}
+\fi

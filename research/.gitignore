@@ -9,3 +9,6 @@ __pycache__/
 !get_data/lists/*.csv
 !runs/*.csv
 !real_bugs/*.csv
+# built by rebuild.sh
+paper/build/
+paper/made/figures/*.png

@@ -1,0 +1,100 @@
+\section{Methods}
+\label{sec:methods}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{\figures/method}
+\caption{\capmethod}
+\label{fig:method}
+\end{figure}
+
+\ifresults
+\begin{table}[t]
+\caption{\captabsetup}
+\label{tab:setup}
+\small
+\input{\tables/setup}
+\end{table}
+\fi
+
+\paragraph{Simulators.} We use three small simulators from different fields, each with four or five settings that are tuned
+to measurements (Table~\ref{tab:setup}). The racing simulator drives a point mass round a circuit at the limit of its tyres
+and gives its speed. It is the lap simulator of apex-14, the open-source project this study grew out of. The river simulator
+is GR4J \citep{perrin2003}, which turns daily rain and temperature into daily flow, with evaporation from temperature
+\citep{oudin2005,allen1998}. The solar simulator follows the PVWatts chain from sunlight to daily energy \citep{dobos2014},
+with textbook sun angles \citep{duffie2013}. Without planted bugs they agree with apex-14, hydrogr and pvlib
+\citep{anderson2023} to within 0.00001\,m/s, 0.00001\,mm and 0.1\% of a typical day. We call these versions bug-free. They are
+still imperfect models: each leaves out real physics and never matches the measurements exactly. We call this the
+simulator's own flaws.
+
+\paragraph{Planted bugs.} A rule makes the bugs, so that nobody picks them. We wrote down all equations of each
+simulator, \n{places racing}, \n{places rivers} and \n{places solar} of them, and made the same four mistakes wherever they
+fit: a sign is flipped, a term is left out, a fixed number is doubled or halved, or a quantity is used in another common
+unit. This is mutation testing \citep{jia2011} applied to equations. The rule gives \n{bugs listed} bugs. Before the main
+runs we dropped \n{bugs cannot run} that cannot run and \n{bugs do nothing} that changes nothing, which leaves
+\n{bugs}. A second program in another language runs each bug straight from the list. It gives the same output as the
+simulators for every bug, to eight digits.
+
+A bug set has five bugs in five different equations, drawn at random. A set counts only if the simulator with all five bugs
+would still pass as a working one: once tuned, it has to explain at least half of the variance in the typical unit of data,
+for both kinds of data described below. We drew sets in a fixed random order until 200 counted for each simulator. The first
+100 sets as drawn, without this condition, are reported as well.
+
+\paragraph{Data.} Racing uses qualifying laps of the 2025 season \citep{openf1} on public circuit maps
+\citep{racetrack_database}. Rivers use daily flow \citep{usgs_nwis} from catchments on the CAMELS list
+\citep{newman2015,addor2017} with Daymet weather \citep{daymet2022}. Solar uses daily energy of fixed systems
+\citep{pvdaq2021} with satellite sunlight \citep{sengupta2018}. One unit is one lap, one river year or one solar year. Each bug
+set gets two data sets of eight units: \emph{one place}, which means eight cars in one session, eight years of one river or
+eight years of one solar system, and \emph{varied data}, one unit from each of eight places. Units from other years, or from
+two other circuits, are set aside and never tuned on. All rules for dropping data were fixed beforehand and look only at the
+measurements and the bug-free simulator. They leave \n{circuits} circuits, \n{rivers} rivers and, in solar, \n{systems one}
+systems for one place and \n{systems varied} for varied data.
+
+\paragraph{Tuning.} The error of a unit is the root mean square difference between simulated and measured speed, square root
+of flow, or daily energy. Each version of a simulator is tuned to each unit by itself, and the error of a data set is the mean
+over its eight units. An extra analysis tunes one group of settings to all eight units together. All versions get the same search: random points, a small population bred from the best of them, least
+squares, new starts from the best settings of related versions, and a direct search at the end. A search that stops too early
+could pass for a bad fix. We therefore compared it with one ten times as long, on sets that count. The long search lowered
+the error by more than 0.5\% in \n{long racing} of 300 cases in racing, \n{long rivers} in rivers and \n{long solar} in solar.
+On river sets as drawn it did so in \n{long rivers drawn}, more than the 1\% we had allowed, so the river number for sets as
+drawn is less certain.
+
+\paragraph{What is counted.} For each bug set we tune all 32 mixes of its five bugs. Between them lie 80 correct single fixes:
+one bug is repaired and the others stay. Each fix is judged twice (Figure~\ref{fig:method}). With the \emph{same settings},
+the old settings are kept. \emph{Tuned again} means that the repaired simulator gets its own best settings. A fix looks
+worse if the error rises by more than 1\%. The main number is the share of the 80 fixes that look worse, averaged over the
+200 sets of a simulator. The three simulators are never averaged. On the data it is tuned to, tuning again can only lower the
+error. That the share drops is therefore no finding. How far it drops is.
+
+From the same 32 versions we work out what happens to someone who repairs one bug after another. The \emph{loop} starts with
+all five bugs, tries correct fixes in random order, tunes again after each and keeps a fix only if the error falls by more than
+0.1\%. It ends when no fix on offer is kept. If one of these raises the error by more than 0.1\%, the loop ends with a
+\emph{blocked} fix. We compute the outcome over all orders exactly and compare the final version with the bug-free one on the
+data set aside. Finally, we add two further bugs from outside the set to each version and count how often such a wrong change
+looks better.
+
+\paragraph{Why a fix looks worse.} There are two possible reasons: the other bugs, and the simulator's own flaws. To separate
+them we repeat everything on \emph{synthetic data}, where the measured series is replaced by the output of the tuned bug-free
+simulator. There the planted bugs are the only flaws. In a second synthetic series, the real misfit of the bug-free simulator is
+moved to a wrong time and added. It has the size and rhythm of the real misfit but no link to the simulator's flaws. For each
+fix that looks worse on measured data when tuned again, we say that the other bugs are enough if it also looks worse on
+synthetic data, and that the simulator's own flaws are enough if fixing the same bug looks worse on measured data with no
+other bug in.
+
+\paragraph{Predictions and ranges.} A small pilot on other laps and rivers led to seven predictions, P1 to P7 in
+Table~\ref{tab:predictions}, each with a line that decides it. Predictions, bug list, code and the random order of all sets
+were frozen in public, with an outside timestamp, before the main runs. Ranges are the middle 95\% of 10\,000 resamples of the
+bug sets. Where there are few places, in racing and for one place in solar, each resample also draws the places again,
+independently of the sets \citep[the pigeonhole bootstrap,][]{owen2007,owen2012}. If no set shows an effect, the upper limit is the
+exact one for 200 sets, \n{exact limit}\%. A prediction holds if every range lies on its side of the line, and fails if one
+lies wholly on the other side. Otherwise it is unsettled. We chose 200 sets because, going by the pilot, they have a chance of 89\% in
+rivers and more in racing to show a difference of two points between one place and varied data.
+
+\paragraph{Attempts to break the result.} Also fixed beforehand: other cutoffs from 0.1 to 5\%, mean absolute error in place of
+root mean square, plain flow in rivers, three tuned settings in racing, a search ten times as long, and leaving out each
+circuit, region, type of mistake and single bug in turn.
+
+\paragraph{Real bugs.} To see how close the four planted mistakes are to real ones, we took all \n{real entries} entries on bug
+fixes from the public change logs of pvlib, airGR and the river model VIC. An AI language model sorted them twice by their text
+alone, in two chats that did not know of each other. The author sorted \n{real sorted by author} random entries
+(Appendix~\ref{app:real}).

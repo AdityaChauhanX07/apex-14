@@ -1,9 +1,9 @@
-"""Draw the figures of the paper from the finished tables: python draw.py trial|main [folder]
+"""Draw the figures of the paper from the finished tables: python draw.py trial|main|start [folder]
 
 Needs matplotlib and numpy, and the numbers that results.py has written. Every share and range comes from
 ../runs/<run>_numbers.csv. Only where the loop ends, the pairs of places and the map of one bug set are worked out here,
 straight from the raw tables, and the first is checked against the same file.
-Writes a PDF for the paper and a PNG for the slides.
+Writes a PDF for the paper and a PNG for the slides. "start" draws only the first two, which show no results.
 """
 import csv, json, sys
 from pathlib import Path
@@ -36,7 +36,7 @@ plt.rcParams.update({
 })
 
 numbers = {(r["simulator"], r["data"], r["number"]): [float(r[c]) for c in ("value", "low", "high")]
-           for r in csv.DictReader(open(HERE.parent / f"runs/{RUN}_numbers.csv"))}
+           for r in (csv.DictReader(open(HERE.parent / f"runs/{RUN}_numbers.csv")) if RUN != "start" else [])}
 get = lambda sim, kind, name: 100 * np.array(numbers[sim, kind, name])
 
 
@@ -253,7 +253,6 @@ def loop():
     right.set_xticks([0, 25, 50, 75, 100], ["0", "", "50%", "", "100%"])
     right.grid(axis="x")
     fig.text(0.185, 0.985, "Bugs left when the loop stops", fontweight="semibold", va="top", fontsize=8)
-    fig.text(0.5, 0.982, "tuned again after each fix", va="top", fontsize=7, color=S["soft"])
     right.set_title("Stopped by a correct fix\nthat looks worse", pad=5)
     marks = [plt.Rectangle((0, 0), 1, 1, color=c) for c in S["steps"]]
     fig.legend(marks, [str(n) for n in range(6)], loc="upper left", ncols=6, bbox_to_anchor=(0.175, 0.915), handlelength=0.9, handleheight=0.9, columnspacing=1.1, handletextpad=0.4)
@@ -320,7 +319,7 @@ def one_set(sim="racing", kind="varied", which=0):
 
 
 if __name__ == "__main__":
-    data = {sim: tables(RUN, sim) for sim in SIMS}
-    for f in (opening, method, main_result, by_bugs_left, why, loop, pairs, one_set):
+    data = {sim: tables(RUN, sim) for sim in SIMS} if RUN != "start" else {}
+    for f in (opening, method) + ((main_result, by_bugs_left, why, loop, pairs, one_set) if data else ()):
         f()
     print("figures in", OUT)

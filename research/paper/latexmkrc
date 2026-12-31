@@ -1,0 +1,3 @@
+# the sources are listed in ../literature
+use Cwd;
+ensure_path('BIBINPUTS', getcwd() . '/../literature');
