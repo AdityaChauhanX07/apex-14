@@ -41,7 +41,7 @@ get = lambda sim, kind, name: 100 * np.array(numbers[sim, kind, name])
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.pdf")
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})  # the same file every time
     fig.savefig(OUT / f"{name}.png", dpi=300)
     plt.close(fig)
 

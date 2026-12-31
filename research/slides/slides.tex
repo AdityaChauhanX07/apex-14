@@ -1,0 +1,196 @@
+% The slides of the walkthrough, in the look of the paper's figures. rebuild.sh builds them with lualatex.
+% Numbers come from the same files as in the paper: \n{key}, written by ../paper/write_numbers.py
+\documentclass[aspectratio=169,10pt,t]{beamer}
+\usepackage[no-math]{fontspec}
+\usepackage{booktabs,colortbl,array}
+\setmainfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic]
+\usefonttheme{professionalfonts}
+
+\definecolor{ink}{HTML}{191919}
+\definecolor{soft}{HTML}{5C5C5C}
+\definecolor{line}{HTML}{E2E2E2}
+\definecolor{marked}{HTML}{E2E2E2}
+\definecolor{first}{HTML}{257DE0}  % same settings
+\definecolor{again}{HTML}{F47230}  % tuned again
+
+\newcommand{\n}[1]{\ifcsname n@#1\endcsname\csname n@#1\endcsname\else\PackageWarning{slides}{no number for "#1"}\textcolor{red}{??}\fi}
+\providecommand{\made}{../paper/made}
+\input{../paper/made/facts}
+\newif\ifresults
+\InputIfFileExists{\made/results}{\resultstrue}{}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{6mm}{\fontsize{16}{19}\selectfont\bfseries\insertframetitle\par}}
+\setbeamertemplate{footline}{\hfill{\fontsize{6.5}{8}\selectfont\color{soft}\insertframenumber}\hspace{9mm}\vspace{4mm}}
+\newcommand{\source}[1]{\vfill{\fontsize{6.5}{8.5}\selectfont\color{soft}#1\par}\vspace{1mm}}
+\newcommand{\head}[1]{{\bfseries #1}\par\vspace{1.5mm}}
+\newcommand{\soft}[1]{\leavevmode{\color{soft}#1}}
+\newcommand{\bignum}[1]{{\fontsize{26}{30}\selectfont\bfseries #1}}
+\newcommand{\slip}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{marked}{\bfseries\strut#1}}}  % where the bug is
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\fontsize{24}{30}\selectfont\bfseries When a correct bug fix makes\\ a tuned simulator look worse\par}
+\vspace{6mm}
+Aditya Chauhan\par
+\vspace{1mm}
+\soft{\small github.com/AdityaChauhanX07/apex-14}
+\vfill
+\end{frame}
+
+\begin{frame}{One bug is fixed, and the match gets worse}
+\vspace{2mm}
+\includegraphics[width=\linewidth]{\made/figures/opening}
+
+\vspace{2mm}
+The fix is correct. Whoever keeps a change only if the match improves throws it away.
+\source{River simulator, eight years of one river, picked because it shows the problem clearly.}
+\end{frame}
+
+\begin{frame}{It happens in practice}
+\vspace{5mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.29\linewidth}
+\head{A climate model}
+A coding error in the ocean part was fixed. The surface drifted colder, and the model had to be tuned again.
+
+\vspace{3mm}
+\soft{One version never got the fix. Its main runs had already begun.}
+\end{column}
+\begin{column}{0.29\linewidth}
+\head{A maize model}
+Simulated soil water was replaced with measured values.
+
+\vspace{4mm}
+{\fontsize{19}{23}\selectfont\bfseries 4.8 to 14.5\%\par}
+
+\vspace{2mm}
+\soft{error of the yield, until the settings were tuned again}
+\end{column}
+\begin{column}{0.29\linewidth}
+\head{Coding agents}
+They try many changes and keep those that improve a score.
+
+\vspace{3mm}
+\soft{Often nobody looks at what they turn down.}
+\end{column}
+\end{columns}
+\source{Mauritsen et al.\ 2019, Sima et al.\ 2020, Novikov et al.\ 2025}
+\end{frame}
+
+\begin{frame}{The question}
+\vspace{8mm}
+{\fontsize{17}{25}\selectfont How often does a correct bug fix make a tuned simulator match real data worse, and how much rarer do
+\textcolor{again}{\bfseries tuning again} and {\bfseries varied data} make it?\par}
+
+\vspace{9mm}
+\soft{Closest study: five true parameter values put back at once into a tuned climate model, judged against output of the same
+model. We found no study that counts single fixes in the code against real measurements.}
+\source{Dommenget and Rezny 2018}
+\end{frame}
+
+\begin{frame}{Three small simulators from different fields}
+\vspace{5mm}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}L{0.19\linewidth}L{0.235\linewidth}L{0.235\linewidth}L{0.235\linewidth}@{}}
+& \bfseries Racing & \bfseries Rivers & \bfseries Solar \\
+\arrayrulecolor{line}\midrule
+\soft{Model} & one lap at the limit of grip & rain to river flow (GR4J) & sunlight to energy (PVWatts) \\
+\soft{Judged against} & car speed, 2025 season & daily flow, US rivers & daily energy, US systems \\
+\soft{Tuned settings} & 5 & 4 & 4 \\
+\soft{Possible bugs} & \n{bugs racing} & \n{bugs rivers} & \n{bugs solar} \\
+\soft{Places in data} & \n{circuits} circuits & \n{rivers} rivers & \n{systems one}\,+\,\n{systems varied} systems \\
+\end{tabular}
+\source{Solar: \n{systems one} systems with ten good years for data from one place, \n{systems varied} for varied data.}
+\end{frame}
+
+\begin{frame}{A rule makes the bugs, so nobody picks them}
+\vspace{5mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.62\linewidth}
+\soft{Example: evaporation in the river simulator}\par\vspace{2.5mm}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{0.32\linewidth}l@{}}
+Correct & E = R (T + 5) / 245 \\
+\arrayrulecolor{line}\midrule
+Wrong sign & E = R (T \slip{$-$} 5) / 245 \\
+Missing term & E = R (T \slip{\phantom{+ 5}}) / 245 \\
+Wrong number & E = R (T + \slip{10}) / 245 \\
+Unit mix-up & E = R (\slip{T in °F} + 5) / 245 \\
+\end{tabular}
+\end{column}
+\begin{column}{0.32\linewidth}
+\bignum{\n{bugs}}\par
+\soft{bugs in \n{equations} equations}
+
+\vspace{5mm}
+\bignum{5}\par
+\soft{at a time, drawn at random}
+
+\vspace{5mm}
+\bignum{200}\par
+\soft{sets for each simulator, all of which still pass as a working one}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Every correct fix is judged twice}
+\vspace{2mm}
+\includegraphics[width=\linewidth]{\made/figures/method}
+
+\vspace{1mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.47\linewidth}
+\head{Data from one place}
+\soft{Eight cars in one session, or eight years of one river or solar system}
+\end{column}
+\begin{column}{0.47\linewidth}
+\head{Varied data}
+\soft{The same amount of data, from eight different places}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why does a correct fix look worse?}
+\vspace{5mm}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}L{0.4\linewidth}L{0.2\linewidth}L{0.3\linewidth}@{}}
+& \bfseries The other bugs & \bfseries Its own flaws \\
+\arrayrulecolor{line}\midrule
+{\bfseries Measured data} & possible reason & possible reason \\
+{\bfseries Synthetic data}\newline\soft{\small made by the simulator without bugs} & possible reason & none \\
+{\bfseries Measured data, no other bug in} & none & possible reason \\
+\end{tabular}
+
+\vspace{5mm}
+A simulator without bugs still leaves out real physics. These are its own flaws. The same fixes on synthetic data show what the
+other bugs do by themselves.
+\end{frame}
+
+\begin{frame}{Seven predictions, frozen before the main runs}
+\vspace{4mm}
+\renewcommand{\arraystretch}{1.42}
+\small
+\begin{tabular}{@{}>{\bfseries}p{0.05\linewidth}L{0.88\linewidth}@{}}
+P1 & Tuned again, more than 5\% of correct fixes still look worse. \\
+P2 & Tuning again cuts the share by half or more. \\
+P3 & One place and varied data differ by less than 5 points. \\
+P4 & More than a quarter of keep-if-better loops end with a correct fix they refuse. \\
+P5 & With no other bug in, fixes look worse more often than on noisy synthetic data. \\
+P6 & Less than a third of these loops end more than 5\% worse on unseen data. \\
+P7 & Tuning again lets through more correct fixes than wrong changes. \\
+\end{tabular}
+\source{Design, bug list, code and the order of all bug sets are public, with an outside timestamp of 30 December 2026.}
+\end{frame}
+
+% The slides with the results come here once they are in.
+
+\end{document}

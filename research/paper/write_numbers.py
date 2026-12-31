@@ -38,6 +38,7 @@ def facts():
         mine = [b for b in bugs if b["simulator"] == s]
         found[f"places {s}"], found[f"bugs {s}"] = len({b["place"] for b in mine}), sum(b["bug"] not in gone for b in mine)
 
+    found["equations"] = sum(found[f"places {s}"] for s in SIMS)
     found["circuits"] = len({r["circuit"] for r in rows("get_data/lists/racing_2025.csv")})
     found["rivers"] = sum(r["group"] == "main" for r in rows("get_data/lists/rivers.csv"))
     bad = {r["unit"].split("_")[0] for r in rows("get_data/lists/bad_fit.csv") if (r["simulator"], r["group"]) == ("solar", "main")}

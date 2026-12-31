@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds every number, table and figure of the paper again from the stored tables, then the paper: sh rebuild.sh
-# Needs Python with numpy and matplotlib, the Inter font and LaTeX. The simulators do not run again.
-#   sh rebuild.sh trial <folder>   the same with the 12 trial sets, to test it. The paper is then built in that folder
+# Builds every number, table and figure again from the stored tables, then the paper and the slides: sh rebuild.sh
+# Needs Python with numpy and matplotlib, the Inter font, and LaTeX with latexmk and lualatex. The simulators do not run again.
+#   sh rebuild.sh trial <folder>   the same with the 12 trial sets, to test it. Everything is then built in that folder
 set -e
 cd "$(dirname "$0")"
 run=${1:-main}
@@ -23,6 +23,13 @@ if $python runs/results.py "$run" > /dev/null; then
 else
     $python figures/draw.py start "$made/figures"
 fi
-cd paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error -quiet -outdir="$(dirname "$made")/build" -usepretex="\\def\\made{$made}" main.tex > /dev/null
-grep -h "no number for\|undefined\|Overfull" "$(dirname "$made")/build/main.log" || echo "no missing numbers or references"
+out=$(dirname "$made")/build
+[ -n "$2" ] || out=build
+(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error -quiet -outdir="$out" -usepretex="\\def\\made{$made}" main.tex > /dev/null 2>&1) || true
+(cd slides && latexmk -lualatex -interaction=nonstopmode -halt-on-error -quiet -outdir="$out" -usepretex="\\def\\made{$made}" slides.tex > /dev/null 2>&1) || true
+for f in paper/main slides/slides; do
+    dir=$out
+    [ "$out" = build ] && dir=$(dirname $f)/build
+    ls "$dir/$(basename $f).pdf"
+    grep -h "^!\|no number for\|undefined\|Overfull" "$dir/$(basename $f).log" || echo "no missing numbers or references"
+done
