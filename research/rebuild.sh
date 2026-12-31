@@ -17,6 +17,7 @@ if $python runs/results.py "$run" > /dev/null; then
     robust=$!
     $python runs/check_results.py "$run"
     wait $robust
+    $python runs/check_robust.py "$run"
     grep "are there, left out" "runs/${run}_robust.txt" | sort | uniq -c || true
     $python figures/tables.py "$run" "$made/tables"
     $python figures/draw.py "$run" "$made/figures"
