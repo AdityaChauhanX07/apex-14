@@ -120,14 +120,14 @@ apex-14 (Apache 2.0 or MIT).
 \label{app:real}
 
 We collected every entry listed as a bug fix in the public change logs of pvlib and airGR, the closest relatives of our solar and
-river simulators, and of VIC, a river and land model. An entry counts if a calculation gave a wrong number. Each entry was sorted by its
-text alone into the four planted mistakes, another kind of mistake, or ``the text does not say''. An AI language model did this
-twice, in two chats that got only the rules and the texts, in different random orders. The two rounds agree on
+river simulators, and of VIC, a river and land model. An entry counts if a calculation gave a wrong number. Each entry was classified by its
+text alone as one of the four planted mistakes, another kind of mistake, or ``the text does not say''. Classification was performed using
+two separate LLM runs, which received only the rules and the texts, in different random orders. The two runs agree on
 \n{real rounds} entries about whether an entry counts (\n{real rounds share}\%, Cohen's kappa \n{real rounds kappa}, where 1 is perfect agreement and 0 is chance, \citealp{cohen1960}) and name the same kind of
 mistake for \n{real rounds kind} (\n{real rounds kind share}\%, kappa \n{real rounds kind kappa}). Table~\ref{tab:real} gives the counts.
 
 \begin{table}[h]
-\caption{Real bug fixes and the four planted mistakes. Two numbers are the two rounds of sorting.}
+\caption{Real bug fixes and the four planted mistakes. Two numbers are the two LLM runs.}
 \label{tab:real}
 \small
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
@@ -149,14 +149,14 @@ list. We therefore weighted the four types as often as they occur there. The sha
 \n{all/weighted like the real bugs}\%, and none of the six numbers moves by more than \n{weighted like the real bugs, most} points. This was
 added after the main results were opened.
 
-\paragraph{The author's check.} The author sorted \n{real sorted by author} random entries by the same rules, without seeing the
-answers of the two rounds. The author and each round agree on \n{real author} about whether an entry counts
+\paragraph{Human check.} The author classified \n{real sorted by author} random entries by the same rules, without seeing the
+results of the two LLM runs. The author and each LLM run agree on \n{real author} about whether an entry counts
 (\n{real author share}\%, kappa \n{real author kappa}). Both count nine of the 50, and name the same kind of mistake for
 \n{real author kind} (\n{real author kind share}\%, kappa \n{real author kind kappa}).
 
-\paragraph{What the author knew.} Before the author sorted the entries, the author's AI review chat had filled in its own copy of the
-sheet. The author knew its totals and its answers to four of the 50 entries, all ``does not count'', and did not open its file. This
-copy is not used anywhere. Without the four entries, the author and each round agree on \n{real author less} about whether an entry counts
+\paragraph{Prior exposure.} Before the author classified the entries, a preliminary LLM-assisted review had classified the same 50 entries. The
+author knew its totals and its classifications of four of them, all ``does not count'', and did not open its file. These
+classifications are not used anywhere. Without the four entries, the author and each LLM run agree on \n{real author less} about whether an entry counts
 (\n{real author less share}\%, kappa \n{real author less kappa}). All 50 entries stay the main number.
 
 \section{Running it again}
@@ -174,9 +174,15 @@ at 22:19 UTC on the same day.
 \paragraph{Computing.} All main runs used one machine with 4 cores (Intel Xeon, 2.10\,GHz) and 16\,GB of memory, and no graphics card.
 \ifresults
 They took \n{racing/hours} hours for racing, \n{rivers/hours} for rivers and \n{solar/hours} for solar, \n{hours} in all. The pilot took
-about half an hour, the trial run \n{trial hours} hours and the final tests of the search about one hour, and the
-reruns of Appendix~\ref{app:attempts} \n{rerun hours} hours on two machines of the same size. Early tests while the programs were being written
+about half an hour, the trial run and the final tests of the search about \n{trial hours} hour each, and the reruns of
+Appendix~\ref{app:attempts} \n{rerun hours} hours on two machines of the same size. Early tests while the programs were being written
 were not timed.
+
+\paragraph{Verification.} A second set of scripts recomputes the main numbers and the shares of Table~\ref{tab:attempts} from the raw
+tables. An LLM-assisted review also recomputed the numbers of Tables~\ref{tab:main}, \ref{tab:predictions}, \ref{tab:attempts}, \ref{tab:one}
+and~\ref{tab:varied} with separate code, and repeated nine of the main bug sets from fresh downloads on a second machine. All results
+agreed, the ranges to within the noise of resampling. The racing reruns of Appendix~\ref{app:attempts} were run on that machine as part
+of the review.
 
 \section{Attempts to break the result}
 \label{app:attempts}
@@ -199,9 +205,10 @@ force are tuned, while brake force and grip keep their untuned values. The searc
 below it gives the difference to the usual search on the same sets.
 
 \ifcsname n@long rivers flow again\endcsname
-On trial data the search was tested again for each kind of rerun. A search ten times as long lowered the mean absolute error by more than
-0.5\% in \n{long racing absolute} of 100 cases in racing, \n{long rivers absolute} in rivers and \n{long solar absolute} in solar. With three settings
-it did so in \n{long racing three} of 100, and with plain flow in \n{long rivers flow} of 100 and in \n{long rivers flow again} of \n{long rivers flow again of} others.
+On trial data the search was tested again for each kind of rerun. With the mean absolute error, a search ten times as long lowered the error
+by more than 0.5\% in \n{long racing absolute} of 100 cases in racing, \n{long rivers absolute} in rivers and \n{long solar absolute} in solar, and with
+three settings in \n{long racing three} of 100. With plain flow it did so in \n{long rivers flow} of 100, more than the 1\% allowed. We repeated that
+test on \n{long rivers flow again of} other cases before the rerun and found \n{long rivers flow again}.
 \fi
 
 \section{One bug set in full}

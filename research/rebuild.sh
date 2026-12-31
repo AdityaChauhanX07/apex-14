@@ -35,3 +35,5 @@ for f in paper/main slides/slides; do
     ls "$dir/$(basename $f).pdf"
     grep -h "^!\|no number for\|undefined\|Overfull" "$dir/$(basename $f).log" || echo "no missing numbers or references"
 done
+# the finished files, linked at the top of the README
+[ -n "$2" ] || { cp paper/build/main.pdf paper.pdf; cp slides/build/slides.pdf slides.pdf; }

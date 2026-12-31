@@ -215,7 +215,9 @@ def results(run, folder):
     found["hours"] = f"{found['hours']:.0f}"
     used = lambda paths: sum(json.loads(l).get("seconds", 0) for p in paths for l in lzma.open(p, "rt")) / 3600
     raw = ROOT / "runs/raw"
-    found["trial hours"] = f"{used(p for p in sorted(raw.glob('trial_*.jsonl.xz')) if 'settings' not in p.name):.0f}"
+    # both lines of a set (one place, varied data) hold the time of the whole set, so each set counts once
+    once = lambda paths: sum({(p, d.get("set")): d.get("seconds", 0) for p in paths for d in map(json.loads, lzma.open(p, "rt"))}.values()) / 3600
+    found["trial hours"] = WORDS[round(once(p for p in sorted(raw.glob("trial_*.jsonl.xz")) if "settings" not in p.name))]
     found["rerun hours"] = f"{used(p for change in RERUNS for p in sorted((raw / 'parts').glob(f'{run}_{change}_*.jsonl.xz')) if 'settings' not in p.name):.0f}"
 
     # worked out from the raw tables: loops that fix all five bugs, sets in which no fix looks worse, pairs of equations

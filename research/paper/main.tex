@@ -18,7 +18,13 @@
 \input{../figures/captions}
 
 \title{When a correct bug fix makes\\ a tuned simulator look worse}
-\author{Aditya Chauhan \\ Rhodes College \\ Memphis, TN, USA}
+\author{Aditya Chauhan \\ Rhodes College, Memphis, Tennessee, USA}
+
+% captions of long tables in the same size as all others
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\LT@makecaption}{\sbox\@tempboxa}{\normalsize\sbox\@tempboxa}{}{\errmessage{longtable caption not patched}}
+\makeatother
 
 \begin{document}
 \maketitle

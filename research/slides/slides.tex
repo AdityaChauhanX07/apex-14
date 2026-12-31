@@ -185,7 +185,7 @@ other bugs do by themselves.
 P1 & Tuned again, more than 5\% of correct fixes still look worse. \\
 P2 & Tuning again cuts the share by half or more. \\
 P3 & One place and varied data differ by less than 5 points. \\
-P4 & More than a quarter of keep-if-better loops end with a blocked fix, one that raises the error. \\
+P4 & Over a quarter of keep-if-better loops are left with a fix that raises the error. \\
 P5 & With no other bug in, fixes look worse more often than on noisy synthetic data. \\
 P6 & Less than a third of these loops end more than 5\% worse on unseen data. \\
 P7 & Tuning again lets through more correct fixes than wrong changes. \\
@@ -218,7 +218,7 @@ Without the planted bugs the simulator would match synthetic data perfectly. Eve
 \includegraphics[width=0.84\linewidth]{\made/figures/by_bugs_left}\par
 \raggedright
 \vspace{1mm}
-\soft{On measured data, from \n{all/looks worse, re-tuned, 1 left}\% with no other bug to
+\soft{On measured data: \n{all/looks worse, re-tuned, 1 left}\% with no other bug,
 \n{all/looks worse, re-tuned, 5 left}\% with four.}
 \end{frame}
 
@@ -283,10 +283,10 @@ None of these choices makes the effect go away.
 \end{column}
 \begin{column}{0.29\linewidth}
 \head{The simulators are small}
-\soft{Four or five tuned settings. Large simulators can have hundreds.}
+\soft{Four or five tuned settings. Large simulators can have hundreds. In racing, fewer settings gave a higher share.}
 \end{column}
 \begin{column}{0.29\linewidth}
-\head{Only working ones count}
+\head{Only working ones}
 \soft{With all five bugs in, a simulator still had to explain half of the variance. Among river sets only \n{rivers/counting}\% did.}
 \end{column}
 \end{columns}
