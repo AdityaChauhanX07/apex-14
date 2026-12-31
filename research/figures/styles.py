@@ -4,6 +4,7 @@ STYLE = {
     "first": "#257de0",  # blue: one bug fixed, same settings
     "again": "#f47230",  # orange: one bug fixed, tuned again
     "quiet": "#8a8a8a",  # grey: the control on synthetic data, and what is neither of the two
+    "flaws": "#7a4fc4",  # purple: the simulator's own flaws
     "steps": ["#b0b0b0", "#959595", "#7b7b7b", "#616161", "#474747", "#2d2d2d"],  # 0 to 5 bugs left
     "shade": ["#fdf1ea", "#f47230", "#7a2d08"],
 }

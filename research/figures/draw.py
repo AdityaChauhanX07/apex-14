@@ -11,11 +11,12 @@ from pathlib import Path
 os.environ["SOURCE_DATE_EPOCH"] = "1"  # the embedded fonts carry a date, so it is always the same one
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.legend_handler
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-from common import KINDS, SIMS, errors, fewest, loop_ends, pairs as count_pairs, places, share_worse, tables, verdict
+from common import KINDS, SHOWN, SIMS, errors, fewest, loop_ends, pairs as count_pairs, places, tables, typical, verdict
 from fonts import inter
 from styles import STYLE as S
 
@@ -42,8 +43,15 @@ get = lambda sim, kind, name: 100 * np.array(numbers[sim, kind, name])
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})  # the same file every time
-    fig.savefig(OUT / f"{name}.png", dpi=300)
+    # empty space above and below is cut off, the width stays
+    fig.canvas.draw()
+    inked = [b for b in (a.get_tightbbox() for ax in fig.axes for a in (ax.get_children() if ax.axison else ax.texts + ax.patches) if a is not ax.patch and a.get_visible()) if b]
+    inked += [a.get_tightbbox() for a in fig.texts + fig.legends]
+    inch = lambda y: y / fig.dpi
+    low, high = max(0, inch(min(b.y0 for b in inked)) - 0.015), min(fig.get_figheight(), inch(max(b.y1 for b in inked)) + 0.015)
+    cut = matplotlib.transforms.Bbox([[0, low], [fig.get_figwidth(), high]])
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None}, bbox_inches=cut)  # the same file every time
+    fig.savefig(OUT / f"{name}.png", dpi=300, bbox_inches=cut)
     plt.close(fig)
 
 
@@ -52,12 +60,11 @@ def draft(fig):
         fig.text(0.995, 0.004, "trial run, 12 bug sets each, not a result", ha="right", va="bottom", fontsize=5.5, color=S["soft"])
 
 
-def dot(ax, x, y, low, high, color, hollow=False, across=True, size=5.5):
-    """a number with its range"""
-    line = ([low, high], [y, y]) if across else ([x, x], [low, high])
-    ax.plot(*line, color=color, lw=1.5, solid_capstyle="round", zorder=3)
-    ax.plot([x], [y], "o", ms=size + 1.8, color="white", zorder=4)
-    ax.plot([x], [y], "o", ms=size, mfc="white" if hollow else color, mec=color, mew=1.3, zorder=5)
+def dot(ax, x, y, low, high, color, hollow=False, size=4):
+    """a number with its range, which stays in sight even if it is hardly wider than the dot"""
+    ax.plot([x], [y], "o", ms=size, mfc="white" if hollow else color, mec=color, mew=1, zorder=4)
+    ax.plot([low, high], [y, y], color=color, lw=1.1, solid_capstyle="butt", zorder=5)
+    ax.plot([low, high], [y, y], "|", color=color, ms=size + 1.5, mew=1.1, zorder=5)
 
 
 def opening():
@@ -83,7 +90,7 @@ def opening():
         ax.set_xticks([15, 107, 197, 288], ["Oct", "Jan", "Apr", "Jul"])
     axes[0].text(330, 1.2, "simulated", ha="right", fontsize=6.5)
     axes[0].text(140, 0.12, "measured", ha="center", fontsize=6.5)
-    axes[0].text(0, 0.925, "mm per day", transform=axes[0].transAxes, fontsize=6.5, color=S["soft"], va="center")
+    axes[0].text(0, 0.925, "mm a day, square-root scale", transform=axes[0].transAxes, fontsize=6, color=S["soft"], va="center")
     save(fig, "opening")
 
 
@@ -110,7 +117,7 @@ def method():
     h, mid = 0.72, 0.98
     box(0.05, mid - h / 2, 0.98, h, "Simulator", "correct equations")
     arrow((1.03, mid), (1.19, mid))
-    box(1.21, mid - h / 2, 0.98, h, "Plant 5 bugs", "single slips", "in the code")
+    box(1.21, mid - h / 2, 0.98, h, "Plant 5 bugs", "single mistakes", "in the equations")
     arrow((2.19, mid), (2.35, mid))
     box(2.37, mid - h / 2, 1.02, h, "Tune", "settings fitted to", "each of 8 laps", "or years")
     arrow((3.39, mid), (3.46, mid), (3.46, 1.4), (3.59, 1.4))
@@ -128,37 +135,39 @@ def method():
 
 def main_result():
     """how often a correct fix looks worse, with the same settings and tuned again"""
-    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.75), sharey=True)
-    fig.subplots_adjust(left=0.2, right=0.975, top=0.86, bottom=0.155, wspace=0.14)
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.55), sharey=True)
+    fig.subplots_adjust(left=0.2, right=0.975, top=0.85, bottom=0.165, wspace=0.14)
     rows = [("straight away", "one"), ("straight away", "varied"), ("re-tuned", "one"), ("re-tuned", "varied")]
     at = [0, 1, 2.5, 3.5]
     for ax, sim in zip(axes, SIMS):
         for y, (way, kind) in zip(at, rows):
             color = S["first"] if way == "straight away" else S["again"]
-            for name, up, hollow in ((f"looks worse, {way}", 0, False), (f"clean: looks worse, {way}", 0.27, True)):
+            for name, up, hollow in ((f"looks worse, {way}", 0, False), (f"clean: looks worse, {way}", 0.3, True)):
                 v, low, high = get(sim, kind, name)
-                dot(ax, v, y + up, low, high, color if not hollow else S["quiet"], hollow, size=5.5 if not hollow else 4)
+                dot(ax, v, y + up, low, high, color if not hollow else S["quiet"], hollow, size=4 if not hollow else 3)
                 if not hollow:
-                    ax.text(v, y - 0.17, f"{v:.0f}%", ha="center", va="bottom", fontsize=7, fontweight="semibold")
-        ax.set_title(sim, pad=6)
-        ax.set_xlim(0, 100)
+                    ax.text(v, y - 0.2, f"{v:.0f}%", ha="center", va="bottom", fontsize=7, fontweight="semibold")
+        ax.set_title(sim.capitalize(), pad=6)
+        ax.set_xlim(0, 80)
         ax.set_ylim(3.95, -0.6)
-        ax.set_xticks([0, 25, 50, 75, 100], ["0", "25%", "50%", "75%", ""])
+        ax.set_xticks([0, 20, 40, 60, 80], ["0", "20%", "40%", "60%", "80%" if sim == SIMS[-1] else ""])
         ax.grid(axis="x")
     axes[0].set_yticks(at, [KINDS[k] for _, k in rows])
     for y, words in ((-0.5, "Same settings"), (2, "Tuned again")):
         axes[0].text(-0.07, y, words, transform=axes[0].get_yaxis_transform(), fontsize=7.5, fontweight="semibold", va="center", ha="right")
     axes[1].set_xlabel("share of correct fixes that make the match look worse")
-    marks = [plt.Line2D([], [], marker="o", ms=5, color=S["ink"], lw=1.5), plt.Line2D([], [], marker="o", ms=4, mfc="white", mew=1.3, color=S["quiet"], lw=1.5)]
-    fig.legend(marks, ["measured data", "synthetic data where the planted bugs are the only flaws"], loc="upper right", ncols=2, bbox_to_anchor=(0.99, 1.01), handlelength=1.6, columnspacing=1.6)
+    mark = lambda color, **more: plt.Line2D([], [], marker="o", ms=4, color=color, lw=1.1, **more)
+    marks = [(mark(S["first"]), mark(S["again"])), mark(S["quiet"], mfc="white", mew=1)]
+    fig.legend(marks, ["measured data", "synthetic data where the planted bugs are the only flaws"], loc="upper right", ncols=2, bbox_to_anchor=(0.99, 1.035),
+               handlelength=2.6, columnspacing=1.6, handler_map={tuple: matplotlib.legend_handler.HandlerTuple(ndivide=None, pad=0.6)})
     draft(fig)
     save(fig, "main_result")
 
 
 def by_bugs_left():
     """tuned again, against the number of other bugs that are still in"""
-    fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 3.05), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.81, bottom=0.13, wspace=0.1, hspace=0.32)
+    fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 2.8), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.795, bottom=0.14, wspace=0.1, hspace=0.35)
     top = max(get(s, k, f"{c}looks worse, re-tuned, {n} left")[2] for s in SIMS for k in KINDS for c in ("", "clean: ") for n in range(1, 6))
     for row, kind in zip(axes, KINDS):
         for ax, sim in zip(row, SIMS):
@@ -167,10 +176,10 @@ def by_bugs_left():
                 ax.fill_between(range(5), v[:, 1], v[:, 2], color=color, alpha=0.13, lw=0)
                 ax.plot(range(5), v[:, 0], color=color, lw=1.5, solid_capstyle="round", zorder=3)
                 ax.plot(range(5), v[:, 0], "o", ms=4.5, mfc="white" if control else color, mec=color, mew=1.3, zorder=4, clip_on=False)
-            ax.set_title(f"{sim}, {KINDS[kind]}", pad=4)
+            ax.set_title(f"{sim.capitalize()}, {KINDS[kind]}", pad=4)
             ax.set_ylim(0, np.ceil(top / 10) * 10)
-            ax.yaxis.set_major_locator(plt.MultipleLocator(20))
-            ax.yaxis.set_major_formatter(lambda x, _: f"{x:.0f}%")
+            ax.yaxis.set_major_locator(plt.MultipleLocator(10))
+            ax.yaxis.set_major_formatter(lambda x, _: f"{x:.0f}%" if x else "0")
             ax.set_xticks(range(5))
             ax.set_xlim(-0.2, 4.2)
             ax.grid(axis="y")
@@ -184,9 +193,9 @@ def by_bugs_left():
 
 def why():
     """of the correct fixes that look worse when tuned again: are the other bugs enough, or the simulator's own flaws?"""
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.0))
+    fig, ax = plt.subplots(figsize=(WIDTH, 1.85))
     fig.subplots_adjust(left=0.185, right=0.965, top=0.79, bottom=0.15)
-    parts = [("only the other bugs", S["steps"][4]), ("both", S["steps"][2]), ("only the simulator's own flaws", S["again"]), ("neither alone", S["none"])]
+    parts = [("only the other bugs", S["steps"][4]), ("both", S["steps"][2]), ("only the simulator\u2019s own flaws", S["flaws"]), ("neither alone", S["none"])]
     y, ticks = 0, []
     for sim in SIMS:
         for kind in KINDS:
@@ -195,11 +204,11 @@ def why():
             shares, left = (others - both, both, own - both, neither), 0
             assert abs(sum(shares) - 100) < 0.01, "the four parts do not add up"
             for n, (share, (_, color)) in enumerate(zip(shares, parts)):
-                ax.barh(y, share, left=left, height=0.62, color=color, edgecolor="white", linewidth=1.2)
+                ax.barh(y, share, left=left, height=0.74, color=color, edgecolor="white", linewidth=1.2)
                 if share >= 4:
-                    ax.text(left + share / 2, y, f"{share:.0f}", ha="center", va="center", fontsize=6.5, color="white" if n < 2 else S["ink"])
+                    ax.text(left + share / 2, y, f"{share:.0f}", ha="center", va="center", fontsize=6.5, color="white" if n < 3 else S["ink"])
                 left += share
-            ticks.append((y, f"{sim}, {KINDS[kind]}"))
+            ticks.append((y, f"{sim.capitalize()}, {KINDS[kind]}"))
             y += 1
         y += 0.35
     ax.set_yticks(*zip(*ticks))
@@ -215,7 +224,7 @@ def why():
 
 def loop():
     """where a loop that keeps a fix only if the match gets better comes to a stop"""
-    fig, (ax, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.0), sharey=True, width_ratios=[2.1, 1])
+    fig, (ax, right) = plt.subplots(1, 2, figsize=(WIDTH, 1.85), sharey=True, width_ratios=[2.1, 1])
     fig.subplots_adjust(left=0.185, right=0.965, top=0.79, bottom=0.17, wspace=0.08)
     y, ticks = 0, []
     for sim in SIMS:
@@ -224,12 +233,12 @@ def loop():
             assert abs(ends @ np.arange(6) - numbers[sim, kind, "loop, bugs left"][0]) < 1e-5, "does not match results.py"
             left = 0
             for n, share in enumerate(100 * ends):
-                ax.barh(y, share, left=left, height=0.62, color=S["steps"][n], edgecolor="white", linewidth=1.2)
-                if share > 7:
+                ax.barh(y, share, left=left, height=0.74, color=S["steps"][n], edgecolor="white", linewidth=1.2)
+                if share >= 2.5:
                     ax.text(left + share / 2, y, f"{share:.0f}", ha="center", va="center", fontsize=6.5, color="white" if n > 1 else S["ink"])
                 left += share
             dot(right, *(lambda v: (v[0], y, v[1], v[2]))(get(sim, kind, "loop ends with a blocked fix")), S["again"])
-            ticks.append((y, f"{sim}, {KINDS[kind]}"))
+            ticks.append((y, f"{sim.capitalize()}, {KINDS[kind]}"))
             y += 1
         y += 0.35
     ax.set_yticks(*zip(*ticks))
@@ -240,7 +249,9 @@ def loop():
     right.set_xticks([0, 25, 50, 75, 100], ["0", "", "50%", "", "100%"])
     right.grid(axis="x")
     fig.text(0.185, 0.985, "Bugs left when the loop stops", fontweight="semibold", va="top", fontsize=8)
-    right.set_title("Stopped by a correct fix\nthat looks worse", pad=5)
+    at = right.get_position().x0
+    fig.text(at, 0.985, "Stopped by a correct", fontweight="semibold", va="top", fontsize=8)
+    fig.text(at, 0.913, "fix that looks worse", fontweight="semibold", va="top", fontsize=8)
     marks = [plt.Rectangle((0, 0), 1, 1, color=c) for c in S["steps"]]
     fig.legend(marks, [str(n) for n in range(6)], loc="upper left", ncols=6, bbox_to_anchor=(0.175, 0.915), handlelength=0.9, handleheight=0.9, columnspacing=1.1, handletextpad=0.4)
     draft(fig)
@@ -254,6 +265,7 @@ def pairs():
     height = top + sum(cell * len(n) for n in names.values()) + gap * (len(SIMS) - 1) + 0.05
     fig = plt.figure(figsize=(WIDTH, height))
     shade = LinearSegmentedColormap.from_list("shade", S["shade"])
+    SCALE = 0.75 if RUN == "trial" else 0.65
     y = height - top
     for sim in SIMS:
         n, found = len(names[sim]), count_pairs(data[sim])
@@ -264,26 +276,26 @@ def pairs():
         for a, (code, name) in enumerate(names[sim]):
             for b in range(a):
                 hide, _, of, sets = found.get((names[sim][b][0], code), (0, 0, 0, 0))
-                ax.add_patch(plt.Rectangle((b - 0.45, a - 0.45), 0.9, 0.9, lw=0, color=shade(hide / of / 0.75) if sets >= fewest(RUN) else S["none"]))
-            ax.text(a - 0.4, a, name, fontsize=6.5, va="center")
-        ax.text(-0.45, -1.25, sim, fontsize=8, fontweight="semibold", va="center")
+                assert RUN == "trial" or sets < fewest(RUN) or hide / of <= SCALE, "beyond the end of the scale"
+                ax.add_patch(plt.Rectangle((b - 0.45, a - 0.45), 0.9, 0.9, lw=0, color=shade(hide / of / SCALE) if sets >= fewest(RUN) else S["none"]))
+            ax.text(a - 0.4, a, name.replace("'", "\u2019"), fontsize=6.5, va="center")
+        ax.text(-0.45, -1.25, sim.capitalize(), fontsize=8, fontweight="semibold", va="center")
         y -= gap
     at = lambda inches: 1 - inches / height
     fig.text(0.02, at(0.09), "Two bugs in, one of them fixed: how often that looks worse on synthetic data, tuned again", fontsize=8, fontweight="semibold", va="center")
     bar = fig.add_axes([0.62, at(1.05), 0.2, 0.08 / height])
-    bar.imshow(np.linspace(0, 1, 256)[None], aspect="auto", cmap=shade, extent=(0, 75, 0, 1))
+    bar.imshow(np.linspace(0, 1, 256)[None], aspect="auto", cmap=shade, extent=(0, 100 * SCALE, 0, 1))
     bar.set_yticks([])
-    bar.set_xticks([0, 25, 50, 75], ["0", "25", "50", "75%+"], fontsize=6.5)
+    bar.set_xticks([0, 20, 40, 60], ["0", "20%", "40%", "60%"], fontsize=6.5)
     fig.patches.append(plt.Rectangle((0.62, at(1.45)), 0.02, 0.11 / height, color=S["none"], transform=fig.transFigure, lw=0))
     fig.text(0.65, at(1.395), "never drawn together" if fewest(RUN) == 1 else f"together in fewer than {fewest(RUN)} sets", fontsize=6.5, va="center")
     draft(fig)
     save(fig, "pairs")
 
 
-def one_set(sim="racing", kind="varied"):
-    """all 32 versions of one bug set and the 80 correct single fixes between them, for the set closest to the average share"""
-    average = numbers[sim, kind, "looks worse, re-tuned"][0]
-    d = min(data[sim][kind], key=lambda d: abs(share_worse(d) - average))
+def one_set():
+    """all 32 versions of one bug set and the 80 correct single fixes between them, for a set closest to the average share"""
+    d, _ = typical(data[SHOWN[0]][SHOWN[1]])
     e, floor = errors(d)
     fig, ax = plt.subplots(figsize=(WIDTH * 0.65, 2.3))
     fig.subplots_adjust(left=0.13, right=0.98, top=0.9, bottom=0.19)

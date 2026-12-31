@@ -47,6 +47,16 @@ def share_worse(d):
     return np.mean([verdict(e[v], e[v ^ 1 << i], floor) > 0 for v in range(1, 32) for i in range(5) if v >> i & 1])
 
 
+SHOWN = ("racing", "varied")  # the bug set shown in full comes from here
+
+
+def typical(sets):
+    """the first bug set whose share of fixes that look worse is closest to the average, and how many are equally close"""
+    shares = [share_worse(d) for d in sets]
+    away = [abs(s - np.mean(shares)) for s in shares]
+    return sets[int(np.argmin(away))], sum(a - min(away) < 1e-9 for a in away)
+
+
 def loop_ends(d):
     """chance that the keep-if-better loop ends with 0 to 5 bugs, every fix that helps being tried first equally often"""
     e, floor = errors(d)
