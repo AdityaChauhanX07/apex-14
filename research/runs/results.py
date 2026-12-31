@@ -7,6 +7,9 @@ The rules are those of section 7 of ../03-design.md. Needs numpy.
 How a range is made. Each of 10 000 resamples draws the bug sets again. In racing, and in solar for one place, it draws the
 places again too, and a unit counts as often as its place came up: it gets that weight in the error of its data set, and
 the bug set gets the summed weight of its units.
+
+If no bug set shows an effect, that gives a range of 0 to 0, which looks too certain. The upper limit is then the exact 95%
+limit for the number of sets, 1.8% for 200, and the other way round for a share of 100%.
 """
 import csv, json, lzma, sys
 from pathlib import Path
@@ -19,6 +22,7 @@ SETS, DRAWN = (12, 12) if RUN == "trial" else (200, 100)
 RESAMPLES = 10_000
 SIMS, KINDS = ("racing", "rivers", "solar"), ("one", "varied")
 FAILED = 1e200  # stands for the error of a failed run while averaging
+CERTAIN = "clean: looks worse, re-tuned, 1 left"  # 0 by construction: with the last bug out the simulator is the one that made the data
 
 FIX = [(v, i) for v in range(1, 32) for i in range(5) if v >> i & 1]
 ANY = [(v, w) for v in range(1, 32) for w in range(v) if w & v == w]
@@ -179,14 +183,19 @@ def numbers(t, sim, weight=None, full=True):
 
 def resampled(t, sim, kind, draws, pool, places, full=True):
     """The number itself and its value in every resample. `pool` names the places and `places` says how often each came up."""
-    point = {k: a.sum() / max(b.sum(), 1e-300) for k, (a, b) in numbers(t, sim, None, full).items()}
+    plain = numbers(t, sim, None, full)
+    point = {k: a.sum() / max(b.sum(), 1e-300) for k, (a, b) in plain.items()}
+    for k, (a, b) in plain.items():
+        if k not in ("loop, bugs left", CERTAIN) and b.any() and point[k] in (0, 1):
+            exact = 0.025 ** (1 / (b > 0).sum())
+            limits[sim, kind, k, len(b)] = (0, 1 - exact) if point[k] == 0 else (exact, 1)
     boot = {k: np.empty(RESAMPLES) for k in point}
     ratio = lambda top, bottom: top / np.where(bottom > 0, bottom, np.nan)
     if places is None or kind == "one":
         w = draws.astype(float)
         if places is not None:
             w = w * places[:, [pool.index(t.places[p]) for p in t.place[:, 0]]]
-        for k, (a, b) in numbers(t, sim, None, full).items():
+        for k, (a, b) in plain.items():
             boot[k] = ratio(w @ a, w @ b)
         return point, boot
     column = np.array([pool.index(p) for p in t.places])
@@ -213,13 +222,20 @@ def read(sim):
     return lines
 
 
-points, boots, text, rows = {}, {}, [], []
+points, boots, limits, text, rows = {}, {}, {}, [], []
 say = lambda s="": (text.append(s), print(s))
 pct = lambda v: f"{100 * v:.1f}"
 
 
-def note(sim, kind, name, value, boot, sets):
+def span(sim, kind, name, boot, sets):
+    """the 95% range, never narrower than the exact limits of a share of 0 or 100%"""
     low, high = np.nanpercentile(boot, [2.5, 97.5])
+    least, most = limits.get((sim, kind, name.split(", first ")[0], sets), (low, high))
+    return min(low, least), max(high, most)
+
+
+def note(sim, kind, name, value, boot, sets):
+    low, high = span(sim, kind, name, boot, sets)
     rows.append([sim, kind, name, f"{value:.6g}", f"{low:.6g}", f"{high:.6g}", sets])
     return low, high
 
@@ -299,7 +315,7 @@ for name, number, kinds, test in (
     result, parts = [], []
     for sim in SIMS:
         for kind in kinds:
-            low, high = np.nanpercentile(boots[sim, kind][number], [2.5, 97.5])
+            low, high = span(sim, kind, number, boots[sim, kind][number], SETS)
             holds, fails = test(low, high)
             result.append("holds" if holds else "fails" if fails else "unsettled")
             parts.append(f"{sim}{' ' + kind if len(kinds) > 1 else ''} {result[-1]}")

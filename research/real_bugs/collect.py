@@ -1,7 +1,8 @@
-"""Collect the bug fixes that pvlib and airGR list in their public change logs: python collect.py <folder for downloads>
+"""Collect the bug fixes that pvlib, airGR and VIC list in their public change logs: python collect.py <folder for downloads>
 
-Every entry under "Bug fixes" goes into entries.csv, whatever it is about. Sorting them comes later (section 9 of
-../03-design.md). pvlib's logs are in its source package on PyPI, airGR's on CRAN.
+Every entry under "Bug fixes" goes into entries.csv, whatever it is about, and once if it is listed twice. Sorting them
+comes later (section 9 of ../03-design.md). pvlib's logs are in its source package on PyPI, airGR's on CRAN, VIC's in its
+repository, from version 4.2 on.
 """
 import csv, html, json, re, sys, tarfile, urllib.request
 from pathlib import Path
@@ -53,13 +54,41 @@ def airgr():
             inside = text.lower() == "bug fixes"
 
 
-for source, entries in (("pvlib", pvlib()), ("airGR", airgr())):
-    n = 0
+def vic():
+    page = fetch("https://raw.githubusercontent.com/UW-Hydro/VIC/5.1.0/docs/Development/ReleaseNotes.md", "vic.md").read_text()
+    version, inside, entry = "", False, []
+    for l in [*page.splitlines(), "## end"]:
+        starts = re.match(r"\d+\. +", l)
+        if (l.startswith("#") or l.startswith("---") or starts) and entry:
+            yield version, re.sub(r"\[([^][]*)\]\(+[^()]*\)", r"\1", " ".join(" ".join(entry).split()))  # links
+            entry = []
+        if l.startswith("## "):
+            version, inside = re.match(r"## (?:VIC )?(\S+(?: rc\d)?)", l)[1], False
+        elif l.startswith("#"):
+            inside = l.strip("# :").lower() == "bug fixes"
+        elif inside and not l.startswith("---") and (starts or entry):
+            entry.append(l[starts.end() :] if starts else l)
+
+
+def plain(text):
+    """for finding repeats: words only, without issue numbers"""
+    return " ".join(re.findall(r"\w+", re.sub(r"\([^()]*\d+[^()]*\)", "", text).lower()))
+
+
+for source, entries in (("pvlib", pvlib()), ("airGR", airgr()), ("VIC", vic())):
+    n, seen = 0, {}
     for version, text in entries:
         text = re.sub(r"(?::[a-z]+)+:`[!~]?([^`<]*?)`", r"\1", text)  # links to functions and issues
         n += 1
-        rows.append([source, version, n, text.replace("``", "").replace("`", "")])
-    print(source, n, "entries in", len({r[1] for r in rows if r[0] == source}), "versions")
+        text = text.replace("``", "").replace("`", "")
+        key = plain(text)
+        same = [k for k in seen if (k + " ").startswith(key + " ") or (key + " ").startswith(k + " ")]
+        if same:  # the same words, or one is only the start of the other
+            print(f"  {source} {version}, number {n}: listed twice, first in {seen[same[0]]}: {text[:90]}")
+            continue
+        seen[key] = version
+        rows.append([source, version, n, text])
+    print(source, n, "entries,", len(seen), "different ones, in", len({r[1] for r in rows if r[0] == source}), "versions")
 with open(HERE / "entries.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["source", "version", "number", "entry"])

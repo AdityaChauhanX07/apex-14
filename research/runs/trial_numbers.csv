@@ -40,7 +40,7 @@ racing,one,"looks worse, 3 fixed at once, re-tuned",0.116667,0.01,0.25,12
 racing,one,"looks worse, 4 fixed at once, straight away",0.791667,0.536364,0.971429,12
 racing,one,"looks worse, 4 fixed at once, re-tuned",0.0583333,0,0.133333,12
 racing,one,"looks worse, 5 fixed at once, straight away",0.833333,0.446212,1,12
-racing,one,"looks worse, 5 fixed at once, re-tuned",0,0,0,12
+racing,one,"looks worse, 5 fixed at once, re-tuned",0,0,0.264648,12
 racing,one,"looks worse, re-tuned, 2 or more left",0.14,0.0322982,0.253139,12
 racing,one,"looks worse, straight away, all units count the same",0.521875,0.339062,0.695565,12
 racing,one,"looks worse, re-tuned, all units count the same",0.1375,0.03125,0.246429,12
@@ -48,9 +48,9 @@ racing,one,"looks worse, never tuned",0.253125,0.148468,0.375,12
 racing,one,loop ends with a blocked fix,0.555556,0,1,12
 racing,one,"loop, bugs left",2.55833,1.18681,4.18182,12
 racing,one,"looks worse, re-tuned, unseen data",0.15,0.0362865,0.230295,12
-racing,one,"loop ends over 5% worse, unseen data",0,0,0,12
+racing,one,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 racing,one,"looks worse, re-tuned, other laps",0.0947917,0.005,0.2,12
-racing,one,"loop ends over 5% worse, other laps",0,0,0,12
+racing,one,"loop ends over 5% worse, other laps",0,0,0.264648,12
 racing,one,"wrong change looks better, straight away",0.0234375,0,0.0649038,12
 racing,one,"wrong change looks better, re-tuned",0.123698,0.0147656,0.265464,12
 racing,one,"clean: looks worse, straight away",0.609375,0.46707,0.753125,12
@@ -76,7 +76,7 @@ racing,one,"noisy: looks worse, straight away, 4 left",0.4625,0.25,0.679062,12
 racing,one,"noisy: looks worse, straight away, 5 left",0.45,0.166667,0.7,12
 racing,one,"noisy: looks worse, re-tuned",0.129167,0.0416667,0.210919,12
 racing,one,"noisy: looks worse, re-tuned, 2 or more left",0.137778,0.0444444,0.224981,12
-racing,one,"noisy: looks worse, re-tuned, 1 left",0,0,0,12
+racing,one,"noisy: looks worse, re-tuned, 1 left",0,0,0.264648,12
 racing,one,"noisy: looks worse, re-tuned, 2 left",0.0708333,0.00454545,0.128571,12
 racing,one,"noisy: looks worse, re-tuned, 3 left",0.130556,0.0370752,0.228571,12
 racing,one,"noisy: looks worse, re-tuned, 4 left",0.195833,0.0666667,0.309448,12
@@ -131,7 +131,7 @@ racing,varied,"looks worse, 3 fixed at once, straight away",0.845833,0.720833,0.
 racing,varied,"looks worse, 3 fixed at once, re-tuned",0.2375,0.08125,0.375,12
 racing,varied,"looks worse, 4 fixed at once, straight away",0.9,0.766667,0.966667,12
 racing,varied,"looks worse, 4 fixed at once, re-tuned",0.216667,0.0416667,0.4,12
-racing,varied,"looks worse, 5 fixed at once, straight away",1,0.75,1,12
+racing,varied,"looks worse, 5 fixed at once, straight away",1,0.735352,1,12
 racing,varied,"looks worse, 5 fixed at once, re-tuned",0.166667,0,0.416667,12
 racing,varied,"looks worse, re-tuned, 2 or more left",0.166667,0.09,0.236667,12
 racing,varied,"looks worse, straight away, all units count the same",0.563542,0.445833,0.659375,12
@@ -140,9 +140,9 @@ racing,varied,"looks worse, never tuned",0.290625,0.214583,0.3625,12
 racing,varied,loop ends with a blocked fix,0.638889,0.367998,0.875,12
 racing,varied,"loop, bugs left",2.45926,1.72454,3.41204,12
 racing,varied,"looks worse, re-tuned, unseen data",0.141667,0.0791667,0.209375,12
-racing,varied,"loop ends over 5% worse, unseen data",0,0,0.194444,12
+racing,varied,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 racing,varied,"looks worse, re-tuned, other laps",0.136458,0.0770833,0.214583,12
-racing,varied,"loop ends over 5% worse, other laps",0,0,0.25,12
+racing,varied,"loop ends over 5% worse, other laps",0,0,0.264648,12
 racing,varied,"wrong change looks better, straight away",0.015625,0,0.046875,12
 racing,varied,"wrong change looks better, re-tuned",0.0963542,0.03125,0.175781,12
 racing,varied,"clean: looks worse, straight away",0.645833,0.538542,0.726042,12
@@ -168,7 +168,7 @@ racing,varied,"noisy: looks worse, straight away, 4 left",0.479167,0.341667,0.6,
 racing,varied,"noisy: looks worse, straight away, 5 left",0.45,0.283333,0.616667,12
 racing,varied,"noisy: looks worse, re-tuned",0.110417,0.0604167,0.169792,12
 racing,varied,"noisy: looks worse, re-tuned, 2 or more left",0.117778,0.0644444,0.181111,12
-racing,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0,12
+racing,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0.264648,12
 racing,varied,"noisy: looks worse, re-tuned, 2 left",0.0583333,0.0291667,0.108333,12
 racing,varied,"noisy: looks worse, re-tuned, 3 left",0.113889,0.0611111,0.183333,12
 racing,varied,"noisy: looks worse, re-tuned, 4 left",0.158333,0.0875,0.2375,12
@@ -225,8 +225,8 @@ rivers,one,"looks worse, 3 fixed at once, straight away",0.916667,0.860417,0.966
 rivers,one,"looks worse, 3 fixed at once, re-tuned",0.108333,0.0583333,0.166667,12
 rivers,one,"looks worse, 4 fixed at once, straight away",0.958333,0.9,1,12
 rivers,one,"looks worse, 4 fixed at once, re-tuned",0.05,0.0166667,0.0916667,12
-rivers,one,"looks worse, 5 fixed at once, straight away",1,1,1,12
-rivers,one,"looks worse, 5 fixed at once, re-tuned",0,0,0,12
+rivers,one,"looks worse, 5 fixed at once, straight away",1,0.735352,1,12
+rivers,one,"looks worse, 5 fixed at once, re-tuned",0,0,0.264648,12
 rivers,one,"looks worse, re-tuned, 2 or more left",0.167778,0.103333,0.23,12
 rivers,one,"looks worse, straight away, all units count the same",0.641667,0.532292,0.745833,12
 rivers,one,"looks worse, re-tuned, all units count the same",0.160417,0.0979167,0.221875,12
@@ -235,7 +235,7 @@ rivers,one,loop ends with a blocked fix,0.538426,0.3125,0.757407,12
 rivers,one,"loop, bugs left",1.8544,1.13032,2.65856,12
 rivers,one,"looks worse, re-tuned, unseen data",0.178125,0.108333,0.251042,12
 rivers,one,"loop ends over 5% worse, unseen data",0.25,0,0.5,12
-rivers,one,"wrong change looks better, straight away",0,0,0,12
+rivers,one,"wrong change looks better, straight away",0,0,0.264648,12
 rivers,one,"wrong change looks better, re-tuned",0.0638021,0.0260417,0.105469,12
 rivers,one,"clean: looks worse, straight away",0.694792,0.589583,0.791667,12
 rivers,one,"clean: looks worse, straight away, 2 or more left",0.688889,0.58,0.788889,12
@@ -260,7 +260,7 @@ rivers,one,"noisy: looks worse, straight away, 4 left",0.6,0.470833,0.720833,12
 rivers,one,"noisy: looks worse, straight away, 5 left",0.583333,0.433333,0.716667,12
 rivers,one,"noisy: looks worse, re-tuned",0.134375,0.0833333,0.1875,12
 rivers,one,"noisy: looks worse, re-tuned, 2 or more left",0.143333,0.0888889,0.2,12
-rivers,one,"noisy: looks worse, re-tuned, 1 left",0,0,0,12
+rivers,one,"noisy: looks worse, re-tuned, 1 left",0,0,0.264648,12
 rivers,one,"noisy: looks worse, re-tuned, 2 left",0.0916667,0.0583333,0.125,12
 rivers,one,"noisy: looks worse, re-tuned, 3 left",0.133333,0.0833333,0.186111,12
 rivers,one,"noisy: looks worse, re-tuned, 4 left",0.1875,0.108333,0.266667,12
@@ -315,8 +315,8 @@ rivers,varied,"looks worse, 3 fixed at once, straight away",0.95625,0.904167,0.9
 rivers,varied,"looks worse, 3 fixed at once, re-tuned",0.0645833,0.025,0.110417,12
 rivers,varied,"looks worse, 4 fixed at once, straight away",0.991667,0.975,1,12
 rivers,varied,"looks worse, 4 fixed at once, re-tuned",0.0333333,0.00833333,0.0583333,12
-rivers,varied,"looks worse, 5 fixed at once, straight away",1,1,1,12
-rivers,varied,"looks worse, 5 fixed at once, re-tuned",0,0,0,12
+rivers,varied,"looks worse, 5 fixed at once, straight away",1,0.735352,1,12
+rivers,varied,"looks worse, 5 fixed at once, re-tuned",0,0,0.264648,12
 rivers,varied,"looks worse, re-tuned, 2 or more left",0.12,0.0666667,0.177778,12
 rivers,varied,"looks worse, straight away, all units count the same",0.716667,0.608333,0.822917,12
 rivers,varied,"looks worse, re-tuned, all units count the same",0.11875,0.0635417,0.177083,12
@@ -350,7 +350,7 @@ rivers,varied,"noisy: looks worse, straight away, 4 left",0.625,0.508333,0.74166
 rivers,varied,"noisy: looks worse, straight away, 5 left",0.616667,0.483333,0.75,12
 rivers,varied,"noisy: looks worse, re-tuned",0.114583,0.0645833,0.166667,12
 rivers,varied,"noisy: looks worse, re-tuned, 2 or more left",0.122222,0.0688889,0.177778,12
-rivers,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0,12
+rivers,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0.264648,12
 rivers,varied,"noisy: looks worse, re-tuned, 2 left",0.0625,0.0333333,0.0916667,12
 rivers,varied,"noisy: looks worse, re-tuned, 3 left",0.125,0.0694444,0.186111,12
 rivers,varied,"noisy: looks worse, re-tuned, 4 left",0.1625,0.0875,0.2375,12
@@ -414,7 +414,7 @@ solar,one,"looks worse, never tuned",0.238542,0.11815,0.35,12
 solar,one,loop ends with a blocked fix,0.583333,0.0454545,1,12
 solar,one,"loop, bugs left",2.39931,1.46429,3.11686,12
 solar,one,"looks worse, re-tuned, unseen data",0.163542,0.0642857,0.246662,12
-solar,one,"loop ends over 5% worse, unseen data",0,0,0,12
+solar,one,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 solar,one,"wrong change looks better, straight away",0.109375,0,0.307392,12
 solar,one,"wrong change looks better, re-tuned",0.121094,0,0.315879,12
 solar,one,"clean: looks worse, straight away",0.660417,0.488871,0.801589,12
@@ -496,7 +496,7 @@ solar,varied,"looks worse, 3 fixed at once, re-tuned",0.102083,0.0479167,0.16458
 solar,varied,"looks worse, 4 fixed at once, straight away",0.875,0.683333,1,12
 solar,varied,"looks worse, 4 fixed at once, re-tuned",0.05,0.0166667,0.0916667,12
 solar,varied,"looks worse, 5 fixed at once, straight away",0.833333,0.583333,1,12
-solar,varied,"looks worse, 5 fixed at once, re-tuned",0,0,0,12
+solar,varied,"looks worse, 5 fixed at once, re-tuned",0,0,0.264648,12
 solar,varied,"looks worse, re-tuned, 2 or more left",0.141111,0.0766667,0.211111,12
 solar,varied,"looks worse, straight away, all units count the same",0.696875,0.609375,0.785417,12
 solar,varied,"looks worse, re-tuned, all units count the same",0.136458,0.0739583,0.20625,12
@@ -504,7 +504,7 @@ solar,varied,"looks worse, never tuned",0.167708,0.108333,0.236458,12
 solar,varied,loop ends with a blocked fix,0.711806,0.486111,0.916667,12
 solar,varied,"loop, bugs left",1.99306,1.46991,2.55787,12
 solar,varied,"looks worse, re-tuned, unseen data",0.1,0.046849,0.164583,12
-solar,varied,"loop ends over 5% worse, unseen data",0,0,0,12
+solar,varied,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 solar,varied,"wrong change looks better, straight away",0.00520833,0,0.015625,12
 solar,varied,"wrong change looks better, re-tuned",0.0963542,0.0442708,0.148438,12
 solar,varied,"clean: looks worse, straight away",0.723958,0.637474,0.808333,12
@@ -530,7 +530,7 @@ solar,varied,"noisy: looks worse, straight away, 4 left",0.6375,0.545833,0.74166
 solar,varied,"noisy: looks worse, straight away, 5 left",0.633333,0.533333,0.75,12
 solar,varied,"noisy: looks worse, re-tuned",0.0854167,0.0395833,0.134375,12
 solar,varied,"noisy: looks worse, re-tuned, 2 or more left",0.0911111,0.0422222,0.143333,12
-solar,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0,12
+solar,varied,"noisy: looks worse, re-tuned, 1 left",0,0,0.264648,12
 solar,varied,"noisy: looks worse, re-tuned, 2 left",0.0458333,0.0208333,0.075,12
 solar,varied,"noisy: looks worse, re-tuned, 3 left",0.0916667,0.0416667,0.144444,12
 solar,varied,"noisy: looks worse, re-tuned, 4 left",0.125,0.0583333,0.195833,12
