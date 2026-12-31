@@ -14,9 +14,9 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 | 4 | data: sources, licences, what dropped out | [04-data.md](04-data.md), [get_data/](get_data/) |
 | 5 | simulators, the bug switches, the tuning, and how each was tested | [05-simulators.md](05-simulators.md), [sims/](sims/) |
 | 6 | trial run, what it changed, the frozen plan of the main runs | [06-trial.md](06-trial.md), [runs/](runs/) |
-| 7 | main experiments | running, the finished sets are in [runs/raw/parts/](runs/raw/) |
+| 7 | main experiments | 200 bug sets in each simulator: [runs/main_results.txt](runs/main_results.txt), checked by a second program. raw tables: [runs/raw/parts/](runs/raw/) |
 | 8 | attempts to break the result | the reruns start after the main runs. Bug fixes of real simulators: [real_bugs/](real_bugs/) |
-| 9 | figures and tables | the code is ready and tested on the trial tables: [figures/](figures/) |
+| 9 | figures and tables | code: [figures/](figures/), output: [paper/made/](paper/made/) |
 | 10 | paper | the parts without results are written: [paper/](paper/). slides for problem, question and methods: [slides/](slides/). `sh rebuild.sh` builds every number, table and figure again from the stored tables, then both |
 | 11-12 | review, release | |
 
