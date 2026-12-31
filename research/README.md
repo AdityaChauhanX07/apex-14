@@ -16,8 +16,10 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 | 6 | trial run, what it changed, the frozen plan of the main runs | [06-trial.md](06-trial.md), [runs/](runs/) |
 | 7 | main experiments | running, the finished sets are in [runs/raw/parts/](runs/raw/) |
 | 8 | attempts to break the result | |
-| 9-12 | figures, paper, review, release | |
+| 9 | figures and tables | the code is ready and tested on the trial tables: [figures/](figures/) |
+| 10-12 | paper, review, release | |
 
 [pilot/](pilot/) holds the first small test: code, result tables and one script that rebuilds them.
 
-Raw race telemetry, circuit maps, river and solar records are downloaded by the scripts and never committed.
+Raw race telemetry, circuit maps, river and solar records are downloaded by the scripts and never committed. The one
+exception is a year of measured flow of one river in [figures/example.json](figures/example.json), for the opening picture.
