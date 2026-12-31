@@ -1,10 +1,10 @@
-//! Is the tuning good enough? check_search <simulator> known|long [drawn] [absolute|flow|three] [sets]
+//! Is the tuning good enough? check_search <simulator> known|long [drawn] [absolute|flow|three] [more] [sets]
 //!
 //! known: a version with 0 to 5 bugs makes up the data at random settings. Does tuning that version find them again?
 //! long:  whole bug sets are tuned on real trial data the way the study does it, then random versions with 0 to 5 bugs
 //!        among them get a search about ten times as long. How often does it find something better?
 //! Only bug sets that count in the study are used (design, section 2), or with "drawn" all sets as they are drawn. With the
-//! name of a rerun of section 9 the long test is done on that rerun, on 100 cases.
+//! name of a rerun of section 9 the long test is done on that rerun, on 100 cases, or with "more" on 300 other ones.
 use rand::{rngs::StdRng, Rng, SeedableRng};
 use rayon::prelude::*;
 use sims::{cases::*, changes::*, search::*, table::*, *};
@@ -25,7 +25,8 @@ fn main() {
     let known = a[2] == "known";
     let all = a.iter().any(|x| x == "drawn");
     let sets: usize = a.last().unwrap().parse().unwrap_or(25);
-    let mut rng = StdRng::seed_from_u64(if known { 1510 } else { 1511 } + if all { 10 } else { 0 });
+    let more = a.iter().any(|x| x == "more");
+    let mut rng = StdRng::seed_from_u64(if known { 1510 } else { 1511 } + if all { 10 } else { 0 } + if more { 100 } else { 0 });
     let (mut chosen, mut drawn) = (vec![], 0);
     while chosen.len() < sets {
         let (eight, bugs) = (units.eight(chosen.len() % 2 == 0, &mut rng), units.draw(5, &mut rng));
@@ -48,7 +49,7 @@ fn main() {
     let shown = |u: usize| units.name(u).split('_').take(if a[1] == "racing" { 1 } else { 9 }).collect::<Vec<_>>().join("_");
     let names = |set: &Set, v: usize| -> Vec<&'static str> { mixes[v].iter().map(|&i| set.bugs[i]).collect() };
     let mut cases: Vec<(usize, usize, usize, X)> = vec![];
-    for i in 0..if known { 200 } else if change == Change::Nothing { 300 } else { 100 } {
+    for i in 0..if known { 200 } else if more || change == Change::Nothing { 300 } else { 100 } {
         let (set, u) = (i % sets, if known { i / sets } else { rng.gen_range(0..8) });
         let mut v = version(&mut rng);
         let mut x = [0.0; K];

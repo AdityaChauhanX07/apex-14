@@ -12,11 +12,12 @@ export PYTHONDONTWRITEBYTECODE=1
 
 $python paper/write_numbers.py facts
 if $python runs/results.py "$run" > /dev/null; then
+    # the attempts to break the result. A rerun whose tables are not complete yet is named and left out
+    $python runs/robust.py "$run" > /dev/null &
+    robust=$!
     $python runs/check_results.py "$run"
-    # the reruns that try to break the result, once their tables are there
-    if ls runs/raw/parts/flow_rivers.* > /dev/null 2>&1 && [ "$run" = main ] || [ "$run" = trial ]; then
-        $python runs/robust.py "$run" > /dev/null
-    fi
+    wait $robust
+    grep "are there, left out" "runs/${run}_robust.txt" | sort | uniq -c || true
     $python figures/tables.py "$run" "$made/tables"
     $python figures/draw.py "$run" "$made/figures"
     $python paper/write_numbers.py "$run" "$made"
