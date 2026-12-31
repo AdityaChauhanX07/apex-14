@@ -36,7 +36,7 @@ of the 200 bug sets. ``Looks worse'' is the share of fixes of one of the two bug
 data, where the bug that is still in is the only possible reason. The share on measured data is given for comparison.}
 \newcommand{\captabattempts}{The share of correct fixes that look worse when tuned again, in percent, under other choices, with 95\% ranges in
 brackets. Where one thing after the other is left out, the lowest and the highest share are given. A dash means that a rerun belongs to one simulator
-only.}
+only\ifcsname n@reruns\endcsname\else, or in rivers that it was not finished in time\fi.}
 \newcommand{\captaballone}{All numbers for data from one place, in percent, with 95\% ranges in brackets. The ratio and the number of bugs
 left are not in percent. Differences are in percentage points. If no bug set shows an effect, the upper limit is the exact 95\% limit for the
 number of sets. Rows with $\dagger$ were added after the main results were opened.}
