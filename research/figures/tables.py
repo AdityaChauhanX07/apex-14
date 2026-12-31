@@ -1,21 +1,24 @@
 """Write the tables of the paper as LaTeX from the finished tables: python tables.py trial|main [folder]
 
 Every share and range comes from ../runs/<run>_numbers.csv, every outcome of a prediction from ../runs/<run>_results.txt.
-No number is typed in here apart from the few facts about the simulators in SETUP. Needs booktabs, longtable and array.
+The pairs of places are counted here from the raw tables. No number is typed in apart from the few facts about the
+simulators in SETUP. Needs numpy, and in LaTeX booktabs, longtable and array.
 """
-import csv, json, lzma, re, sys
+import csv, re, sys
 from pathlib import Path
 from statistics import median
+
+from common import SIMS, fewest, lines, pairs, places, tables, wanted
 
 HERE = Path(__file__).resolve().parent
 RUN = sys.argv[1]
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / RUN
 OUT.mkdir(parents=True, exist_ok=True)
-SETS = 12 if RUN == "trial" else 200
-SIMS, KINDS = ("racing", "rivers", "solar"), {"one": "one place", "varied": "varied"}
+SETS = wanted(RUN)
 
 rows = list(csv.DictReader(open(HERE.parent / f"runs/{RUN}_numbers.csv")))
 numbers = {(r["simulator"], r["data"], r["number"]): [float(r[c]) for c in ("value", "low", "high")] for r in rows}
+CERTAIN = "clean: looks worse, re-tuned, 1 left"  # 0 by construction, so it has no range
 
 # from 05-simulators.md
 SETUP = {
@@ -24,41 +27,36 @@ SETUP = {
     "solar": ("PVWatts chain, half-hourly", "daily energy", 4),
 }
 UNIT = {"racing": "one car's lap", "rivers": "one river year", "solar": "one system year"}
+HEAD = " & Racing & Rivers & Solar \\\\"
 
 
 def table(name, columns, head, body):
     text = [f"% written by tables.py from the {RUN} run"] + ["% trial run, not a result"] * (RUN == "trial")
     first, rest = columns[0], columns[1:]
-    text += [f"\\begin{{tabular*}}{{\\linewidth}}{{@{{}}{first}@{{\\extracolsep{{\\fill}}}}{rest}@{{}}}}", "\\toprule", *head, "\\midrule", *body, "\\bottomrule", "\\end{tabular*}"]
+    text += [f"\\begin{{tabular*}}{{\\linewidth}}{{@{{}}{first}@{{\\extracolsep{{\\fill}}}}{rest}@{{}}}}", "\\toprule", head, "\\midrule", *body, "\\bottomrule", "\\end{tabular*}"]
     (OUT / f"{name}.tex").write_text("\n".join(text) + "\n")
 
 
 def cell(sim, kind, name, scale=100, digits=1):
     value, low, high = (scale * v for v in numbers[sim, kind, name])
     show = lambda v: f"{v:.{digits}f}".replace("-", "$-$") if round(v, digits) else f"{0:.{digits}f}"
-    return f"{show(value)} {{\\scriptsize [{show(low)}, {show(high)}]}}"
+    return show(value) if name == CERTAIN else f"{show(value)} {{\\scriptsize [{show(low)}, {show(high)}]}}"
 
 
 def drawn(sim):
     """how many bug sets were drawn to reach the wanted number, the share explained with all five bugs in, by kind of data"""
-    seen, whole = {}, HERE.parent / f"runs/raw/{RUN}_{sim}.jsonl.xz"
-    for p in [whole] if whole.exists() else sorted((HERE.parent / "runs/raw/parts").glob(f"{RUN}_{sim}.*.jsonl.xz")):
-        for l in lzma.open(p, "rt"):
-            d = json.loads(l)
-            if "set" in d:
-                seen[d["set"]] = d
+    seen = {d["set"]: d for d in lines(RUN, sim)}
     counting = [s for s in sorted(seen) if seen[s]["counts"]][:SETS]
     if len(counting) < SETS:
         sys.exit(f"{sim} has {len(counting)} of {SETS} sets")
-    tried = sum(s <= counting[-1] for s in seen)
-    return tried, [median(seen[s]["explained"][k] for s in counting) for k in (0, 1)]
+    return sum(s <= counting[-1] for s in seen), [median(seen[s]["explained"][k] for s in counting) for k in (0, 1)]
 
 
 gone = {r["bug"] for r in csv.DictReader(open(HERE.parent / "bugs/dropped.csv"))}
 bugs = {s: [r for r in csv.DictReader(open(HERE.parent / "bugs/bugs.csv")) if r["simulator"] == s and r["bug"] not in gone] for s in SIMS}
 sets = {s: drawn(s) for s in SIMS}
 line = lambda name, f: f"{name} & " + " & ".join(str(f(s)) for s in SIMS) + " \\\\"
-table("setup", "llll", [" & Racing & Rivers & Solar \\\\"], [
+table("setup", "llll", HEAD, [
     line("Model", lambda s: SETUP[s][0]),
     line("Compared with data", lambda s: SETUP[s][1]),
     line("Tuned settings", lambda s: SETUP[s][2]),
@@ -71,8 +69,8 @@ table("setup", "llll", [" & Racing & Rivers & Solar \\\\"], [
 WHAT = (
     ("Looks worse, same settings", "looks worse, straight away"),
     ("Looks worse, tuned again", "looks worse, re-tuned"),
-    ("\\quad on made-up data, no other flaw", "clean: looks worse, re-tuned"),
-    ("\\quad on made-up data with noise", "noisy: looks worse, re-tuned"),
+    ("\\quad synthetic data, no other flaw", "clean: looks worse, re-tuned"),
+    ("\\quad synthetic data with noise", "noisy: looks worse, re-tuned"),
     ("Loop ends with a blocked fix", "loop ends with a blocked fix"),
     ("Loop ends over 5\\% worse, unseen data", "loop ends over 5% worse, unseen data"),
     ("Wrong change looks better, same settings", "wrong change looks better, straight away"),
@@ -82,49 +80,70 @@ body = []
 for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):
     body += ["\\addlinespace"] * bool(body) + [f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\"]
     body += [line(label, lambda s: cell(s, kind, name)) for label, name in WHAT]
-table("main_numbers", "llll", ["Share, \\% & Racing & Rivers & Solar \\\\"], body)
+table("main_numbers", "llll", "Share, \\%" + HEAD, body)
 
-# the predictions: number, what it means, the kinds of data it is about
-MEANS = (
-    ("P1", "Tuned again, over 5\\% of correct fixes look worse", "looks worse, re-tuned", 100),
-    ("P2", "Tuning again cuts the share by half or more (ratio under 0.5)", "re-tuned over straight away", 1),
-    ("P3", "One place and varied data differ by under 5 points", "one minus varied, looks worse, re-tuned", 100),
-    ("P4", "Over 25\\% of loops end with a blocked fix, one place", "loop ends with a blocked fix", 100),
-    ("P5", "One bug left: more often on real than on noisy made-up data", "one bug left, real minus noisy", 100),
-    ("P6", "Under a third of loops end over 5\\% worse on unseen data", "loop ends over 5% worse, unseen data", 100),
-    ("P7", "Tuning again lets through more fixes than wrong changes", "rise in wrong changes minus rise in fixes", 100),
-)
+# the predictions: what each means, its number, its scale
+MEANS = {
+    "P1": ("Tuned again, over 5\\% of correct fixes look worse", "looks worse, re-tuned", 100),
+    "P2": ("Tuning again cuts the share by half or more (ratio under 0.5)", "re-tuned over straight away", 1),
+    "P3": ("One place and varied data differ by under 5 points", "one minus varied, looks worse, re-tuned", 100),
+    "P4": ("Over 25\\% of loops end with a blocked fix, one place", "loop ends with a blocked fix", 100),
+    "P5": ("No other bug in: worse more often on measured than on noisy synthetic data", "one bug left, real minus noisy", 100),
+    "P6": ("Under a third of loops end over 5\\% worse on unseen data", "loop ends over 5% worse, unseen data", 100),
+    "P7": ("Tuning again lets through more fixes than wrong changes", "rise in wrong changes minus rise in fixes", 100),
+}
+MARK = {"holds": "", "fails": "$^{\\times}$", "unsettled": "$^{?}$"}
 said = {}
 for l in (HERE.parent / f"runs/{RUN}_results.txt").read_text().splitlines():
     m = re.match(r"(P\d) .*: (holds|fails|unsettled) \((.*)\)$", l)
     if m:
         said[m[1]] = (m[2], dict(p.rsplit(" ", 1) for p in m[3].split(", ")))
 body = []
-for p, words, name, scale in MEANS:
+for p, (words, name, scale) in MEANS.items():
     whole, parts = said[p]
-    digits = 2 if scale == 1 else 1
-    for i, kind in enumerate(("one", "varied") if "racing varied" in parts else ("one",)):
-        key = (lambda s: f"{s} {kind}") if "racing varied" in parts else (lambda s: s)
-        data = "both" if p == "P3" else kind
-        mark = lambda s: {"holds": "", "fails": "$^{\\times}$", "unsettled": "$^{?}$"}[parts[key(s)]]
-        first = f"{p} & \\multicolumn{{4}}{{l}}{{{words}}} & {whole} \\\\" if i == 0 else None
-        where = {"both": "one minus varied"}.get(data, KINDS[kind])
-        body += [first] * (first is not None) + [f" & {where} & " + " & ".join(cell(s, data, name, scale, digits) + mark(s) for s in SIMS) + " & \\\\"]
-    body.append("\\addlinespace")
-table("predictions", "llllll", [" & & Racing & Rivers & Solar & Outcome \\\\"], body[:-1])
+    body += ["\\addlinespace"] * bool(body) + [f"{p} & \\multicolumn{{4}}{{l}}{{{words}}} & {whole} \\\\"]
+    if "racing varied" in parts:
+        where = [("one", "one place", " one"), ("varied", "varied", " varied")]
+    else:
+        where = [("both", "one minus varied", "")] if p == "P3" else [("one", "one place", "")]
+    for kind, label, key in where:
+        body.append(f" & {label} & " + " & ".join(cell(s, kind, name, scale, 2 if scale == 1 else 1) + MARK[parts[s + key]] for s in SIMS) + " & \\\\")
+table("predictions", "llllll", " &" + HEAD.replace("Solar", "Solar & Outcome"), body)
 
-# everything, for the appendix
-names = []
-for r in rows:
-    if r["number"] not in names and r["data"] != "both":
-        names.append(r["number"])
-tex = lambda s: s.replace("%", "\\%")
-for kind in KINDS:
-    text = [f"% written by tables.py from the {RUN} run", "\\begin{longtable}{@{}>{\\raggedright}p{0.40\\textwidth}lll@{}}", "\\toprule", " & Racing & Rivers & Solar \\\\",
+# the pairs of places that hide each other most, by the rule in the log of ../03-design.md
+body = []
+for sim in SIMS:
+    names = places(sim)
+    found = [(worse / of, of, n, pair) for pair, (worse, of, n) in pairs(tables(RUN, sim)).items() if n >= fewest(RUN)]
+    for i, (share, of, n, (a, b)) in enumerate(sorted(found, key=lambda x: (-x[0], -x[1], x[3]))[:5]):
+        body.append(f"{sim if i == 0 else ''} & {names[a]} & {names[b]} & {100 * share:.0f} & {n} \\\\")
+    body.append("\\addlinespace")
+table("pairs", "lllrr", " & Bug in & and in & Looks worse, \\% & Sets \\\\", body[:-1])
+
+# every number, for the appendix, in the words of the paper
+SAY = (
+    ("re-tuned over straight away", "tuned again over same settings, ratio"), ("one bug left, ", "no other bug in, "), ("2 or more bugs left", "other bugs in"),
+    ("real minus", "measured minus"), ("minus noisy", "minus noisy synthetic"), ("minus clean", "minus synthetic"),
+    (", 2 or more left", ", other bugs in"), (", 1 left", ", no other bug in"), (", 2 left", ", 1 other bug in"),
+    (", 3 left", ", 2 other bugs in"), (", 4 left", ", 3 other bugs in"), (", 5 left", ", 4 other bugs in"),
+    ("straight away", "same settings"), ("re-tuned", "tuned again"), ("clean: ", "synthetic: "), ("noisy: ", "noisy synthetic: "),
+    ("shared: ", "one group of settings for all 8 units: "), ("%", "\\%"),
+)
+
+
+def words(name):
+    for a, b in SAY:
+        name = name.replace(a, b)
+    return name[0].upper() + name[1:]
+
+
+names = list(dict.fromkeys(r["number"] for r in rows if r["data"] != "both"))
+for kind in ("one", "varied"):
+    text = [f"% written by tables.py from the {RUN} run", "\\begin{longtable}{@{}>{\\raggedright}p{0.39\\textwidth}lll@{}}", "\\toprule", HEAD,
             "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot"]
     for n in names:
         plain = n in ("loop, bugs left", "re-tuned over straight away")
         cells = [cell(s, kind, n, 1 if plain else 100, 2 if plain else 1) if (s, kind, n) in numbers else "--" for s in SIMS]
-        text.append(f"{tex(n[0].upper() + n[1:])} & " + " & ".join(cells) + " \\\\")
+        text.append(f"{words(n)} & " + " & ".join(cells) + " \\\\")
     (OUT / f"all_numbers_{kind}.tex").write_text("\n".join(text + ["\\end{longtable}"]) + "\n")
 print("tables written to", OUT)

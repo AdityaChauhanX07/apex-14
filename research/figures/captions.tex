@@ -1,0 +1,28 @@
+% captions of the figures and tables, used by the paper
+\newcommand{\capopening}{One correct fix that looks wrong. A river simulator has two bugs and is tuned to measured flow (grey).
+Fixing one of them makes the error larger with the same settings (blue). Tuned again (orange), it is smaller but still larger
+than with both bugs. Fixing both gives the best match of all. The errors shown are means over 8 years, each tuned by itself,
+and the curves show only one of these years, whose own errors are 0.12, 0.22, 0.20 and 0.11. The error is the root mean square difference of the
+square root of daily flow. This river was picked because it shows the problem clearly. How often it happens is what we count.}
+\newcommand{\capmethod}{What happens to each set of bugs. Blue and orange mean the same in all figures: one bug fixed with the
+same settings, and one bug fixed and tuned again.}
+\newcommand{\capmainresult}{How often a correct fix looks worse, with 95\% ranges. Blue: same settings. Orange: tuned again.
+Grey: the same count on synthetic data, where the planted bugs are the only flaws.}
+\newcommand{\capbybugsleft}{How often a correct fix looks worse when tuned again, by the number of other bugs still in the
+simulator, with 95\% ranges. On synthetic data without any other bug the share is 0 by construction.}
+\newcommand{\caploop}{Fixing bugs one at a time, tuning again after each fix and keeping it only if the match improves. Left:
+how many of the 5 bugs are left when no fix is kept any more, as a share of all orders of fixing. Right: how often the loop
+stops while at least one correct fix makes the match look worse, with 95\% ranges.}
+\newcommand{\caponeset}{All 32 versions of one bug set in racing, each tuned to varied data, and the 80 correct single fixes
+between them. Orange fixes make the match look worse.}
+\newcommand{\cappairs}{Which places in the equations hide each other. Each square stands for two places, one named at the end of
+its row and one at the top of its column. Both had a bug, one of the two was fixed and the simulator was tuned again. The
+colour shows how often that made the match look worse, for one place and varied data together.}
+\newcommand{\captabsetup}{The three simulators and their data. Two numbers in the last row: data from one place, varied data.}
+\newcommand{\captabmain}{Main results in percent, with 95\% ranges in brackets. If no bug set shows an effect, the upper limit
+is the exact 95\% limit for the number of sets.}
+\newcommand{\captabpredictions}{The seven predictions, written down before the main runs, and what came out, with 95\% ranges.
+A prediction holds if it holds in every column. $^{?}$: the range does not settle it. $^{\times}$: the range speaks against it.}
+\newcommand{\captabpairs}{The five pairs of places that hide each other most in each simulator, among pairs drawn in at least 5
+of the 200 bug sets. ``Looks worse'' is the share of fixes of one of the two bugs, tuned again.}
+\newcommand{\captaball}{All numbers in percent, with 95\% ranges in brackets, except the ratio and the number of bugs left.}

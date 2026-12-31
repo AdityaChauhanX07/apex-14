@@ -15,7 +15,7 @@ apex-14's lap simulator is one of the three. The other two are a river-flow mode
 | 5 | simulators, the bug switches, the tuning, and how each was tested | [05-simulators.md](05-simulators.md), [sims/](sims/) |
 | 6 | trial run, what it changed, the frozen plan of the main runs | [06-trial.md](06-trial.md), [runs/](runs/) |
 | 7 | main experiments | running, the finished sets are in [runs/raw/parts/](runs/raw/) |
-| 8 | attempts to break the result | |
+| 8 | attempts to break the result | the reruns start after the main runs. Bug fixes of real simulators: [real_bugs/](real_bugs/) |
 | 9 | figures and tables | the code is ready and tested on the trial tables: [figures/](figures/) |
 | 10-12 | paper, review, release | |
 

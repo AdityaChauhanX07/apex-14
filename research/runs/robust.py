@@ -106,7 +106,13 @@ class Numbers:
             p, b = p - minus.point[key], b - minus.boot[key]
         n = w.sum(-1)
         values = (w * b).sum(-1) / np.where(n > 0, n, np.nan)
-        return p[keep].mean(), *np.nanpercentile(values, [2.5, 97.5]), int(keep.sum())
+        low, high = np.nanpercentile(values, [2.5, 97.5])
+        exact = 0.025 ** (1 / keep.sum())  # for shares of 0 and 100%, as in results.py
+        if minus is None and (p[keep] == 0).all():
+            high = max(high, 1 - exact)
+        if minus is None and (p[keep] == 1).all():
+            low = min(low, exact)
+        return p[keep].mean(), low, high, int(keep.sum())
 
 
 rows, text = [], []
