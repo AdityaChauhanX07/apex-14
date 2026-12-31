@@ -1,0 +1,33 @@
+The author's sheet has the fingerprint given before it was opened.
+
+== pvlib, 223 entries
+round 1: does not count 144, wrong sign 1, missing term 9, wrong number 1, unit mix-up 5, another kind of mistake 35, the text does not say 28
+  the four types: 16 of 51 that name the mistake (31%), of 79 that count (20%)
+round 2: does not count 160, wrong sign 1, missing term 9, wrong number 1, unit mix-up 5, another kind of mistake 27, the text does not say 20
+  the four types: 16 of 43 that name the mistake (37%), of 63 that count (25%)
+both rounds, counts or not: 207 of 223 (93%), kappa 0.84
+both rounds, kind of mistake where both count it: 59 of 63 (94%), kappa 0.91
+
+== airGR, 60 entries
+round 1: does not count 38, wrong sign 1, missing term 2, wrong number 0, unit mix-up 1, another kind of mistake 15, the text does not say 3
+  the four types: 4 of 19 that name the mistake (21%), of 22 that count (18%)
+round 2: does not count 39, wrong sign 1, missing term 2, wrong number 0, unit mix-up 1, another kind of mistake 14, the text does not say 3
+  the four types: 4 of 18 that name the mistake (22%), of 21 that count (19%)
+both rounds, counts or not: 59 of 60 (98%), kappa 0.96
+both rounds, kind of mistake where both count it: 21 of 21 (100%), kappa 1.00
+
+== VIC, 61 entries
+round 1: does not count 28, wrong sign 0, missing term 3, wrong number 2, unit mix-up 2, another kind of mistake 23, the text does not say 3
+  the four types: 7 of 30 that name the mistake (23%), of 33 that count (21%)
+round 2: does not count 30, wrong sign 0, missing term 3, wrong number 2, unit mix-up 2, another kind of mistake 20, the text does not say 4
+  the four types: 7 of 27 that name the mistake (26%), of 31 that count (23%)
+both rounds, counts or not: 57 of 61 (93%), kappa 0.87
+both rounds, kind of mistake where both count it: 29 of 30 (97%), kappa 0.94
+
+== All sources, how often the readers agree
+both rounds, counts or not: 323 of 344 (94%), kappa 0.87
+both rounds, kind of mistake where both count it: 109 of 114 (96%), kappa 0.93
+author and round 1, counts or not: 42 of 50 (84%), kappa 0.59
+author and round 1, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62
+author and round 2, counts or not: 42 of 50 (84%), kappa 0.59
+author and round 2, kind of mistake where both count it: 8 of 9 (89%), kappa 0.62

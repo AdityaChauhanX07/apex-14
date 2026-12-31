@@ -1,0 +1,345 @@
+source,version,number,round 1,round 2
+pvlib,v0.1.0,1,another kind of mistake,another kind of mistake
+pvlib,v0.1.0,2,does not count,does not count
+pvlib,v0.1.0,3,the text does not say,the text does not say
+pvlib,v0.2.0,4,does not count,does not count
+pvlib,v0.2.0,5,does not count,does not count
+pvlib,v0.2.0,6,does not count,does not count
+pvlib,v0.2.0,7,does not count,does not count
+pvlib,v0.2.1,8,does not count,does not count
+pvlib,v0.2.1,9,does not count,does not count
+pvlib,v0.2.2,10,does not count,does not count
+pvlib,v0.2.2,11,does not count,does not count
+pvlib,v0.2.2,12,does not count,does not count
+pvlib,v0.2.2,13,does not count,does not count
+pvlib,v0.3.0,14,does not count,does not count
+pvlib,v0.3.0,15,does not count,does not count
+pvlib,v0.3.0,16,does not count,does not count
+pvlib,v0.3.0,17,does not count,does not count
+pvlib,v0.3.0,18,does not count,does not count
+pvlib,v0.3.1,19,another kind of mistake,another kind of mistake
+pvlib,v0.3.1,20,the text does not say,the text does not say
+pvlib,v0.3.2,21,does not count,does not count
+pvlib,v0.3.3,22,does not count,does not count
+pvlib,v0.3.3,23,does not count,does not count
+pvlib,v0.3.3,24,does not count,does not count
+pvlib,v0.3.3,25,does not count,does not count
+pvlib,v0.3.3,26,does not count,does not count
+pvlib,v0.3.3,27,does not count,does not count
+pvlib,v0.4.0,28,another kind of mistake,another kind of mistake
+pvlib,v0.4.0,29,another kind of mistake,does not count
+pvlib,v0.4.0,30,the text does not say,the text does not say
+pvlib,v0.4.0,31,the text does not say,the text does not say
+pvlib,v0.4.0,32,does not count,does not count
+pvlib,v0.4.1,33,the text does not say,the text does not say
+pvlib,v0.4.1,34,does not count,does not count
+pvlib,v0.4.1,35,does not count,does not count
+pvlib,v0.4.2,36,does not count,does not count
+pvlib,v0.4.2,37,does not count,does not count
+pvlib,v0.4.2,38,does not count,does not count
+pvlib,v0.4.2,39,does not count,does not count
+pvlib,v0.4.2,40,another kind of mistake,another kind of mistake
+pvlib,v0.4.4,41,does not count,does not count
+pvlib,v0.4.4,42,does not count,does not count
+pvlib,v0.4.5,43,does not count,does not count
+pvlib,v0.4.5,44,does not count,does not count
+pvlib,v0.4.5,45,does not count,does not count
+pvlib,v0.4.5,46,does not count,does not count
+pvlib,v0.4.5,47,does not count,does not count
+pvlib,v0.4.5,48,does not count,does not count
+pvlib,v0.5.0,49,does not count,does not count
+pvlib,v0.5.0,50,does not count,does not count
+pvlib,v0.5.0,51,the text does not say,the text does not say
+pvlib,v0.5.0,52,missing term,missing term
+pvlib,v0.5.1,53,does not count,does not count
+pvlib,v0.5.1,54,another kind of mistake,does not count
+pvlib,v0.5.1,55,does not count,does not count
+pvlib,v0.5.1,56,does not count,does not count
+pvlib,v0.5.1,57,does not count,does not count
+pvlib,v0.5.1,58,another kind of mistake,does not count
+pvlib,v0.5.1,59,does not count,does not count
+pvlib,v0.5.2,60,does not count,does not count
+pvlib,v0.5.2,61,does not count,does not count
+pvlib,v0.5.2,62,does not count,does not count
+pvlib,v0.5.2,63,the text does not say,does not count
+pvlib,v0.5.2,64,does not count,does not count
+pvlib,v0.6.0,65,does not count,does not count
+pvlib,v0.6.0,66,does not count,does not count
+pvlib,v0.6.0,67,another kind of mistake,does not count
+pvlib,v0.6.0,68,does not count,does not count
+pvlib,v0.6.0,69,the text does not say,the text does not say
+pvlib,v0.6.0,70,does not count,does not count
+pvlib,v0.6.0,71,missing term,missing term
+pvlib,v0.6.0,72,missing term,missing term
+pvlib,v0.6.0,73,another kind of mistake,does not count
+pvlib,v0.6.0,74,missing term,missing term
+pvlib,v0.6.0,75,missing term,missing term
+pvlib,v0.6.0,76,the text does not say,does not count
+pvlib,v0.6.0,77,does not count,does not count
+pvlib,v0.6.0,78,another kind of mistake,another kind of mistake
+pvlib,v0.6.0,79,does not count,does not count
+pvlib,v0.6.0,80,does not count,does not count
+pvlib,v0.6.1,81,does not count,does not count
+pvlib,v0.6.1,82,wrong number,wrong number
+pvlib,v0.6.1,83,the text does not say,does not count
+pvlib,v0.6.1,84,does not count,does not count
+pvlib,v0.6.1,85,does not count,does not count
+pvlib,v0.6.1,86,does not count,does not count
+pvlib,v0.6.1,87,does not count,does not count
+pvlib,v0.6.1,88,the text does not say,the text does not say
+pvlib,v0.6.1,89,does not count,does not count
+pvlib,v0.6.1,90,does not count,does not count
+pvlib,v0.6.2,91,does not count,does not count
+pvlib,v0.6.2,92,does not count,does not count
+pvlib,v0.6.2,93,the text does not say,the text does not say
+pvlib,v0.6.2,94,does not count,does not count
+pvlib,v0.6.2,95,the text does not say,does not count
+pvlib,v0.6.2,96,does not count,does not count
+pvlib,v0.6.2,97,another kind of mistake,another kind of mistake
+pvlib,v0.6.2,98,the text does not say,the text does not say
+pvlib,v0.6.2,99,does not count,does not count
+pvlib,v0.6.2,100,does not count,does not count
+pvlib,v0.6.2,101,does not count,does not count
+pvlib,v0.6.3,102,does not count,does not count
+pvlib,v0.7.0,103,does not count,does not count
+pvlib,v0.7.0,104,does not count,does not count
+pvlib,v0.7.0,105,another kind of mistake,another kind of mistake
+pvlib,v0.7.0,106,does not count,does not count
+pvlib,v0.7.0,108,another kind of mistake,another kind of mistake
+pvlib,v0.7.1,109,does not count,does not count
+pvlib,v0.7.1,110,does not count,does not count
+pvlib,v0.7.2,111,does not count,does not count
+pvlib,v0.7.2,112,does not count,does not count
+pvlib,v0.7.2,113,does not count,does not count
+pvlib,v0.7.2,114,does not count,does not count
+pvlib,v0.7.2,115,does not count,does not count
+pvlib,v0.7.2,116,does not count,does not count
+pvlib,v0.7.2,117,does not count,does not count
+pvlib,v0.7.2,118,does not count,does not count
+pvlib,v0.7.2,119,unit mix-up,unit mix-up
+pvlib,v0.8.0,120,unit mix-up,unit mix-up
+pvlib,v0.8.0,121,does not count,does not count
+pvlib,v0.8.0,122,the text does not say,the text does not say
+pvlib,v0.8.0,123,does not count,does not count
+pvlib,v0.8.1,124,does not count,does not count
+pvlib,v0.8.1,125,does not count,does not count
+pvlib,v0.8.1,126,does not count,does not count
+pvlib,v0.9.0,127,another kind of mistake,another kind of mistake
+pvlib,v0.9.0,128,does not count,does not count
+pvlib,v0.9.0,129,the text does not say,the text does not say
+pvlib,v0.9.0,130,another kind of mistake,another kind of mistake
+pvlib,v0.9.0,131,does not count,does not count
+pvlib,v0.9.0,132,another kind of mistake,another kind of mistake
+pvlib,v0.9.0,133,the text does not say,the text does not say
+pvlib,v0.9.0,134,the text does not say,the text does not say
+pvlib,v0.9.0,135,the text does not say,the text does not say
+pvlib,v0.9.0,136,does not count,does not count
+pvlib,v0.9.0,137,the text does not say,the text does not say
+pvlib,v0.9.0,138,another kind of mistake,another kind of mistake
+pvlib,v0.9.0,139,does not count,does not count
+pvlib,v0.9.1,140,another kind of mistake,another kind of mistake
+pvlib,v0.9.1,141,missing term,missing term
+pvlib,v0.9.1,142,another kind of mistake,does not count
+pvlib,v0.9.1,143,does not count,does not count
+pvlib,v0.9.1,144,does not count,does not count
+pvlib,v0.9.1,145,does not count,does not count
+pvlib,v0.9.1,146,does not count,does not count
+pvlib,v0.9.2,147,does not count,does not count
+pvlib,v0.9.2,148,the text does not say,another kind of mistake
+pvlib,v0.9.2,149,another kind of mistake,another kind of mistake
+pvlib,v0.9.2,150,does not count,does not count
+pvlib,v0.9.4,151,does not count,does not count
+pvlib,v0.9.4,152,does not count,does not count
+pvlib,v0.9.5,153,missing term,missing term
+pvlib,v0.9.5,154,does not count,does not count
+pvlib,v0.9.5,155,does not count,does not count
+pvlib,v0.9.5,156,does not count,does not count
+pvlib,v0.10.0,157,another kind of mistake,missing term
+pvlib,v0.10.0,158,the text does not say,the text does not say
+pvlib,v0.10.0,159,does not count,does not count
+pvlib,v0.10.0,160,another kind of mistake,another kind of mistake
+pvlib,v0.10.0,161,the text does not say,does not count
+pvlib,v0.10.2,162,another kind of mistake,another kind of mistake
+pvlib,v0.10.2,163,does not count,does not count
+pvlib,v0.10.2,164,another kind of mistake,another kind of mistake
+pvlib,v0.10.3,165,does not count,does not count
+pvlib,v0.10.3,166,does not count,does not count
+pvlib,v0.10.3,167,another kind of mistake,does not count
+pvlib,v0.10.4,168,unit mix-up,unit mix-up
+pvlib,v0.10.4,169,does not count,does not count
+pvlib,v0.10.4,170,another kind of mistake,does not count
+pvlib,v0.10.4,171,unit mix-up,unit mix-up
+pvlib,v0.10.4,172,does not count,does not count
+pvlib,v0.10.4,173,does not count,does not count
+pvlib,v0.10.5,174,does not count,does not count
+pvlib,v0.10.5,175,does not count,does not count
+pvlib,v0.10.5,176,the text does not say,the text does not say
+pvlib,v0.10.5,177,does not count,does not count
+pvlib,v0.11.1,178,another kind of mistake,another kind of mistake
+pvlib,v0.11.1,179,does not count,does not count
+pvlib,v0.11.2,180,does not count,does not count
+pvlib,v0.11.2,181,does not count,does not count
+pvlib,v0.11.2,182,does not count,does not count
+pvlib,v0.11.2,183,missing term,missing term
+pvlib,v0.11.2,184,wrong sign,wrong sign
+pvlib,v0.12.0,185,does not count,does not count
+pvlib,v0.12.0,186,missing term,the text does not say
+pvlib,v0.12.0,187,does not count,does not count
+pvlib,v0.12.0,188,does not count,does not count
+pvlib,v0.12.0,189,does not count,does not count
+pvlib,v0.12.0,190,does not count,does not count
+pvlib,v0.12.0,191,does not count,does not count
+pvlib,v0.13.0,192,does not count,does not count
+pvlib,v0.13.1,193,another kind of mistake,another kind of mistake
+pvlib,v0.15.1,194,another kind of mistake,another kind of mistake
+pvlib,v0.15.1,195,does not count,does not count
+pvlib,v0.15.1,196,does not count,does not count
+pvlib,v0.15.1,197,unit mix-up,unit mix-up
+pvlib,v0.15.2,198,another kind of mistake,another kind of mistake
+pvlib,v0.15.2,199,does not count,does not count
+pvlib,v0.15.2,200,does not count,does not count
+pvlib,v0.15.2,201,does not count,does not count
+pvlib,v0.15.2,202,does not count,does not count
+pvlib,v0.16.0,203,does not count,does not count
+pvlib,v0.16.0,204,does not count,does not count
+pvlib,v0.16.0,205,does not count,does not count
+pvlib,v0.16.0,206,does not count,does not count
+pvlib,v0.16.0,207,does not count,does not count
+pvlib,v0.16.0,208,another kind of mistake,another kind of mistake
+pvlib,v0.16.0,209,another kind of mistake,another kind of mistake
+pvlib,v0.16.0,210,another kind of mistake,another kind of mistake
+pvlib,v0.16.2,211,another kind of mistake,another kind of mistake
+pvlib,v0.16.2,212,does not count,does not count
+pvlib,v0.16.2,213,does not count,does not count
+pvlib,v0.16.2,214,the text does not say,does not count
+pvlib,v0.16.2,215,the text does not say,the text does not say
+pvlib,v0.16.2,216,does not count,does not count
+pvlib,v0.16.2,217,does not count,does not count
+pvlib,v0.16.2,218,the text does not say,another kind of mistake
+pvlib,v0.16.2,219,does not count,does not count
+pvlib,v0.16.2,220,another kind of mistake,does not count
+pvlib,v0.16.2,221,the text does not say,does not count
+pvlib,v0.16.2,222,does not count,does not count
+pvlib,v0.16.2,223,does not count,does not count
+pvlib,v0.16.2,224,does not count,does not count
+airGR,1.7.9,1,does not count,does not count
+airGR,1.7.9,2,another kind of mistake,another kind of mistake
+airGR,1.7.9,3,another kind of mistake,another kind of mistake
+airGR,1.7.9,4,does not count,does not count
+airGR,1.7.8,5,does not count,does not count
+airGR,1.7.8,6,does not count,does not count
+airGR,1.7.8,7,another kind of mistake,another kind of mistake
+airGR,1.7.8,8,does not count,does not count
+airGR,1.7.8,9,another kind of mistake,another kind of mistake
+airGR,1.7.8,10,does not count,does not count
+airGR,1.7.8,11,another kind of mistake,another kind of mistake
+airGR,1.7.8,12,another kind of mistake,another kind of mistake
+airGR,1.7.6,13,another kind of mistake,does not count
+airGR,1.7.6,14,does not count,does not count
+airGR,1.7.0,15,does not count,does not count
+airGR,1.7.0,16,another kind of mistake,another kind of mistake
+airGR,1.7.0,17,does not count,does not count
+airGR,1.6.12,18,does not count,does not count
+airGR,1.6.12,19,does not count,does not count
+airGR,1.6.12,20,the text does not say,the text does not say
+airGR,1.6.12,21,unit mix-up,unit mix-up
+airGR,1.6.12,22,missing term,missing term
+airGR,1.6.12,23,does not count,does not count
+airGR,1.6.12,24,does not count,does not count
+airGR,1.6.9.27,25,does not count,does not count
+airGR,1.6.9.27,26,does not count,does not count
+airGR,1.6.9.27,27,another kind of mistake,another kind of mistake
+airGR,1.4.3.60,28,another kind of mistake,another kind of mistake
+airGR,1.4.3.52,29,does not count,does not count
+airGR,1.4.3.52,30,does not count,does not count
+airGR,1.4.3.52,31,missing term,missing term
+airGR,1.4.3.52,32,the text does not say,the text does not say
+airGR,1.3.2.42,33,does not count,does not count
+airGR,1.3.2.42,34,does not count,does not count
+airGR,1.3.2.42,35,another kind of mistake,another kind of mistake
+airGR,1.3.2.23,36,does not count,does not count
+airGR,1.0.15.2,37,another kind of mistake,another kind of mistake
+airGR,1.0.10.11,38,another kind of mistake,another kind of mistake
+airGR,1.0.9.64,39,another kind of mistake,another kind of mistake
+airGR,1.0.9.64,40,does not count,does not count
+airGR,1.0.9.64,41,does not count,does not count
+airGR,1.0.9.64,42,does not count,does not count
+airGR,1.0.5.12,43,the text does not say,the text does not say
+airGR,1.0.3,44,does not count,does not count
+airGR,1.0.2,45,another kind of mistake,another kind of mistake
+airGR,0.8.1.2,46,does not count,does not count
+airGR,0.8.1.2,47,does not count,does not count
+airGR,0.8.0.2,48,wrong sign,wrong sign
+airGR,0.7.4,49,does not count,does not count
+airGR,0.7.4,50,does not count,does not count
+airGR,0.6.2,51,does not count,does not count
+airGR,0.6.2,52,does not count,does not count
+airGR,0.6.2,53,does not count,does not count
+airGR,0.6.2,54,does not count,does not count
+airGR,0.6.2,55,does not count,does not count
+airGR,0.6.2,56,does not count,does not count
+airGR,0.6.2,57,does not count,does not count
+airGR,0.5.1,58,does not count,does not count
+airGR,0.5.1,59,does not count,does not count
+airGR,0.5.1,60,does not count,does not count
+VIC,5.1.0 rc2,1,does not count,does not count
+VIC,5.1.0 rc2,2,does not count,does not count
+VIC,5.1.0 rc2,3,does not count,does not count
+VIC,5.1.0 rc2,4,does not count,does not count
+VIC,5.1.0 rc2,5,does not count,does not count
+VIC,5.1.0 rc2,6,does not count,does not count
+VIC,5.1.0 rc2,7,does not count,does not count
+VIC,5.1.0 rc2,8,does not count,does not count
+VIC,5.1.0 rc2,9,the text does not say,the text does not say
+VIC,5.1.0 rc1,10,does not count,does not count
+VIC,5.1.0 rc1,11,does not count,does not count
+VIC,5.0.1,12,does not count,does not count
+VIC,5.0.1,13,another kind of mistake,another kind of mistake
+VIC,5.0.1,14,does not count,does not count
+VIC,5.0.1,15,does not count,does not count
+VIC,5.0.1,16,does not count,does not count
+VIC,5.0.1,17,does not count,another kind of mistake
+VIC,5.0.1,18,another kind of mistake,another kind of mistake
+VIC,5.0.1,19,does not count,does not count
+VIC,5.0.1,20,another kind of mistake,another kind of mistake
+VIC,5.0.1,21,does not count,does not count
+VIC,5.0.0,22,the text does not say,the text does not say
+VIC,5.0.0,23,does not count,does not count
+VIC,5.0.0,24,another kind of mistake,another kind of mistake
+VIC,5.0.0,25,does not count,does not count
+VIC,5.0.0,26,wrong number,wrong number
+VIC,4.2.d,27,another kind of mistake,does not count
+VIC,4.2.d,28,another kind of mistake,another kind of mistake
+VIC,4.2.c,29,does not count,does not count
+VIC,4.2.c,30,wrong number,wrong number
+VIC,4.2.c,31,another kind of mistake,another kind of mistake
+VIC,4.2.c,32,does not count,does not count
+VIC,4.2.c,33,does not count,does not count
+VIC,4.2.c,34,another kind of mistake,another kind of mistake
+VIC,4.2.b,35,does not count,does not count
+VIC,4.2.a,36,another kind of mistake,another kind of mistake
+VIC,4.2.a,37,does not count,does not count
+VIC,4.2,38,another kind of mistake,does not count
+VIC,4.2,39,missing term,missing term
+VIC,4.2,40,another kind of mistake,another kind of mistake
+VIC,4.2,41,another kind of mistake,another kind of mistake
+VIC,4.2,42,does not count,does not count
+VIC,4.2,43,unit mix-up,unit mix-up
+VIC,4.2,44,another kind of mistake,another kind of mistake
+VIC,4.2,47,another kind of mistake,another kind of mistake
+VIC,4.2,48,the text does not say,the text does not say
+VIC,4.2,49,does not count,does not count
+VIC,4.2,50,another kind of mistake,does not count
+VIC,4.2,51,another kind of mistake,another kind of mistake
+VIC,4.2,52,unit mix-up,unit mix-up
+VIC,4.2,53,another kind of mistake,the text does not say
+VIC,4.2,54,missing term,missing term
+VIC,4.2,55,another kind of mistake,another kind of mistake
+VIC,4.2,56,another kind of mistake,another kind of mistake
+VIC,4.2,57,does not count,does not count
+VIC,4.2,58,another kind of mistake,another kind of mistake
+VIC,4.2,59,missing term,missing term
+VIC,4.2,60,does not count,does not count
+VIC,4.2,61,another kind of mistake,another kind of mistake
+VIC,4.2,62,another kind of mistake,another kind of mistake
+VIC,4.2,63,another kind of mistake,another kind of mistake
