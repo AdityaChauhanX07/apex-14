@@ -1,1 +1,15 @@
+\ifresults
+A change to a simulator is often kept only if it improves the match to measurements. But simulators are tuned, and tuning makes up
+for bugs in the code, so a correct bug fix can make the match worse and be thrown away. We count how often this happens. By a fixed rule we plant \n{bugs} bugs in three simulators: a racing lap, river flow and solar energy.
+Every version is tuned to real measurements, and 80 correct single fixes are judged in each of 200 bug sets per simulator. If the settings
+stay as they were, \n{all/looks worse, straight away}\% of correct fixes make the match look worse, depending on simulator and data. After
+tuning again it is still \n{all/looks worse, re-tuned}\%. Data from eight places in place of one change
+this by only \n{both/one minus varied, looks worse, re-tuned} points. The main reason is the other bugs still in the code: on synthetic
+data, which the simulator would match perfectly without the bugs, \n{all/clean: looks worse, re-tuned}\% of correct fixes still look worse.
+A loop that keeps only what improves the match leaves an average of \n{all/loop, bugs left} of five bugs in, although every change on offer is
+correct. On unseen data these bugs seldom show. Seven predictions, frozen in public before the main runs, all hold. The numbers belong
+to our planted bugs and small simulators, but a worse match is no proof that a change is wrong. This matters most for automatic
+loops that keep only what scores better.
+\else
 \emph{Written when the results are in.}
+\fi

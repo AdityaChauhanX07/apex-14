@@ -38,7 +38,7 @@ for sim in ("racing", "rivers", "solar"):
             level = 1e-4 * mean([m / o for m, o in zip(d["mean"], own)])
             steps = lambda a, b: b > a * 1.01 and b - a > level
             pairs = [(v, w) for v in range(32) for w in range(v) if (v | w) == v]
-            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2", "clean all", "more", "clean more", "even1", "even2", "other", "own", "both", "neither")}
+            hits = {n: [] for n in ("straight", "re", "un", "one", "noisy", "clean", "fix1", "fix2", "wrong1", "wrong2", "wrong3", "wrong4", "clean all", "more", "clean more", "even1", "even2", "other", "own", "both", "neither")}
             for v in range(32):
                 for i in range(5):
                     if v & 2**i:
@@ -66,6 +66,8 @@ for sim in ("racing", "rivers", "solar"):
                 for o in (0, 1):
                     hits["wrong1"].append(down(tuned[v], data("wrong", 32 * o + v)))
                     hits["wrong2"].append(down(tuned[v], tuned[32 * (o + 1) + v]))
+                    hits["wrong3"].append(up(tuned[v], data("wrong", 32 * o + v)))
+                    hits["wrong4"].append(up(tuned[v], tuned[32 * (o + 1) + v]))
             for n, words in (("other", "the other bugs are enough"), ("own", "own flaws are enough"), ("both", "both reasons"), ("neither", "neither reason")):
                 got.setdefault(f"of those that look worse, re-tuned, {words}", []).extend(hits.pop(n))
             h = {n: mean(x) for n, x in hits.items()}
@@ -78,6 +80,8 @@ for sim in ("racing", "rivers", "solar"):
             add("2 or more bugs left, real minus clean", h["more"] - h["clean more"])
             add("looks worse, straight away, all units count the same", h["even1"])
             add("looks worse, re-tuned, all units count the same", h["even2"])
+            add("wrong change looks worse, straight away", h["wrong3"])
+            add("wrong change looks worse, re-tuned", h["wrong4"])
             add("rise in wrong changes minus rise in fixes", h["wrong2"] - h["wrong1"] - (h["fix2"] - h["fix1"]))
             for _ in range(4000 if RUN == "trial" else 400):
                 v = 31

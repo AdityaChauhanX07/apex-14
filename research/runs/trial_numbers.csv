@@ -57,6 +57,8 @@ racing,one,"looks worse, re-tuned, other laps",0.0947917,0.005,0.2,12
 racing,one,"loop ends over 5% worse, other laps",0,0,0.264648,12
 racing,one,"wrong change looks better, straight away",0.0234375,0,0.0649038,12
 racing,one,"wrong change looks better, re-tuned",0.123698,0.0147656,0.265464,12
+racing,one,"wrong change looks worse, straight away",0.858073,0.703125,1,12
+racing,one,"wrong change looks worse, re-tuned",0.609375,0.303171,0.857143,12
 racing,one,"clean: looks worse, straight away",0.609375,0.46707,0.753125,12
 racing,one,"clean: looks worse, straight away, 2 or more left",0.592222,0.441905,0.743684,12
 racing,one,"clean: looks worse, straight away, 1 left",0.866667,0.769231,0.971429,12
@@ -153,6 +155,8 @@ racing,varied,"looks worse, re-tuned, other laps",0.136458,0.0770833,0.214583,12
 racing,varied,"loop ends over 5% worse, other laps",0,0,0.264648,12
 racing,varied,"wrong change looks better, straight away",0.015625,0,0.046875,12
 racing,varied,"wrong change looks better, re-tuned",0.0963542,0.03125,0.175781,12
+racing,varied,"wrong change looks worse, straight away",0.871094,0.777344,0.949219,12
+racing,varied,"wrong change looks worse, re-tuned",0.641927,0.497396,0.777344,12
 racing,varied,"clean: looks worse, straight away",0.645833,0.538542,0.726042,12
 racing,varied,"clean: looks worse, straight away, 2 or more left",0.631111,0.52,0.714444,12
 racing,varied,"clean: looks worse, straight away, 1 left",0.866667,0.783333,0.933333,12
@@ -249,6 +253,8 @@ rivers,one,"looks worse, re-tuned, unseen data",0.178125,0.108333,0.251042,12
 rivers,one,"loop ends over 5% worse, unseen data",0.25,0,0.5,12
 rivers,one,"wrong change looks better, straight away",0,0,0.264648,12
 rivers,one,"wrong change looks better, re-tuned",0.0638021,0.0260417,0.105469,12
+rivers,one,"wrong change looks worse, straight away",0.740885,0.613281,0.864616,12
+rivers,one,"wrong change looks worse, re-tuned",0.575521,0.451823,0.691406,12
 rivers,one,"clean: looks worse, straight away",0.694792,0.589583,0.791667,12
 rivers,one,"clean: looks worse, straight away, 2 or more left",0.688889,0.58,0.788889,12
 rivers,one,"clean: looks worse, straight away, 1 left",0.783333,0.666667,0.9,12
@@ -343,6 +349,8 @@ rivers,varied,"looks worse, re-tuned, unseen data",0.120833,0.059375,0.194792,12
 rivers,varied,"loop ends over 5% worse, unseen data",0.166667,0,0.416667,12
 rivers,varied,"wrong change looks better, straight away",0.00651042,0,0.0182292,12
 rivers,varied,"wrong change looks better, re-tuned",0.0794271,0.03125,0.140625,12
+rivers,varied,"wrong change looks worse, straight away",0.752604,0.630208,0.875,12
+rivers,varied,"wrong change looks worse, re-tuned",0.591146,0.453125,0.726562,12
 rivers,varied,"clean: looks worse, straight away",0.753125,0.644792,0.852083,12
 rivers,varied,"clean: looks worse, straight away, 2 or more left",0.741111,0.627778,0.845556,12
 rivers,varied,"clean: looks worse, straight away, 1 left",0.933333,0.883333,0.983333,12
@@ -437,6 +445,8 @@ solar,one,"looks worse, re-tuned, unseen data",0.163542,0.0642857,0.246662,12
 solar,one,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 solar,one,"wrong change looks better, straight away",0.109375,0,0.307392,12
 solar,one,"wrong change looks better, re-tuned",0.121094,0,0.315879,12
+solar,one,"wrong change looks worse, straight away",0.623698,0.352577,0.833333,12
+solar,one,"wrong change looks worse, re-tuned",0.436198,0.194645,0.70625,12
 solar,one,"clean: looks worse, straight away",0.660417,0.488871,0.801589,12
 solar,one,"clean: looks worse, straight away, 2 or more left",0.658889,0.487407,0.79838,12
 solar,one,"clean: looks worse, straight away, 1 left",0.683333,0.485714,0.914881,12
@@ -531,6 +541,8 @@ solar,varied,"looks worse, re-tuned, unseen data",0.1,0.046849,0.164583,12
 solar,varied,"loop ends over 5% worse, unseen data",0,0,0.264648,12
 solar,varied,"wrong change looks better, straight away",0.00520833,0,0.015625,12
 solar,varied,"wrong change looks better, re-tuned",0.0963542,0.0442708,0.148438,12
+solar,varied,"wrong change looks worse, straight away",0.74349,0.622396,0.864583,12
+solar,varied,"wrong change looks worse, re-tuned",0.425781,0.332031,0.5,12
 solar,varied,"clean: looks worse, straight away",0.723958,0.637474,0.808333,12
 solar,varied,"clean: looks worse, straight away, 2 or more left",0.721111,0.634444,0.806667,12
 solar,varied,"clean: looks worse, straight away, 1 left",0.766667,0.666667,0.866667,12

@@ -173,6 +173,9 @@ def numbers(t, sim, weight=None, full=True):
     was = np.tile(np.arange(32), 2)
     put("wrong change looks better, straight away", falls(e[..., was], wrong, floor))
     put("wrong change looks better, re-tuned", falls(e[..., was], tuned[..., 32:], floor))
+    # added after the main results were opened, see the log in ../03-design.md
+    put("wrong change looks worse, straight away", rises(e[..., was], wrong, floor))
+    put("wrong change looks worse, re-tuned", rises(e[..., was], tuned[..., 32:], floor))
 
     for control in ("clean", "noisy") + (("shared",) if "shared" in t.lines[0] else ()):
         c = average(getattr(t, control), weight) if control != "shared" else np.sqrt(average(t.shared**2, weight))

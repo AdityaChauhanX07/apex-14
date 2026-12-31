@@ -41,6 +41,26 @@ def verdict(a, b, floor, cut=0.01):
     return int(b > a * (1 + cut) and b - a > floor) - int(b < a * (1 - cut) and a - b > floor)
 
 
+def share_worse(d):
+    """share of the 80 correct single fixes of one bug set that look worse when tuned again"""
+    e, floor = errors(d)
+    return np.mean([verdict(e[v], e[v ^ 1 << i], floor) > 0 for v in range(1, 32) for i in range(5) if v >> i & 1])
+
+
+def loop_ends(d):
+    """chance that the keep-if-better loop ends with 0 to 5 bugs, every fix that helps being tried first equally often"""
+    e, floor = errors(d)
+    chance, ends = np.zeros(32), np.zeros(6)
+    chance[31] = 1
+    for v in sorted(range(32), key=lambda v: -v.bit_count()):
+        kept = [v ^ 1 << i for i in range(5) if v >> i & 1 and verdict(e[v], e[v ^ 1 << i], floor, 0.001) < 0]
+        for w in kept:
+            chance[w] += chance[v] / len(kept)
+        if not kept:
+            ends[v.bit_count()] += chance[v]
+    return ends
+
+
 def places(sim):
     """number of each place and what it works out"""
     found = re.findall(r"^### (\w\d\d) (.+)$", (HERE.parent / "bugs/list.md").read_text(), re.M)

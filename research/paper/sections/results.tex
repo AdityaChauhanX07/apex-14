@@ -1,8 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-% This section was laid out before the results were opened. The numbers and the outcome of each prediction come from
-% write_numbers.py. Without its file the section stays empty.
+% The numbers and the sentences on P1 to P7 come from write_numbers.py. Without its file the section stays empty.
 \ifresults
 
 \begin{figure}[t]
@@ -19,18 +18,26 @@
 \input{\tables/main_numbers}
 \end{table}
 
-\paragraph{How often.} With the same settings, \n{all/looks worse, straight away}\% of correct fixes make the match look worse, from
-the lowest to the highest of the three simulators and two kinds of data (Figure~\ref{fig:main}, Table~\ref{tab:main}).
-\n{P1} \n{P2} \n{P3} Table~\ref{tab:predictions} lists all seven predictions.
-Many fixes hardly move the error. Among those that move it by more than 1\% either way, \n{all/looks worse among visible fixes, re-tuned}\%
-look worse when tuned again. Judged on data the tuning never saw, the share is \n{all/looks worse, re-tuned, unseen data}\%.
+\paragraph{How often.} With the same settings, \n{all/looks worse, straight away}\% of correct fixes make the match look worse
+(Figure~\ref{fig:main}, Table~\ref{tab:main}), and only \n{all/looks better, straight away}\% make it look better. \n{P2} \n{P1}
+Many fixes hardly move the error. Among those that move it by more than 1\% either way,
+\n{all/looks worse among visible fixes, re-tuned}\% look worse when tuned again. On data the tuning never saw the share is about the
+same, \n{all/looks worse, re-tuned, unseen data}\%. Bug sets differ a lot: in
+\n{all/sets without a fix that looks worse} of the 200 sets not one fix looks worse when tuned again. Among the first 100 sets as drawn,
+which include visibly broken simulators, the share is \n{all/looks worse, re-tuned, first 100 as drawn}\%.
 
-\begin{table}[t]
-\caption{\captabpredictions}
-\label{tab:predictions}
-\small
-\input{\tables/predictions}
-\end{table}
+The river numbers describe the least broken bug sets. Only \n{rivers/counting}\% of the river sets drawn count, against
+\n{racing/counting}\% in racing and \n{solar/counting}\% in solar. With all five bugs in, the tuned river simulator typically explains
+\n{rivers/one/explained}\% of the variance on data from one place, against \n{racing/one/explained}\% in racing and
+\n{solar/one/explained}\% in solar.
+
+\paragraph{One place or many.} \n{P3} Varied data thus hardly help. With the same settings they do not help at all: the share for
+one place minus the share for varied data is \n{rivers/both/one minus varied, looks worse, straight away} points in
+rivers~\n{rivers/both/one minus varied, looks worse, straight away/range},
+\n{solar/both/one minus varied, looks worse, straight away} in
+solar~\n{solar/both/one minus varied, looks worse, straight away/range} and
+\n{racing/both/one minus varied, looks worse, straight away} in
+racing~\n{racing/both/one minus varied, looks worse, straight away/range}.
 
 \begin{figure}[t]
 \centering
@@ -46,13 +53,15 @@ look worse when tuned again. Judged on data the tuning never saw, the share is \
 \label{fig:why}
 \end{figure}
 
-\paragraph{Why.} Figure~\ref{fig:left} splits the share by the number of other bugs that are still in. On synthetic data, where
-the planted bugs are the only flaws, \n{all/clean: looks worse, re-tuned}\% of fixes look worse when tuned again. Of the fixes that
-look worse on measured data, the other bugs are enough for
+\paragraph{Why.} On synthetic data the simulator would match perfectly without the planted bugs. Even there,
+\n{all/clean: looks worse, re-tuned}\% of correct fixes look worse when tuned again. The only possible reason is the other bugs:
+tuning can make up for some bugs together better than for those that are left when one is fixed. The share grows with the number
+of other bugs still in (Figure~\ref{fig:left}). On measured data it goes from \n{all/looks worse, re-tuned, 1 left}\% with no other bug
+to \n{all/looks worse, re-tuned, 5 left}\% with four. Of the fixes that look worse on measured data, the other bugs are enough for
 \n{all/of those that look worse, re-tuned, the other bugs are enough}\% and the simulator's own flaws for
-\n{all/of those that look worse, re-tuned, own flaws are enough}\%. Both are enough for
-\n{all/of those that look worse, re-tuned, both reasons}\%, and neither is for
-\n{all/of those that look worse, re-tuned, neither reason}\% (Figure~\ref{fig:why}). \n{P5}
+\n{all/of those that look worse, re-tuned, own flaws are enough}\% (Figure~\ref{fig:why}). \n{P5} Some pairs of equations hide each
+other far more often than the average: for the strongest pair in each simulator the share is \n{strongest pairs}\% on synthetic
+data (Appendix~\ref{app:pairs}).
 
 \begin{figure}[t]
 \centering
@@ -61,17 +70,28 @@ look worse on measured data, the other bugs are enough for
 \label{fig:loop}
 \end{figure}
 
-\paragraph{One fix after another.} \n{P4} On average \n{one/loop, bugs left} of the five bugs are left on data from one place and
-\n{varied/loop, bugs left} on varied data (Figure~\ref{fig:loop}). \n{P6}
+\paragraph{One fix after another.} \n{P4} Only \n{all/loop fixes all five}\% of loops fix all five bugs, although every change on
+offer is correct. Loops that are neither blocked nor finished end with bugs whose repair hardly moves
+the error. On average \n{one/loop, bugs left} of the five
+bugs are left on data from one place and \n{varied/loop, bugs left} on varied data (Figure~\ref{fig:loop}). \n{P6} In most cases
+the bugs that stay thus do little harm on unseen data of the same kind, and such data would seldom give them away. Fixing two bugs at
+once before tuning again is no safer than fixing one: \n{all/looks worse, 2 fixed at once, re-tuned}\% of these double fixes look
+worse. With all five fixed at once it is \n{all/looks worse, 5 fixed at once, re-tuned}\%, but in practice nobody knows when the
+last bug is out.
 
-\paragraph{Wrong changes.} \n{P7}
+\begin{table}[t]
+\caption{\captabpredictions}
+\label{tab:predictions}
+\small
+\input{\tables/predictions}
+\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics{\figures/one_set}
-\caption{\caponeset}
-\label{fig:set}
-\end{figure}
+\paragraph{Wrong changes.} \n{P7} What does it mean, then, if a change makes the match worse? We added this comparison after seeing the
+other results. With the same settings, \n{all/looks worse, straight away}\% of correct fixes look worse and
+\n{all/wrong change looks worse, straight away}\% of wrong changes, so the test turns down most of both. Tuned again it is
+\n{all/looks worse, re-tuned}\% against \n{all/wrong change looks worse, re-tuned}\%, which tells them apart much better but not
+cleanly. It also has a price: \n{all/wrong change looks better, re-tuned}\% of wrong changes then look better, against
+\n{all/wrong change looks better, straight away}\% with the same settings.
 
 \else
 \emph{Written when the results are in.}

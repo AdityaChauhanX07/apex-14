@@ -134,15 +134,17 @@ def results(run, folder):
     for (sim, kind, name), (value, low, high) in table.items():
         scale = 1 if name in ("loop, bugs left", "re-tuned over straight away") else 100
         key = f"{sim}/{kind}/{name}".replace("%", " percent")
-        found[key] = show(value, scale)
-        found[key + "/range"] = f"[{show(low, scale)}, {show(high, scale)}]"
+        digits = 1 if name == "loop, bugs left" else None
+        found[key] = show(value, scale, digits)
+        found[key + "/range"] = f"[{show(low, scale, digits)}, {show(high, scale, digits)}]"
     # the smallest and the largest of the three simulators, never their mean
     for name in dict.fromkeys(n for _, _, n in table):
         scale = 1 if name in ("loop, bugs left", "re-tuned over straight away") else 100
+        digits = 1 if name == "loop, bugs left" else None
         for label, kinds in (("one", ["one"]), ("varied", ["varied"]), ("all", ["one", "varied"]), ("both", ["both"])):
             some = [table[s, k, name][0] for s in SIMS for k in kinds if (s, k, name) in table]
             if len(some) == len(SIMS) * len(kinds):
-                found[f"{label}/{name}".replace("%", " percent")] = f"{show(min(some), scale)} to {show(max(some), scale)}"
+                found[f"{label}/{name}".replace("%", " percent")] = f"{show(min(some), scale, digits)} to {show(max(some), scale, digits)}"
 
     text = (ROOT / f"runs/{run}_results.txt").read_text()
     outcomes = {}
@@ -172,12 +174,31 @@ def results(run, folder):
                     seconds[d["set"]] = d.get("seconds", 0)
         counting = [s for s in sorted(seen) if seen[s]["counts"]][:sets]
         found[f"{sim}/drawn"] = sum(s <= counting[-1] for s in seen)
-        found[f"{sim}/one in"] = f"{found[f'{sim}/drawn'] / sets:.1f}"
+        found[f"{sim}/counting"] = show(sets / found[f"{sim}/drawn"])
         for i, kind in enumerate(KINDS):
             found[f"{sim}/{kind}/explained"] = show(median(seen[s]["explained"][i] for s in counting))
         found[f"{sim}/hours"] = f"{sum(seconds.values()) / 3600:.0f}"
         found["hours"] = found.get("hours", 0) + sum(seconds.values()) / 3600
     found["hours"] = f"{found['hours']:.0f}"
+
+    # worked out from the raw tables: loops that fix all five bugs, sets in which no fix looks worse, pairs of places
+    sys.path.insert(0, str(ROOT / "figures"))
+    import common
+    fixed, none, strongest = [], [], []
+    for sim in SIMS:
+        data = common.tables(run, sim)
+        for kind in KINDS:
+            fixed.append(sum(common.loop_ends(d)[0] for d in data[kind]) / sets)
+            none.append(sum(common.share_worse(d) == 0 for d in data[kind]))
+        strongest.append(max(hide / of for hide, _, of, n in common.pairs(data).values() if n >= common.fewest(run)))
+    found["all/loop fixes all five"] = f"{show(min(fixed))} to {show(max(fixed))}"
+    found["all/sets without a fix that looks worse"] = f"{min(none)} to {max(none)}"
+    found["strongest pairs"] = f"{show(min(strongest))} to {show(max(strongest))}"
+    # the river bug whose result hangs on the last digits
+    river = {d["set"]: d for d in common.lines(run, "rivers") if "W18-S3" in d.get("bugs", "").split()}
+    found["W18-S3 counting"], found["W18-S3 early"] = (WORDS[n] if (n := sum(map(f, river.values()))) else "none" for f in (lambda d: d["counts"], lambda d: d["set"] < (sets if run == "trial" else 100)))
+    some = {round(1 / table[s, k, "re-tuned over straight away"][0]) for s in SIMS for k in KINDS}
+    found["times rarer"] = " to ".join(WORDS[x] for x in sorted(some))
 
     robust = ROOT / f"runs/{run}_robust.csv"
     if robust.exists():

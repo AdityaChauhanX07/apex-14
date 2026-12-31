@@ -78,6 +78,8 @@ WHAT = (
     ("Loop ends over 5\\% worse, unseen data", "loop ends over 5% worse, unseen data"),
     ("Wrong change looks better, same settings", "wrong change looks better, straight away"),
     ("Wrong change looks better, tuned again", "wrong change looks better, re-tuned"),
+    ("Wrong change looks worse, same settings", "wrong change looks worse, straight away"),
+    ("Wrong change looks worse, tuned again", "wrong change looks worse, re-tuned"),
 )
 body = []
 for kind, title in (("one", "Data from one place"), ("varied", "Varied data")):

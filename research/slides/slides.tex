@@ -30,6 +30,7 @@
 \newcommand{\head}[1]{{\bfseries #1}\par\vspace{1.5mm}}
 \newcommand{\soft}[1]{\leavevmode{\color{soft}#1}}
 \newcommand{\bignum}[1]{{\fontsize{26}{30}\selectfont\bfseries #1}}
+\newcommand{\share}[1]{{\fontsize{19}{23}\selectfont\bfseries #1}}
 \newcommand{\slip}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{marked}{\bfseries\strut#1}}}  % where the bug is
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\parskip}{0pt}
@@ -191,6 +192,102 @@ P7 & Tuning again lets through more correct fixes than wrong changes. \\
 \source{Design, bug list, code and the order of all bug sets are public, with an outside timestamp of 30 December 2026.}
 \end{frame}
 
-% The slides with the results come here once they are in.
+\ifresults
+\begin{frame}{Tuned again, \n{all/looks worse, re-tuned}\% still look worse}
+\centering
+\includegraphics[width=0.75\linewidth]{\made/figures/main_result}\par
+\raggedright
+\vspace{1mm}
+Tuning again makes it about \n{times rarer} times rarer. Varied data hardly change it.
+\source{200 bug sets for each simulator, 80 correct fixes in each. Lines are 95\% ranges.}
+\end{frame}
+
+\begin{frame}{Most of the time, the other bugs are the reason}
+\vspace{3mm}
+\includegraphics[width=0.92\linewidth]{\made/figures/why}
+
+\vspace{2mm}
+Without the planted bugs the simulator would match synthetic data perfectly. Even there,
+{\bfseries\n{all/clean: looks worse, re-tuned}\%} of correct fixes look worse when tuned again.
+\source{All fixes that look worse on measured data when tuned again.}
+\end{frame}
+
+\begin{frame}{The more bugs are left, the more often it happens}
+\centering
+\includegraphics[width=0.75\linewidth]{\made/figures/by_bugs_left}\par
+\raggedright
+\vspace{1mm}
+\soft{On measured data, from \n{all/looks worse, re-tuned, 1 left}\% with no other bug to
+\n{all/looks worse, re-tuned, 5 left}\% with four.}
+\end{frame}
+
+\begin{frame}{Keeping only what scores better leaves bugs in}
+\vspace{2mm}
+\includegraphics[width=0.86\linewidth]{\made/figures/loop}
+
+\vspace{1mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.47\linewidth}
+Every change on offer is a correct fix. Only {\bfseries\n{all/loop fixes all five}\%} of loops fix all five bugs.
+\end{column}
+\begin{column}{0.47\linewidth}
+On unseen data only {\bfseries\n{all/loop ends over 5 percent worse, unseen data}\%} end more than 5\% worse than
+without bugs. So the bugs stay hidden.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What does a worse match say about a change?}
+\vspace{6mm}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}L{0.3\linewidth}L{0.3\linewidth}L{0.3\linewidth}@{}}
+Share that looks worse & \textcolor{first}{\bfseries Same settings} & \textcolor{again}{\bfseries Tuned again} \\
+\arrayrulecolor{line}\midrule
+Correct fixes & \share{\n{all/looks worse, straight away}\%} & \share{\n{all/looks worse, re-tuned}\%} \\
+Wrong changes & \share{\n{all/wrong change looks worse, straight away}\%} & \share{\n{all/wrong change looks worse, re-tuned}\%} \\
+\end{tabular}
+
+\vspace{6mm}
+With the old settings the test turns down most of both. After tuning again it tells them apart much better, but not cleanly.
+\source{A wrong change adds one more planted bug. This comparison was added after seeing the other results.}
+\end{frame}
+
+\begin{frame}{How far this reaches}
+\vspace{5mm}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.29\linewidth}
+\head{The bugs are planted}
+\soft{Our four kinds of mistake are \n{real low} to \n{real high}\% of the real bugs in the change logs of three libraries.}
+\end{column}
+\begin{column}{0.29\linewidth}
+\head{The simulators are small}
+\soft{Four or five tuned settings. Large simulators can have hundreds.}
+\end{column}
+\begin{column}{0.29\linewidth}
+\head{Only working ones count}
+\soft{With all five bugs in, a simulator still had to explain half of the variance. Among river sets only \n{rivers/counting}\% did.}
+\end{column}
+\end{columns}
+
+\vspace{9mm}
+All seven predictions, frozen before the main runs, hold in every simulator. \soft{The shares belong to these bugs. They do not say how
+many such bugs real simulators have.}
+\end{frame}
+
+\begin{frame}{A worse match is no proof that a change is wrong}
+\vspace{7mm}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}>{\bfseries}p{0.04\linewidth}L{0.88\linewidth}@{}}
+1 & Do not judge a fix with the old settings. Tune again first. \\
+2 & If it still looks worse, look closer: test the changed equation on its own. \\
+3 & Let automatic loops list what they refuse. It may hold correct fixes. \\
+\end{tabular}
+
+\vspace{8mm}
+\soft{Paper, code, bug lists and all result tables:}\par
+\vspace{1mm}
+github.com/AdityaChauhanX07/apex-14
+\end{frame}
+\fi
 
 \end{document}

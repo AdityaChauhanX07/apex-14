@@ -44,6 +44,10 @@ than 0.5\% in at most 1\% of 300 cases. All three simulators pass both tests on 
 fail the second test with \n{long rivers drawn} of \n{long rivers drawn of}, all in versions that explain less than half of the variance.
 A search almost three times as long did not help, because such broken versions have many separate best fits. The first 100
 sets as drawn are the only river numbers this affects.
+\ifresults
+One river bug makes a store of water grow without end, and its result hangs on the last digits of the computer. It is in
+\n{W18-S3 counting} of the 200 river sets that count and in \n{W18-S3 early} of the first 100 as drawn.
+\fi
 
 \paragraph{Water at the start.} Each river version runs through four extra years before the scored one, so that the water in the
 stores at the start does not matter. The other two simulators have no memory from one unit to the next.
@@ -141,20 +145,36 @@ The main runs took \n{racing/hours} hours for racing, \n{rivers/hours} for river
 \section{Pairs of places that hide each other}
 \label{app:pairs}
 
-\begin{figure}[h]
+Figure~\ref{fig:pairs} shows for every two places how often bugs in them hide each other, and Table~\ref{tab:pairs} lists the
+strongest pairs.
+
+\begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth]{\figures/pairs}
 \caption{\cappairs}
 \label{fig:pairs}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{\captabpairs}
 \label{tab:pairs}
 \small
 \input{\tables/pairs}
 \end{table}
 
+\section{One bug set in full}
+\label{app:set}
+
+Figure~\ref{fig:set} shows the 32 versions of one bug set, from all five bugs on the left to none on the right.
+
+\begin{figure}[H]
+\centering
+\includegraphics{\figures/one_set}
+\caption{\caponeset}
+\label{fig:set}
+\end{figure}
+
+\clearpage
 \section{All numbers}
 \label{app:all}
 

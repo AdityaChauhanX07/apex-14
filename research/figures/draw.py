@@ -5,16 +5,17 @@ Needs matplotlib and numpy, and the numbers that results.py has written. Every s
 straight from the raw tables, and the first is checked against the same file.
 Writes a PDF for the paper and a PNG for the slides. "start" draws only the first two, which show no results.
 """
-import csv, json, sys
+import csv, json, os, sys
 from pathlib import Path
 
+os.environ["SOURCE_DATE_EPOCH"] = "1"  # the embedded fonts carry a date, so it is always the same one
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-from common import KINDS, SIMS, errors, fewest, pairs as count_pairs, places, tables, verdict
+from common import KINDS, SIMS, errors, fewest, loop_ends, pairs as count_pairs, places, share_worse, tables, verdict
 from fonts import inter
 from styles import STYLE as S
 
@@ -212,20 +213,6 @@ def why():
     save(fig, "why")
 
 
-def loop_ends(d):
-    """chance that the keep-if-better loop ends with 0 to 5 bugs, every fix that helps being tried first equally often"""
-    e, floor = errors(d)
-    chance, ends = np.zeros(32), np.zeros(6)
-    chance[31] = 1
-    for v in sorted(range(32), key=lambda v: -v.bit_count()):
-        kept = [v ^ 1 << i for i in range(5) if v >> i & 1 and verdict(e[v], e[v ^ 1 << i], floor, 0.001) < 0]
-        for w in kept:
-            chance[w] += chance[v] / len(kept)
-        if not kept:
-            ends[v.bit_count()] += chance[v]
-    return ends
-
-
 def loop():
     """where a loop that keeps a fix only if the match gets better comes to a stop"""
     fig, (ax, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.0), sharey=True, width_ratios=[2.1, 1])
@@ -293,9 +280,10 @@ def pairs():
     save(fig, "pairs")
 
 
-def one_set(sim="racing", kind="varied", which=0):
-    """all 32 versions of one bug set and the 80 correct single fixes between them"""
-    d = data[sim][kind][which]
+def one_set(sim="racing", kind="varied"):
+    """all 32 versions of one bug set and the 80 correct single fixes between them, for the set closest to the average share"""
+    average = numbers[sim, kind, "looks worse, re-tuned"][0]
+    d = min(data[sim][kind], key=lambda d: abs(share_worse(d) - average))
     e, floor = errors(d)
     fig, ax = plt.subplots(figsize=(WIDTH * 0.65, 2.3))
     fig.subplots_adjust(left=0.13, right=0.98, top=0.9, bottom=0.19)
