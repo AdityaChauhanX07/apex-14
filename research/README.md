@@ -1,7 +1,7 @@
 # Does fixing a bug make a simulator look worse?
 
 **Result.** With the old settings, 53 to 70% of correct bug fixes make the match to real data look worse. Tuned again, 13 to 17% still do.
-[Paper](paper.pdf) · [Slides](slides.pdf) · [Video](https://youtu.be/CQAoYBvYx7s)
+[Paper](paper.pdf) · [Slides](slides.pdf)
 
 When a simulator has been tuned to real data with a bug inside, the settings bend around the bug. Take the bug out and the
 match to real data can get worse, even though the code is now right. This study counts how often that happens in three
